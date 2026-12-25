@@ -378,7 +378,7 @@ $render_row = function ($c) use ($return, $duplicates) {
     $total_prompts = (int)$conn->query("SELECT COUNT(*) AS n FROM discussion_prompts")->fetch_assoc()["n"];
     ?>
     <p class="text-slate-600 mb-4">
-        <?= $total_prompts ?> editorial questions. They are shown above discussions as questions from the NII AR-AI editorial office —
+        <?= $total_prompts ?> editorial questions. They are shown above discussions as questions from the NII AR-I editorial office —
         never as reader comments. Questions with keywords appear only on articles whose title, keywords or abstract match.
     </p>
 

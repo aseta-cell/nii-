@@ -18,7 +18,7 @@ $user = $stmt->get_result()->fetch_assoc();
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Author Dashboard | NII AR-AI</title>
+<title>Author Dashboard | NII AR-I</title>
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <!-- Google Fonts -->
@@ -146,7 +146,7 @@ $user = $stmt->get_result()->fetch_assoc();
 <!-- TopNavBar -->
 <header class="bg-surface border-b border-outline-variant h-20 fixed top-0 left-0 w-full z-50">
 <div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-full">
-<div class="text-title-lg font-title-lg font-bold text-primary">NII AR-AI</div>
+<div class="text-title-lg font-title-lg font-bold text-primary">NII AR-I</div>
 <nav class="hidden md:flex items-center gap-stack-lg">
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="about.html">About</a>
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="journals.html">Journals</a>

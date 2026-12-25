@@ -50,7 +50,7 @@ switch ($user["role"]) {
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sign In | Scholarly Insights - NII AR-AI</title>
+<title>Sign In | Scholarly Insights - NII AR-I</title>
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -212,7 +212,7 @@ switch ($user["role"]) {
 <!-- Left Side: Visual Anchor -->
 <div class="hidden lg:block relative overflow-hidden bg-primary-container">
 <div class="absolute inset-0 z-10 academic-gradient opacity-40"></div>
-<div class="h-full w-full bg-cover bg-center" data-alt="A grand, hyper-modern university library at dusk with floor-to-ceiling glass walls. The interior glows with warm light, showcasing rows of clean white shelving and minimalist reading pods. Outside, the sky is a deep indigo, matching the NII AR-AI navy palette. The atmosphere is quiet, prestigious, and intellectually focused, with sharp architectural lines reflecting the academic minimalism style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0P6s8CfQue0biQ2GOITopg9f3_Rci_Pu-4vL98Yx954kc1AFMqSBV6DZMxzcrtvZ9YuQ3iT1h5nSM24vYuSNZxvCZ8_OCQDXiG818mLkcPm3lS312Xp-iLVZu4aIWGm0lhg7vYrx561FyI4saVbyp8q9YEs8ZxHrGBaqRi82kD2hOIZr337ekk_VgCiiLy_C2z89A3-A0fFWCAbm74QhN1Rv8LV4h9nI7AT8VGF8oOw7isMiMiH4')"></div>
+<div class="h-full w-full bg-cover bg-center" data-alt="A grand, hyper-modern university library at dusk with floor-to-ceiling glass walls. The interior glows with warm light, showcasing rows of clean white shelving and minimalist reading pods. Outside, the sky is a deep indigo, matching the NII AR-I navy palette. The atmosphere is quiet, prestigious, and intellectually focused, with sharp architectural lines reflecting the academic minimalism style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0P6s8CfQue0biQ2GOITopg9f3_Rci_Pu-4vL98Yx954kc1AFMqSBV6DZMxzcrtvZ9YuQ3iT1h5nSM24vYuSNZxvCZ8_OCQDXiG818mLkcPm3lS312Xp-iLVZu4aIWGm0lhg7vYrx561FyI4saVbyp8q9YEs8ZxHrGBaqRi82kD2hOIZr337ekk_VgCiiLy_C2z89A3-A0fFWCAbm74QhN1Rv8LV4h9nI7AT8VGF8oOw7isMiMiH4')"></div>
 <div class="absolute bottom-margin-desktop left-margin-desktop z-20 max-w-md text-white">
 <h2 class="font-display-lg text-display-lg mb-4">Empowering the world's leading minds.</h2>
 <p class="font-body-md text-on-primary-container opacity-90">Join a network of over 10,000 institutions contributing to the global repository of peer-reviewed research and scholarly excellence.</p>
@@ -222,7 +222,7 @@ switch ($user["role"]) {
 <div class="flex flex-col items-center justify-center p-8 lg:p-margin-desktop bg-surface-bright">
 <div class="w-full max-w-md fade-in">
 <div class="mb-stack-lg">
-<span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2">NII AR-AI</span>
+<span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-2">NII AR-I</span>
 <h1 class="font-headline-md text-headline-md text-primary mb-2">Welcome Back</h1>
 <p class="text-on-surface-variant font-body-sm">Access your scholarly dashboard and active peer reviews.</p>
 </div>
@@ -337,7 +337,7 @@ Register
 </div>
 </div>
 <div class="px-margin-desktop max-w-container-max mx-auto mt-12 pt-8 border-t border-primary-container">
-<p class="font-body-sm text-on-primary-container text-center lg:text-left opacity-60">© 2026 NII AR-AI. All rights reserved.</p>
+<p class="font-body-sm text-on-primary-container text-center lg:text-left opacity-60">© 2026 NII AR-I. All rights reserved.</p>
 </div>
 </footer>
 <script>

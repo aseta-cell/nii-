@@ -32,7 +32,7 @@ $total = $submissions->num_rows;
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Author Dashboard | NII AR-AI</title>
+<title>Author Dashboard | NII AR-I</title>
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <!-- Google Fonts -->
@@ -160,7 +160,7 @@ $total = $submissions->num_rows;
 <!-- TopNavBar -->
 <header class="bg-surface border-b border-outline-variant h-20 fixed top-0 left-0 w-full z-50">
 <div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-full">
-<div class="text-title-lg font-title-lg font-bold text-primary">NII AR-AI</div>
+<div class="text-title-lg font-title-lg font-bold text-primary">NII AR-I</div>
 <nav class="hidden md:flex items-center gap-stack-lg">
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="about.html">About</a>
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="journals.html">Journals</a>
@@ -502,7 +502,7 @@ Reviewer Comment:
 <footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-xl">
 <div class="w-full py-stack-xl px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <div class="space-y-4">
-<div class="text-label-caps font-label-caps text-primary">NII AR-AI</div>
+<div class="text-label-caps font-label-caps text-primary">NII AR-I</div>
 <p class="text-body-sm font-body-sm text-on-surface-variant">Advancing the frontiers of human knowledge through rigorous peer-review and open access publishing.</p>
 </div>
 <div class="flex flex-col gap-2">
@@ -512,7 +512,7 @@ Reviewer Comment:
 <a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Editorial Office</a>
 </div>
 <div class="flex flex-col gap-4">
-<p class="text-body-sm font-body-sm text-on-surface-variant pt-4">© 2026 NII AR-AI. All rights reserved.</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant pt-4">© 2026 NII AR-I. All rights reserved.</p>
 </div>
 </div>
 </footer>

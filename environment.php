@@ -134,7 +134,7 @@ $view_count++;
 <html class="scroll-smooth" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>International Journal of Environmental Science | NII AR-AI</title>
+<title>International Journal of Environmental Science | NII AR-I</title>
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -264,7 +264,7 @@ $view_count++;
 <nav class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0 right-0 z-50 h-20">
 <div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-full">
 <div class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary">
-                NII AR-AI
+                NII AR-I
             </div>
 <div class="hidden md:flex gap-gutter items-center">
 <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-body-md text-body-md" href="about.html">About</a>
@@ -595,9 +595,9 @@ $view_count++;
 <footer class="bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline w-full py-stack-xl">
 <div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <div class="flex flex-col gap-4">
-<div class="text-label-caps font-label-caps text-primary dark:text-inverse-primary">NII AR-AI</div>
+<div class="text-label-caps font-label-caps text-primary dark:text-inverse-primary">NII AR-I</div>
 <p class="text-body-sm font-body-sm text-on-surface-variant">Elevating global research standards through rigorous peer review and high-impact publishing since 1924.</p>
-<p class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant mt-2">© 2026 NII AR-AI. All rights reserved.</p>
+<p class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant mt-2">© 2026 NII AR-I. All rights reserved.</p>
 </div>
 <div class="flex flex-col gap-2">
 <h4 class="text-label-caps font-label-caps text-primary mb-2">Navigation</h4>

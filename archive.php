@@ -449,7 +449,7 @@ class="<?= $journal === $journal_name ? "font-bold text-primary" : "text-on-surf
 <a class="font-body-sm text-body-sm text-on-primary-fixed-variant opacity-80 hover:opacity-100 transition-opacity cursor-pointer" href="#">Contact</a>
 </div>
 <span class="font-body-sm text-body-sm text-on-primary-fixed-variant opacity-60">
-                    © 2026 NII AR-AI. All rights reserved. Peer-reviewed for excellence.
+                    © 2026 NII AR-I. All rights reserved. Peer-reviewed for excellence.
                 </span>
 </div>
 </div>
