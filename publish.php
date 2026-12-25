@@ -381,7 +381,6 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 </div>
 <div>
 <p class="font-title-lg text-title-lg text-primary leading-tight mb-1">Journal of Science</p>
-<p class="text-code-sm font-code-sm text-secondary">Impact Factor: 4.2</p>
 </div>
 </div>
 <div class="pt-2 border-t border-outline-variant flex justify-between items-center">

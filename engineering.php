@@ -292,7 +292,6 @@ $view_count++;
 <aside class="w-full md:w-64 md:fixed md:h-[calc(100vh-80px)] bg-surface-container-low dark:bg-surface-container border-r border-outline-variant dark:border-outline flex flex-col gap-stack-md py-stack-lg z-40 overflow-y-auto">
 <div class="px-6 mb-stack-md">
 <h2 class="text-title-lg font-title-lg text-primary">International Journal of Engineering & Applied Physics</h2>
-<p class="text-body-sm font-body-sm text-on-surface-variant opacity-70">Impact Factor: 4.5</p>
 </div>
 <nav class="flex flex-col">
 <a class="text-primary dark:text-inverse-primary font-bold border-l-4 border-primary pl-4 py-3 bg-surface-container hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#aims">
@@ -466,19 +465,11 @@ $view_count++;
 <div class="grid grid-cols-2 gap-stack-md py-4 border-y border-outline-variant">
 <div>
 <p class="text-label-caps font-label-caps text-on-surface-variant">ISSN (PRINT)</p>
-<p class="text-code-sm font-code-sm">1045-8824</p>
+<p class="text-code-sm font-code-sm">Pending registration</p>
 </div>
 <div>
 <p class="text-label-caps font-label-caps text-on-surface-variant">ISSN (ONLINE)</p>
-<p class="text-code-sm font-code-sm">1045-8824</p>
-</div>
-<div>
-<p class="text-label-caps font-label-caps text-on-surface-variant">IMPACT FACTOR</p>
-<p class="text-title-lg font-title-lg text-secondary">4.456 (2026)</p>
-</div>
-<div>
-<p class="text-label-caps font-label-caps text-on-surface-variant">DOI PREFIX</p>
-<p class="text-code-sm font-code-sm">10.4562/ijai</p>
+<p class="text-code-sm font-code-sm">Pending registration</p>
 </div>
 </div>
 </div>
@@ -803,69 +794,6 @@ $view_count++;
 
 </div>
 </div>
-</section>
-<!-- Indexing Section -->
-<section class="mb-stack-xl pt-stack-lg border-t border-outline-variant">
-    <h2 class="text-label-caps font-label-caps text-on-surface-variant text-center mb-stack-lg">
-        INDEXED AND ABSTRACTED IN
-    </h2>
-
-    <div class="flex flex-wrap justify-center items-center gap-stack-xl grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
-
-        <a href="https://www.scopus.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Scopus
-            </div>
-        </a>
-
-        <a href="https://www.webofscience.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-32 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Web of Science
-            </div>
-        </a>
-
-        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-20 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                PubMed
-            </div>
-        </a>
-
-        <a href="https://www.crossref.org/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-28 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                CrossRef
-            </div>
-        </a>
-
-        <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Google Scholar
-            </div>
-        </a>
-
-        <a href="https://ui.adsabs.harvard.edu/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-28 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Harvard ADS
-            </div>
-        </a>
-
-        <a href="https://www.frontiersin.org/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Frontiers
-            </div>
-        </a>
-
-        <a href="https://www.questel.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-20 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                QUEST
-            </div>
-        </a>
-<a href="https://www.proquest.com/" target="_blank" rel="noopener noreferrer">
-    <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-        ProQuest
-    </div>
-</a>
-
-    </div>
 </section>
 </div>
 </main>
