@@ -244,13 +244,11 @@ Sign In
 <main class="max-w-container-max mx-auto px-margin-desktop py-stack-lg">
 <!-- Breadcrumbs -->
 <nav class="flex items-center gap-2 mb-stack-md text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest">
-<a class="hover:text-primary transition-colors" href="#">Archive</a>
+<a class="hover:text-primary transition-colors" href="archive.php">Archive</a>
+<?php if ($journal != ""): ?>
 <span class="material-symbols-outlined text-[12px]">chevron_right</span>
-<a class="hover:text-primary transition-colors" href="#">AI Journal</a>
-<span class="material-symbols-outlined text-[12px]">chevron_right</span>
-<a class="hover:text-primary transition-colors" href="#">Volume 14</a>
-<span class="material-symbols-outlined text-[12px]">chevron_right</span>
-<span class="text-primary font-bold">Issue 2</span>
+<span class="text-primary font-bold"><?= e($journal) ?></span>
+<?php endif; ?>
 </nav>
 <!-- Hero Section -->
 <section class="mb-stack-xl border-b border-outline-variant pb-stack-lg">
@@ -343,7 +341,7 @@ class="<?= $journal === $journal_name ? "font-bold text-primary" : "text-on-surf
 
 <!-- Volumes and Issues Accordion -->
 <div class="space-y-stack-sm mb-stack-xl">
-<!-- Volume 14 (Active) -->
+<!-- Published articles -->
 <div class="border border-outline-variant">
 <button class="w-full flex items-center justify-between p-4 bg-surface-container-low text-primary font-bold transition-all">
 <div class="flex items-center gap-2">
@@ -451,7 +449,7 @@ class="<?= $journal === $journal_name ? "font-bold text-primary" : "text-on-surf
 <a class="font-body-sm text-body-sm text-on-primary-fixed-variant opacity-80 hover:opacity-100 transition-opacity cursor-pointer" href="#">Contact</a>
 </div>
 <span class="font-body-sm text-body-sm text-on-primary-fixed-variant opacity-60">
-                    © 2024 Global Research Institute. All rights reserved. Peer-reviewed for excellence.
+                    © 2026 NII AR-AI. All rights reserved. Peer-reviewed for excellence.
                 </span>
 </div>
 </div>

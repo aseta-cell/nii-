@@ -1,7 +1,7 @@
 <?php
-// Editorial discussion prompts of Academia Institute.
+// Editorial discussion prompts of NII AR-AI.
 // These are questions from the editorial office that open a discussion. They are always
-// shown as "Editorial question · Academia Institute" and are never presented as comments
+// shown as "Editorial question · NII AR-AI" and are never presented as comments
 // written by readers or researchers.
 //
 // Loaded once into the discussion_prompts table (see discussion_lib.php); after that the

@@ -133,7 +133,7 @@ $view_count++;
 <html class="scroll-smooth" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>International Journal of Education | Academia Institute</title>
+<title>International Journal of Education | NII AR-AI</title>
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -263,7 +263,7 @@ $view_count++;
 <nav class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0 right-0 z-50 h-20">
 <div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-full">
 <div class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary">
-                Academia Institute
+                NII AR-AI
             </div>
 <div class="hidden md:flex gap-gutter items-center">
 <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-body-md text-body-md" href="about.html">About</a>
@@ -517,216 +517,15 @@ style="background-image: url
 <!-- Current Issue Section -->
 <section class="mb-stack-xl" id="issues">
 <div class="flex justify-between items-end mb-stack-md">
-<h2 class="text-headline-md font-headline-md text-primary">Current Issue</h2>
-<span class="text-label-caps font-label-caps text-on-surface-variant">Volume 14, Issue 2 • June 2024</span>
+<h2 class="text-headline-md font-headline-md text-primary">Issues</h2>
 </div>
-<!-- TABLE OF CONTENTS -->
-
-<div class="bg-surface-container-low border border-outline-variant rounded-lg p-6 mb-6">
-
-    <div class="flex items-center justify-between mb-5">
-
-        <h3 class="text-title-lg font-title-lg text-primary">
-
-            Table of Contents
-
-        </h3>
-
-        <span class="text-label-caps text-on-surface-variant">
-
-            Volume 14 · Issue 2
-
-        </span>
-
-    </div>
-
-
-    <div class="space-y-4">
-
-
-        <!-- ARTICLE 1 -->
-
-        <a
-            href="#article-1"
-            class="flex justify-between gap-4 py-3 border-b border-outline-variant hover:text-secondary transition-all"
-        >
-
-            <div>
-
-                <span class="text-label-caps text-secondary">
-                    RESEARCH ARTICLE
-                </span>
-
-                <p class="font-bold mt-1">
-
-                    Evaluation of the Efficiency of Air-Cushion Conveyor Modernization through Digital Monitoring and Modeling
-
-                </p>
-
-            </div>
-
-            <span class="font-mono text-sm whitespace-nowrap">
-
-                pp. 1–12
-
-            </span>
-
-        </a>
-
-
-        <!-- ARTICLE 2 -->
-
-        <a
-            href="#article-2"
-            class="flex justify-between gap-4 py-3 border-b border-outline-variant hover:text-secondary transition-all"
-        >
-
-            <div>
-
-                <span class="text-label-caps text-secondary">
-                    RESEARCH ARTICLE
-                </span>
-
-                <p class="font-bold mt-1">
-
-                    Research and Development of a Special Air Cushion Conveyor Design for the Transportation of Bulk Cargoes
-
-                </p>
-
-            </div>
-
-            <span class="font-mono text-sm whitespace-nowrap">
-
-                pp. 13–25
-
-            </span>
-
-        </a>
-
-
-        <!-- ARTICLE 3 -->
-
-        <a
-            href="#article-3"
-            class="flex justify-between gap-4 py-3 hover:text-secondary transition-all"
-        >
-
-            <div>
-
-                <span class="text-label-caps text-secondary">
-                    RESEARCH ARTICLE
-                </span>
-
-                <p class="font-bold mt-1">
-
-                    Testing and Analysis of Optimized Wire Arc Additively Manufactured Steel Trusses
-
-                </p>
-
-            </div>
-
-            <span class="font-mono text-sm whitespace-nowrap">
-
-                pp. 26–39
-
-            </span>
-
-        </a>
-
-    </div>
-
-</div>
-<!-- Article 1 -->
-<div class="paper-card bg-surface-container-lowest p-6 border border-outline-variant rounded shadow-sm">
-    <span class="text-label-caps font-label-caps text-secondary">RESEARCH ARTICLE</span>
-
-    <h3 class="text-title-lg font-title-lg text-primary mt-2 mb-3">
-        Visible Learning: A Synthesis of Over 800 Meta-Analyses Relating to Achievement
-    </h3>
-
-    <p class="text-body-sm font-body-sm italic text-on-surface-variant mb-4">
-        John Hattie
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-6">
+    <span class="text-label-caps font-label-caps text-secondary">FIRST ISSUE IN PREPARATION</span>
+    <p class="text-body-md font-body-md text-on-surface mt-2 mb-4">
+        The first issue of <strong><?= e($journal) ?></strong> is being prepared. Articles will appear here as PDF files after double-blind peer review.
     </p>
-
-    <div class="flex items-center gap-gutter text-code-sm font-code-sm">
-        <a class="text-secondary hover:underline flex items-center gap-1"
-           href="https://doi.org/10.4324/9780203887332"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[14px]">link</span>
-            10.4324/9780203887332
-        </a>
-
-        <span class="text-on-surface-variant opacity-50">|</span>
-
-        <span class="text-on-surface-variant">
-            Routledge (2009)
-        </span>
-    </div>
+    <a href="publish.php" class="inline-block bg-primary text-on-primary px-6 py-3 rounded-lg font-label-caps text-label-caps hover:opacity-90 transition">Submit a Manuscript</a>
 </div>
-
-<!-- Article 2 -->
-<div class="paper-card bg-surface-container-lowest p-6 border border-outline-variant rounded shadow-sm">
-    <span class="text-label-caps font-label-caps text-secondary">SYSTEMATIC REVIEW</span>
-
-    <h3 class="text-title-lg font-title-lg text-primary mt-2 mb-3">
-        The Effectiveness of Flipped Classrooms: A Meta-Analysis of the Evidence
-    </h3>
-
-    <p class="text-body-sm font-body-sm italic text-on-surface-variant mb-4">
-        Robert Talbert, Michael J. Bishop and colleagues
-    </p>
-
-    <div class="flex items-center gap-gutter text-code-sm font-code-sm">
-        <a class="text-secondary hover:underline flex items-center gap-1"
-           href="https://doi.org/10.1186/s41239-020-00218-8"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[14px]">link</span>
-            10.1186/s41239-020-00218-8
-        </a>
-
-        <span class="text-on-surface-variant opacity-50">|</span>
-
-        <span class="text-on-surface-variant">
-            International Journal of Educational Technology in Higher Education (2020)
-        </span>
-    </div>
-</div>
-
-<!-- Article 3 -->
-<div class="paper-card bg-surface-container-lowest p-6 border border-outline-variant rounded shadow-sm">
-    <span class="text-label-caps font-label-caps text-secondary">RESEARCH ARTICLE</span>
-
-    <h3 class="text-title-lg font-title-lg text-primary mt-2 mb-3">
-        Self-Regulated Learning: A Systematic Review of Educational Research
-    </h3>
-
-    <p class="text-body-sm font-body-sm italic text-on-surface-variant mb-4">
-        Barry J. Zimmerman
-    </p>
-
-    <div class="flex items-center gap-gutter text-code-sm font-code-sm">
-        <a class="text-secondary hover:underline flex items-center gap-1"
-           href="https://doi.org/10.1007/978-1-4614-3185-5_4"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[14px]">link</span>
-            10.1007/978-1-4614-3185-5_4
-        </a>
-
-        <span class="text-on-surface-variant opacity-50">|</span>
-
-        <span class="text-on-surface-variant">
-            Springer Handbook of Self-Regulation of Learning and Performance (2011)
-        </span>
-    </div>
-</div>
-</div>
-<button class="mt-stack-lg flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all">
-                        View All Past Issues
-                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
-</button>
 </section>
 </section>
 
@@ -794,9 +593,9 @@ style="background-image: url
 <footer class="bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline w-full py-stack-xl">
 <div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <div class="flex flex-col gap-4">
-<div class="text-label-caps font-label-caps text-primary dark:text-inverse-primary">Academia Institute</div>
+<div class="text-label-caps font-label-caps text-primary dark:text-inverse-primary">NII AR-AI</div>
 <p class="text-body-sm font-body-sm text-on-surface-variant">Elevating global research standards through rigorous peer review and high-impact publishing since 1924.</p>
-<p class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant mt-2">© 2024 Academia Research Institute. All rights reserved.</p>
+<p class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant mt-2">© 2026 NII AR-AI. All rights reserved.</p>
 </div>
 <div class="flex flex-col gap-2">
 <h4 class="text-label-caps font-label-caps text-primary mb-2">Navigation</h4>

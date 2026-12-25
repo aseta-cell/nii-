@@ -20,7 +20,7 @@ $selected_journal = $_GET["journal"] ?? "";
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Publish Article - Academia Institute</title>
+<title>Publish Article - NII AR-AI</title>
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
 <!-- Material Symbols -->
@@ -146,7 +146,7 @@ $selected_journal = $_GET["journal"] ?? "";
 <!-- TopNavBar -->
 <nav class="bg-surface border-b border-outline-variant h-20 flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto sticky top-0 z-50">
 <div class="flex items-center gap-gutter">
-<span class="text-title-lg font-title-lg font-bold text-primary">Academia Institute</span>
+<span class="text-title-lg font-title-lg font-bold text-primary">NII AR-AI</span>
 <div class="hidden md:flex gap-stack-lg">
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="about.html">About</a>
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="journals.html">Journals</a>
@@ -402,7 +402,7 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 <footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-xl">
 <div class="w-full py-stack-xl px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <div class="flex flex-col gap-2">
-<span class="text-label-caps font-label-caps text-primary uppercase">Academia Institute</span>
+<span class="text-label-caps font-label-caps text-primary uppercase">NII AR-AI</span>
 <p class="text-body-sm font-body-sm text-on-surface-variant max-w-xs">Advancing the boundaries of human knowledge through rigorous peer review and open dissemination of research.</p>
 </div>
 <div class="flex flex-col gap-4">
@@ -417,7 +417,7 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 </div>
 </div>
 <div class="flex flex-col gap-4 items-start md:items-end">
-<p class="text-body-sm font-body-sm text-on-surface-variant md:text-right">© 2024 Academia Research Institute. All rights reserved.</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant md:text-right">© 2026 NII AR-AI. All rights reserved.</p>
 <div class="flex gap-4">
 <span class="material-symbols-outlined text-on-surface-variant">language</span>
 <span class="material-symbols-outlined text-on-surface-variant">verified_user</span>
