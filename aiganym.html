@@ -36,14 +36,37 @@
   .video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 14px 34px rgba(28,25,23,.15)}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .yt{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent)}
+  .langs{display:flex;gap:6px}
+  .langs button{font:600 13px Inter,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+  .langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  body[data-lang="ru"] .l-en, body[data-lang="en"] .l-ru{display:none}
+  .series{margin-top:36px}
+  .sname{font:700 13px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .sname span{background:#fef3c7;color:var(--gold);border-radius:999px;padding:3px 9px;letter-spacing:0}
+  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+  .work{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .wnum{font:700 28px/1 "Playfair Display",Georgia,serif;color:var(--accent);min-width:40px}
+  .wbody{min-width:0;flex:1}
+  .work h3{font:700 22px/1.25 "Playfair Display",Georgia,serif;margin:0 0 4px}
+  .wmeta{margin:0 0 10px;font-size:13px;color:var(--muted)}
+  .wshort{margin:0 0 10px}
+  details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent);list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:" ↓"}
+  details[open] summary::after{content:" ↑"}
+  details p{margin:10px 0 0;color:#44403c;font-size:15px}
+  @media (max-width:760px){.works{grid-template-columns:1fr}.work{padding:16px;gap:12px}.wnum{font-size:22px;min-width:30px}}
   footer{border-top:1px solid var(--line);padding:24px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 </style>
 </head>
-<body>
+<body data-lang="ru">
 <header class="top">
   <div class="wrap">
     <b>Aiganym Asset</b>
-    <a href="about.html">← NII AR-I</a>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+      <a href="about.html">← NII AR-I</a>
+    </div>
   </div>
 </header>
 
@@ -53,6 +76,339 @@
       <span class="kicker">Художественные работы · Artworks</span>
       <h1>Айганым Асет<em>Aiganym Asset</em></h1>
       <p class="lead">Мои художественные работы и сертификаты.<br><span style="font-size:15px">My artworks and certificates.</span></p>
+    </div>
+  </section>
+
+  <section class="block" id="works" style="padding-top:0">
+    <div class="wrap">
+      <h2><span class="l-ru">Работы</span><span class="l-en">Works</span></h2>
+      <p class="sub"><span class="l-ru">18 произведений в четырёх сериях. Нажмите «Подробнее», чтобы прочитать полное описание.</span><span class="l-en">18 works in four series. Click “Read more” for the full description.</span></p>
+    <div class="series">
+      <h3 class="sname">Altered Silences <span>2</span></h3>
+      <div class="works">
+      <article class="work" id="work-01">
+        <span class="wnum">01</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Фрагменты Эдема</h3>
+            <p class="wmeta">Пастель на панели, декабрь 2026</p>
+            <p class="wshort">Женская фигура растворяется в потоках пастели рядом с багровым яблоком. Эдем становится вопросом познания и женской автономии.</p>
+            <details><summary>Подробнее</summary><p>Яблоко отсылает к мифологии Евы, однако фигура прочитывается как субъект познания, а не символ вины. Рассеянные прямоугольники напоминают мир, заново собранный после утраты невинности.</p><p>Плавные контуры Боттичелли и автономная геометрия Малевича образуют контрастные исторические параллели. Бирюзовые, розовые и жёлтые штрихи пересекают тело, а насыщенные блоки прерывают их движение на открытом коричневом основании.</p><p>Внутри коллекции Altered Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Fragments of Eden</h3>
+            <p class="wmeta">Pastel on board, December 2026</p>
+            <p class="wshort">A female figure dissolves into currents of pastel colour beside a crimson apple. Eden becomes a question of knowledge and feminine autonomy.</p>
+            <details><summary>Read more</summary><p>The apple invokes the mythology of Eve, but the figure can be read as an agent of knowledge rather than an emblem of guilt. The scattered rectangles suggest a world reconstructed after the loss of innocence.</p><p>Botticelli’s flowing contours and Malevich’s autonomous geometry offer contrasting historical parallels. Turquoise, pink and yellow strokes traverse the body, while saturated blocks interrupt their movement against the exposed brown support.</p><p>Within Altered Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-02">
+        <span class="wnum">02</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Искажённое сознание</h3>
+            <p class="wmeta">Краска на панели, декабрь 2026</p>
+            <p class="wshort">Усталое лицо возникает из беспокойного зелёного поля. Усталость становится искажением воспринимаемого мира.</p>
+            <details><summary>Подробнее</summary><p>Авторская тема — усталость, а не безумие. Лицо сохраняет индивидуальность, хотя его контуры словно распадаются под накопленным грузом переживаний.</p><p>Экспрессивный цвет напоминает фовизм и экспрессионизм, не предполагая прямого влияния. Плотные зелёные мазки окружают красные акценты лица и розовые участки; геометрические формы прерывают органический ритм.</p><p>Внутри коллекции Altered Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Distorted Consciousness</h3>
+            <p class="wmeta">Paint on board, December 2026</p>
+            <p class="wshort">A tired face emerges from a turbulent green field. Exhaustion becomes a distortion of the perceptual world.</p>
+            <details><summary>Read more</summary><p>The artist’s subject is exhaustion rather than madness. The face retains its identity even as its contours seem to disintegrate under the accumulated weight of experience.</p><p>The expressive colour recalls Fauvism and Expressionism without implying direct influence. Dense green strokes surround red facial accents and pink passages; geometric forms interrupt the organic rhythm.</p><p>Within Altered Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="series">
+      <h3 class="sname">Cosmic Silences <span>7</span></h3>
+      <div class="works">
+      <article class="work" id="work-03">
+        <span class="wnum">03</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>За взглядом</h3>
+            <p class="wmeta">Краска на бумаге, март 2026</p>
+            <p class="wshort">Маленькая казахская девочка смотрит сквозь рамку, образованную руками. Её открытый глаз противостоит молчанию вокруг насилия над женщинами.</p>
+            <details><summary>Подробнее</summary><p>Художница обращается к бытовому насилию и ущемлению прав женщин в патриархальных социальных структурах Казахстана. Ребёнок становится свидетелем истины, которую взрослые могут отказываться признавать.</p><p>Фронтальный глаз напоминает прямой взгляд портретной традиции, а руки обращают вспять логику сокрытия. Красные поля, охристые оттенки кожи и серебристые украшения усиливают напряжение между культурной принадлежностью и сопротивлением.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Behind the Gaze</h3>
+            <p class="wmeta">Paint on paper, March 2026</p>
+            <p class="wshort">A young Kazakh girl looks through a frame formed by her hands. Her visible eye refuses the silence surrounding violence against women.</p>
+            <details><summary>Read more</summary><p>The artist addresses domestic violence and the suppression of women’s rights in patriarchal social structures in Kazakhstan. The child becomes a witness to truths that adults may refuse to acknowledge.</p><p>The frontal eye recalls the confrontational gaze of portraiture, while the hands reverse the logic of concealment. Red fields, ochre skin tones and silver-coloured ornaments intensify the tension between cultural belonging and resistance.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-04">
+        <span class="wnum">04</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Вселенная сквозь глаз</h3>
+            <p class="wmeta">Краска на бумаге, март 2026</p>
+            <p class="wshort">Глаз возникает над планетарным горизонтом под полем звёзд и орнаментальных знаков. Космос становится языком восприятия.</p>
+            <details><summary>Подробнее</summary><p>Композиция предлагает прочтение зрения как связи индивидуального сознания с космическим масштабом. Повторяющиеся знаки соединяют измеримую Вселенную и символическое воображение.</p><p>Криволинейные мотивы напоминают орнаментальные традиции Центральной Азии, а глаз допускает сопоставление с образностью Магритта. Серебристо-белые знаки выделяются на индиго и фиолетовом фоне, голубая планетарная дуга закрепляет композицию.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Universe Through an Eye</h3>
+            <p class="wmeta">Paint on paper, March 2026</p>
+            <p class="wshort">An eye rises over a planetary horizon beneath a field of stars and ornamental signs. The cosmos becomes a language of perception.</p>
+            <details><summary>Read more</summary><p>The composition invites a reading of vision as a relationship between individual consciousness and cosmic scale. Repeated signs mediate between the measurable universe and the symbolic imagination.</p><p>The curvilinear motifs recall Central Asian ornamental traditions, while the eye invites comparison with Magritte’s ocular imagery. Silver-white marks stand against indigo and violet, and the blue planetary arc anchors the composition.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-05">
+        <span class="wnum">05</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Анатомия зрения</h3>
+            <p class="wmeta">Графит на бумаге, март 2026</p>
+            <p class="wshort">Центральный глаз окружён множеством глазоподобных форм. Зрение становится сетью, а не единственной точкой власти.</p>
+            <details><summary>Подробнее</summary><p>Умножение глаз нарушает единство наблюдающего субъекта. Зрение предстаёт рекурсивным процессом, в котором каждый акт наблюдения порождает новую перспективу.</p><p>Кубистическая множественность перспектив и сюрреалистическое перемещение телесных форм дают основания для сопоставления. Переплетённые эллиптические полосы, переменный нажим графита и диагональные скопления создают движение на открытой бумаге.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Anatomy of Sight</h3>
+            <p class="wmeta">Graphite on paper, March 2026</p>
+            <p class="wshort">A central eye is surrounded by proliferating ocular forms. Vision becomes a network rather than a single point of authority.</p>
+            <details><summary>Read more</summary><p>The multiplication of eyes destabilizes the unity of the observing subject. Seeing is presented as a recursive process in which each act of observation generates another perspective.</p><p>Cubist simultaneity and Surrealist bodily displacement provide useful comparisons. Interlocking elliptical bands, varying graphite pressure and diagonal clusters create movement against open paper.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-06">
+        <span class="wnum">06</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Змей восприятия</h3>
+            <p class="wmeta">Графит на бумаге, март 2026</p>
+            <p class="wshort">Свернувшийся змей окружает отдельный глаз. Познание предстаёт круговым движением между откровением и неопределённостью.</p>
+            <details><summary>Подробнее</summary><p>Змей может обозначать двойственность знания: восприятие открывает доступ к действительности, одновременно устанавливая собственные пределы. Круг делает взгляд защищённым и ограниченным.</p><p>Конфигурация напоминает уроборос, не воспроизводя традиционный образ змея, кусающего хвост. Повторяющиеся чешуйки, треугольные мотивы и концентрические контуры организуют рисунок вокруг оптического центра.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Serpent of Perception</h3>
+            <p class="wmeta">Graphite on paper, March 2026</p>
+            <p class="wshort">A coiled serpent encloses an isolated eye. Knowledge appears as a circular movement between revelation and uncertainty.</p>
+            <details><summary>Read more</summary><p>The serpent may signify the ambivalence of knowledge: perception offers access to reality while also imposing its own limits. The circular enclosure makes the gaze both protected and constrained.</p><p>The configuration recalls the ouroboros without reproducing its conventional tail-biting form. Repeated scales, triangular motifs and concentric contours organize the graphite drawing around its optical centre.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-07">
+        <span class="wnum">07</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Будущее</h3>
+            <p class="wmeta">Краска на бумаге, март 2026</p>
+            <p class="wshort">Вселенная обретает анатомию глаза: звёзды формируют его контуры, а небесные тела образуют оптический центр.</p>
+            <details><summary>Подробнее</summary><p>Задуманная горизонтально работа обращает отношения наблюдателя и наблюдаемого. Будущее становится неизвестным горизонтом сознания, а не предопределённой целью.</p><p>«Ложное зеркало» Магритта даёт параллель: здесь сам космос формирует анатомию глаза. Серебристо-серый диск, сияющие жёлтые кольца и фиолетовые переходы соединяются со звёздным периметром на тёмном фоне.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Future</h3>
+            <p class="wmeta">Paint on paper, March 2026</p>
+            <p class="wshort">The universe assumes the anatomy of an eye: stars delineate its contours, while celestial bodies form its optical centre.</p>
+            <details><summary>Read more</summary><p>Conceived horizontally, the work reverses the relationship between observer and observed. The future becomes an unknown horizon of consciousness rather than a predetermined destination.</p><p>Magritte’s The False Mirror offers a parallel: here the cosmos itself generates ocular anatomy. A silver-grey disc, incandescent yellow rings and violet transitions meet a stellar perimeter against darkness.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-08">
+        <span class="wnum">08</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Архитектура сознания</h3>
+            <p class="wmeta">Графит на бумаге, март 2026</p>
+            <p class="wshort">Мозг становится внутренней Вселенной, концептуальный центр которой занимает глаз.</p>
+            <details><summary>Подробнее</summary><p>Анатомическая структура становится метафорой сознания, наблюдающего себя. Память, воображение и восприятие прочитываются как взаимосвязанные условия субъектности.</p><p>Анатомические исследования Леонардо и сюрреалистические смещения дают контрастные параллели. Мозговые контуры, тёмные графитовые дуги и незаполненная бумага устанавливают иерархию визуальной интенсивности.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Architecture of Consciousness</h3>
+            <p class="wmeta">Graphite on paper, March 2026</p>
+            <p class="wshort">The brain becomes an interior universe in which an eye occupies the conceptual centre.</p>
+            <details><summary>Read more</summary><p>The anatomical structure becomes a metaphor for consciousness observing itself. Memory, imagination and perception can be understood as interdependent conditions of subjectivity.</p><p>Leonardo’s anatomical studies and Surrealist displacements offer contrasting precedents. Cerebral contours, dark graphite arcs and unmarked paper establish a hierarchy of visual intensity.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-09">
+        <span class="wnum">09</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>До познания</h3>
+            <p class="wmeta">Графит на бумаге, март 2026</p>
+            <p class="wshort">Женщина, яблоко и змей существуют в остановленном мгновении перед познанием.</p>
+            <details><summary>Подробнее</summary><p>Рисунок предлагает переосмыслить Еву как субъект, стоящий перед возможностью интеллектуальной трансформации. Его темпоральность — время ещё не принятого решения.</p><p>Ренессансные изображения Евы образуют иконографический контекст. Плотная графитовая масса волос обрамляет легко моделированное лицо, а яблоко и змеевидный контур уравновешивают портрет.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Before Knowledge</h3>
+            <p class="wmeta">Graphite on paper, March 2026</p>
+            <p class="wshort">A woman, an apple and a serpent inhabit the suspended instant before knowledge.</p>
+            <details><summary>Read more</summary><p>The drawing invites a reconsideration of Eve as a subject confronting the possibility of intellectual transformation. Its temporality is that of a decision not yet made.</p><p>Renaissance representations of Eve provide an iconographic context. Dense graphite hair frames the lightly modelled face, while the apple and serpentine contour balance the portrait.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="series">
+      <h3 class="sname">Dissonant Silences <span>4</span></h3>
+      <div class="works">
+      <article class="work" id="work-10">
+        <span class="wnum">10</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Расстояние между нами</h3>
+            <p class="wmeta">Краска на панели, декабрь 2026</p>
+            <p class="wshort">Красная, голубая и жёлтая планетарные формы существуют в тёмном космическом поле. Расстояние становится видимым условием их сосуществования.</p>
+            <details><summary>Подробнее</summary><p>Часть единой составной Вселенной, панель представляет планеты за пределами привычной сферической геометрии. Интервалы между ними столь же значимы, как сами тела.</p><p>Супрематическая пространственная абстракция даёт формальную параллель. Грубые чёрно-коричневые мазки окружают насыщенные формы; голубая обрезана краем, жёлтая закреплена внизу.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Distance Between Us</h3>
+            <p class="wmeta">Paint on board, December 2026</p>
+            <p class="wshort">Red, cyan and yellow planetary forms inhabit a dark cosmic field. Distance becomes the visible condition of their coexistence.</p>
+            <details><summary>Read more</summary><p>Part of a larger composite universe, the panel imagines planets beyond conventional spherical geometry. The intervals between them are as significant as the bodies themselves.</p><p>Suprematist spatial abstraction offers a formal parallel. Rough black-brown brushwork surrounds isolated saturated shapes, with cyan cut by the edge and yellow anchored below.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-11">
+        <span class="wnum">11</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Хрупкая связь</h3>
+            <p class="wmeta">Краска на панели, декабрь 2026</p>
+            <p class="wshort">Розовая планетарная форма и зелёный квадрат соединены хрупким красным следом.</p>
+            <details><summary>Подробнее</summary><p>Внутри составной Вселенной панель исследует связь сквозь космическое разделение. Неправильная геометрия планет противостоит привычным астрономическим условностям.</p><p>Автономные формы напоминают геометрическую абстракцию, однако видимые мазки противостоят механической точности. Широкая розовая масса сужается к красной нити над зелёным квадратом.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Fragile Connection</h3>
+            <p class="wmeta">Paint on board, December 2026</p>
+            <p class="wshort">A pink planetary form and a green square are linked by a tenuous red trace.</p>
+            <details><summary>Read more</summary><p>Within the composite universe, the panel considers connection across cosmic separation. The irregular planetary geometry resists familiar astronomical conventions.</p><p>The autonomous forms recall geometric abstraction, but the visible brushwork resists mechanical precision. A broad pink mass narrows towards a red filament above the green square.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-12">
+        <span class="wnum">12</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Фрагменты присутствия</h3>
+            <p class="wmeta">Краска на панели, декабрь 2026</p>
+            <p class="wshort">Розовый, голубой и светящийся зелёный возникают из тёмного поля как фрагменты необычной планетарной системы.</p>
+            <details><summary>Подробнее</summary><p>Панель является частью большой Вселенной, где планетарные тела не обязаны иметь сферическую форму. Присутствие фиксируется через цвет, масштаб и пространственное разделение.</p><p>Работа напоминает напряжение фигуры и фона в модернистской абстракции. Широкая неправильная зелёная масса контрастирует с меньшими розовой и голубой формами и фактурным тёмным основанием.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Fragments of Presence</h3>
+            <p class="wmeta">Paint on board, December 2026</p>
+            <p class="wshort">Pink, cyan and luminous green emerge from a dark field as fragments of an unconventional planetary system.</p>
+            <details><summary>Read more</summary><p>The panel is a constituent of a larger universe in which planetary bodies need not conform to spherical form. Presence is registered through colour, scale and spatial separation.</p><p>The work recalls the tension between figure and ground in modernist abstraction. A broad irregular green mass contrasts with smaller pink and cyan forms and the textured dark support.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-13">
+        <span class="wnum">13</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Геометрия хаоса</h3>
+            <p class="wmeta">Краска на панели, декабрь 2026</p>
+            <p class="wshort">Земля предстаёт бурным полем цвета и движения внутри большой воображаемой Вселенной.</p>
+            <details><summary>Подробнее</summary><p>Художница связывает эту яркую панель со своим видением Земли. Её цветовое изобилие контрастирует с тёмными планетарными панелями, образуя составную космологию, а не отдельный пейзаж.</p><p>Жестовая абстракция даёт параллель энергичным мазкам. Багровый вихрь, голубые потоки, пурпурный прямоугольник и угловатые органические скопления создают конкурирующие ритмы.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Geometry of Chaos</h3>
+            <p class="wmeta">Paint on board, December 2026</p>
+            <p class="wshort">Earth appears as an exuberant field of colour and motion within a larger imagined universe.</p>
+            <details><summary>Read more</summary><p>The artist identifies this vivid panel with her own vision of Earth. Its chromatic abundance contrasts with the dark planetary panels, forming a composite cosmology rather than an isolated landscape.</p><p>Gestural abstraction offers a parallel for the energetic marks. A crimson vortex, blue currents, magenta rectangle and jagged organic clusters establish competing rhythms across the exposed ground.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="series">
+      <h3 class="sname">Chromatic Silences <span>5</span></h3>
+      <div class="works">
+      <article class="work" id="work-14">
+        <span class="wnum">14</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Пространство между цветами</h3>
+            <p class="wmeta">Краска на панели, дата не зафиксирована</p>
+            <p class="wshort">Фронтальное лицо существует в промежутках между насыщенными прямоугольниками. Индивидуальность возникает в пространстве, оставленном цветом.</p>
+            <details><summary>Подробнее</summary><p>Лицо соединяет автономию цвета и устойчивость человеческой субъектности. Незаполненные промежутки активны, а не пусты.</p><p>Геометрическая абстракция и модернистский портрет дают контрастные параллели. Охристые тона лица, красные щёки и тёмные глаза прерывают окружающие розовые, жёлтые и красные прямоугольники.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Space Between Colours</h3>
+            <p class="wmeta">Paint on board, Date unrecorded</p>
+            <p class="wshort">A frontal face inhabits the intervals between saturated rectangles. Identity emerges from the space that colour leaves open.</p>
+            <details><summary>Read more</summary><p>The face mediates between the autonomy of colour and the persistence of human subjectivity. The unpainted intervals are active rather than empty.</p><p>Geometric abstraction and modernist portraiture offer contrasting precedents. Ochre facial tones, red cheeks and dark eyes interrupt the surrounding pink, yellow and red rectangles.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-15">
+        <span class="wnum">15</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Шахматы вслепую</h3>
+            <p class="wmeta">Смешанная техника, дата не зафиксирована</p>
+            <p class="wshort">Две фигуры с повязками на глазах обращены друг к другу среди фрагментов шахматного пространства. Стратегия разворачивается без уверенности зрения.</p>
+            <details><summary>Подробнее</summary><p>Работа раскрывает парадокс принятия решений при неполном знании. Шахматные фигуры обозначают систему правил, а повязки лишают доступа к её видимому порядку.</p><p>Шахматный мотив допускает сопоставление с интересом Марселя Дюшана к стратегическому мышлению. Зелёные полосы пересекают охристые профили, синие фигуры и цветовые блоки формируют раздробленную сетку.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Blindfold Chess</h3>
+            <p class="wmeta">Mixed media, Date unrecorded</p>
+            <p class="wshort">Two blindfolded figures confront one another across a fragmented chess-like field. Strategy unfolds without the certainty of sight.</p>
+            <details><summary>Read more</summary><p>The work stages the paradox of decision-making under incomplete knowledge. The chess pieces suggest a system of rules, while the blindfolds withhold access to its visible order.</p><p>The chess motif invites comparison with Marcel Duchamp’s interest in strategic thought. Green bands cross ochre profiles, while blue pieces and coloured blocks create a fractured grid.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-16">
+        <span class="wnum">16</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Три синие слезы</h3>
+            <p class="wmeta">Краска на панели, дата не зафиксирована</p>
+            <p class="wshort">Три синие слезы нарушают тёплую палитру фронтального лица. Эмоция становится небольшим, но решающим цветовым разрывом.</p>
+            <details><summary>Подробнее</summary><p>Композиция делает уязвимость видимой, не требуя повествовательного объяснения. Слёзы противостоят кажущемуся порядку окружающего геометрического поля.</p><p>Экспрессионистический портрет даёт параллель ненатуралистическому цвету. Синие знаки контрастируют с охристыми и красными участками лица, а розовые и жёлтые прямоугольники формируют прерывистый фон.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Three Blue Tears</h3>
+            <p class="wmeta">Paint on board, Date unrecorded</p>
+            <p class="wshort">Three blue tears interrupt the warm palette of a frontal face. Emotion becomes a small but decisive chromatic rupture.</p>
+            <details><summary>Read more</summary><p>The composition makes vulnerability visible without requiring a narrative explanation. The tears resist the apparent order of the surrounding geometric field.</p><p>Expressionist portraiture provides a comparison for the non-naturalistic colour. Blue marks contrast with ochre and red facial areas, while pink and yellow rectangles establish a discontinuous background.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-17">
+        <span class="wnum">17</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Тяжесть их взглядов</h3>
+            <p class="wmeta">Краска на панели, дата не зафиксирована</p>
+            <p class="wshort">Коричневые геометрические фигуры и круги населяют сияющее жёлтое поле. Взгляд становится пространственным давлением.</p>
+            <details><summary>Подробнее</summary><p>Упрощённые тела напоминают социальный опыт пребывания под чужим взглядом. Их отношения выражаются масштабом, близостью и распределением внимания, а не индивидуальным сходством.</p><p>Схематические фигуры Пауля Клее дают формальную параллель. Тонкие линии соединяют круги и прямоугольные тела, а интенсивный жёлтый фон придаёт каждому коричневому знаку оптическую выразительность.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>The Weight of Their Gaze</h3>
+            <p class="wmeta">Paint on board, Date unrecorded</p>
+            <p class="wshort">Brown geometric figures and circular forms populate a luminous yellow field. The gaze becomes a spatial pressure.</p>
+            <details><summary>Read more</summary><p>The simplified bodies suggest the social experience of being observed. Their relationships are conveyed through scale, proximity and the distribution of visual attention rather than individual likeness.</p><p>Paul Klee’s schematic figures offer a formal parallel. Thin stems connect circles and rectangular bodies, while the intense yellow ground makes every brown mark optically assertive.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="work" id="work-18">
+        <span class="wnum">18</span>
+        <div class="wbody">
+          <div class="l-ru">
+            <h3>Солнечная дуга</h3>
+            <p class="wmeta">Краска, дата не зафиксирована</p>
+            <p class="wshort">Зелёная дуга и красные лучи пересекают сияющее оранжево-жёлтое поле. Солнечная энергия становится геометрией восприятия.</p>
+            <details><summary>Подробнее</summary><p>Композиция превращает солнечный мотив в систему знаков, а не натуралистический пейзаж. Формы выражают напряжение между лучистой энергией и пространственным порядком.</p><p>Исследования цвета и формы Кандинского дают историческую параллель. Зелёная дуга, красные диагонали, круглые акценты и прямоугольные блоки организуют тёплое цветовое поле.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></details>
+          </div>
+          <div class="l-en">
+            <h3>Solar Arc</h3>
+            <p class="wmeta">Paint, Date unrecorded</p>
+            <p class="wshort">A green arc and red rays traverse an incandescent orange-yellow field. Solar energy becomes a geometry of perception.</p>
+            <details><summary>Read more</summary><p>The composition transforms the solar motif into a system of signs rather than a naturalistic landscape. Its forms suggest the tension between radiant energy and spatial order.</p><p>Kandinsky’s investigations of colour and form offer a historical parallel. The curved green band, red diagonals, circular accents and rectangular blocks organize a warm chromatic field.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></details>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -163,5 +519,14 @@
 </main>
 
 <footer>© 2026 Aiganym Asset · <a href="about.html">NII AR-I</a></footer>
+<script>
+document.querySelectorAll(".langs button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.body.dataset.lang = b.dataset.l;
+    document.documentElement.lang = b.dataset.l;
+    document.querySelectorAll(".langs button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+});
+</script>
 </body>
 </html>
