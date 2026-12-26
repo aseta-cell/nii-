@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiganym Aset · Айганым Асет</title>
+<meta name="description" content="Айганым Асет — художественные работы, видео и сертификаты. Aiganym Aset — artworks, video and certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050505;--ink:#f3f1ec;--muted:#8d8a84;--dim:#5e5b56;--line:rgba(243,241,236,.14);--bronze:#b8743a;--bronze2:#7a4a22;--amber:#d9822b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(60vw 40vw at 15% 10%,rgba(184,116,58,.13),transparent 60%),
+               radial-gradient(50vw 40vw at 90% 45%,rgba(120,140,170,.08),transparent 60%),
+               radial-gradient(60vw 50vw at 30% 95%,rgba(217,130,43,.08),transparent 60%)}
+  a{color:inherit}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+  body[data-lang="ru"] .l-en, body[data-lang="en"] .l-ru{display:none}
+  .cap{font:500 11px/1.3 "Archivo Narrow",Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+
+  .top{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+  .top a{text-decoration:none}
+  .langs{display:flex;gap:6px;align-items:center}
+  .langs button{font:500 11px "Archivo Narrow",sans-serif;letter-spacing:.14em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+
+  .hero{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 30px}
+  .hero h1{font:500 clamp(44px,9vw,104px)/.95 "Archivo Narrow",Inter,sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:0}
+  .hero .sub{margin:14px 0 0;color:var(--muted)}
+  .hero .quote{margin:26px auto 0;max-width:420px;font-size:12px;line-height:1.5;color:var(--ink)}
+  .hero .quote small{display:block;color:var(--dim);margin-top:4px}
+  .bar{width:130px;height:3px;background:var(--amber);border-radius:2px;margin:44px auto 0;opacity:.85}
+  .scroll{margin-top:18px;color:var(--muted);font-size:18px}
+
+  .sec{padding:70px 0 30px}
+  .sec-head{display:flex;align-items:baseline;gap:24px;margin-bottom:18px}
+  .sec-head h2{font:400 15px "Archivo Narrow",sans-serif;letter-spacing:.06em;margin:0}
+  .sec-head .n{font:400 15px "Archivo Narrow",sans-serif;color:var(--ink)}
+  .intro{max-width:300px;font-size:11.5px;line-height:1.45;color:var(--ink);margin:0}
+
+  .series{display:flex;align-items:center;gap:14px;margin:64px 0 10px}
+  .sline{flex:0 0 40px;height:1px;background:var(--bronze)}
+  .sname{font:500 13px "Archivo Narrow",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin:0}
+  .scount{font:400 12px "Archivo Narrow",sans-serif;color:var(--dim)}
+
+  .work{max-width:560px;padding:34px 0;border-top:1px solid var(--line)}
+  .work.right{margin-left:auto;text-align:right}
+  .wtag{font:500 11px "Archivo Narrow",sans-serif;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .wtag span{color:var(--dim);margin-left:8px}
+  .work h3{font:500 clamp(30px,4.6vw,48px)/1 "Archivo Narrow",Inter,sans-serif;text-transform:uppercase;letter-spacing:-.005em;margin:10px 0 8px}
+  .wmeta{font-size:11px;color:var(--muted);margin:0 0 14px;letter-spacing:.02em}
+  .wshort{font-size:14px;line-height:1.55;margin:0 0 16px;color:#d8d5cf}
+  details summary{list-style:none;cursor:pointer;display:inline-block}
+  details summary::-webkit-details-marker{display:none}
+  .pill{display:inline-block;font:500 11px "Archivo Narrow",sans-serif;letter-spacing:.08em;background:var(--ink);color:#000;border-radius:999px;padding:5px 14px}
+  details[open] .pill{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .wdesc{margin-top:14px;text-align:left}
+  .wdesc p{font-size:12.5px;line-height:1.6;color:#bdb9b2;margin:0 0 10px}
+
+  .bigquote{text-align:center;padding:70px 0 20px}
+  .bigquote .mark{font:600 74px/1 "Archivo Narrow",sans-serif;color:var(--ink)}
+  .bigquote p{max-width:460px;margin:6px auto 0;font-size:12.5px;line-height:1.5}
+  .bigquote small{display:block;margin-top:8px;color:var(--dim);font-size:11px}
+
+  .tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .ticket{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fdf6ee;aspect-ratio:3/4;padding:14px 12px;border-radius:4px;
+    background:linear-gradient(160deg,#c98a4c 0%,var(--bronze) 35%,var(--bronze2) 100%);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .2s,box-shadow .2s}
+  .ticket:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 24px 50px rgba(0,0,0,.7)}
+  .tk-top{font:500 9px "Archivo Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+  .tk-title{font:600 22px/1 "Archivo Narrow",sans-serif;text-transform:uppercase;margin-top:auto}
+  .tk-line{height:1px;background:rgba(255,255,255,.45)}
+  .tk-bot{font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .tk-go{align-self:flex-start;font:500 10px "Archivo Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.35);padding:4px 9px;border-radius:999px;margin-top:4px}
+
+  .video{position:relative;padding-top:56.25%;background:#000;border:1px solid var(--line)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .yt{display:inline-block;margin-top:12px;text-decoration:none}
+
+  footer{position:relative;z-index:1;padding:60px 0 40px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  footer nav{display:flex;flex-direction:column;gap:4px}
+  footer nav a{text-decoration:none;color:var(--muted)}
+  footer nav a:hover{color:var(--ink)}
+  footer .fin{max-width:340px;font-size:11px;line-height:1.4;text-align:right;color:var(--muted)}
+
+  @media (max-width:640px){
+    .work.right{margin-left:0;text-align:left}
+    .sec-head{flex-wrap:wrap;gap:10px}
+    .intro{max-width:none}
+    .tickets{grid-template-columns:repeat(2,1fr)}
+    footer .fin{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){.ticket{transition:none}}
+</style>
+</head>
+<body data-lang="ru">
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="cap">Aiganym Aset</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+      <a href="about.html" class="cap" style="margin-left:10px;color:var(--muted)">NII AR-I</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Aiganym<br>Aset</h1>
+      <p class="sub cap">[ Айганым Асет ]</p>
+      <p class="quote"><span class="l-ru">Искусство не воспроизводит видимое, а делает видимым.</span><span class="l-en">Art does not reproduce the visible; rather, it makes visible.</span><small>— Paul Klee</small></p>
+      <div class="bar"></div>
+      <div class="scroll" aria-hidden="true">⌄</div>
+    </div>
+  </section>
+
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="l-ru">работы</span><span class="l-en">works</span></h2><span class="n">[ 018 ]</span></div>
+      <p class="intro"><span class="l-ru">Восемнадцать произведений в четырёх сериях — Altered, Cosmic, Dissonant и Chromatic Silences. Каждая работа — вопрос о том, как форма и цвет становятся опытом.</span><span class="l-en">Eighteen works in four series — Altered, Cosmic, Dissonant and Chromatic Silences. Each work asks how form and colour become experience.</span></p>
+  <div class="series"><span class="sline"></span><h3 class="sname">Altered Silences</h3><span class="scount">[ 002 ]</span></div>
+    <article class="work left" id="work-01">
+      <div class="wtag">[ 01 ] <span>Altered Silences</span></div>
+      <div class="l-ru">
+        <h3>Фрагменты Эдема</h3>
+        <p class="wmeta">Пастель на панели, декабрь 2026</p>
+        <p class="wshort">Женская фигура растворяется в потоках пастели рядом с багровым яблоком. Эдем становится вопросом познания и женской автономии.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Яблоко отсылает к мифологии Евы, однако фигура прочитывается как субъект познания, а не символ вины. Рассеянные прямоугольники напоминают мир, заново собранный после утраты невинности.</p><p>Плавные контуры Боттичелли и автономная геометрия Малевича образуют контрастные исторические параллели. Бирюзовые, розовые и жёлтые штрихи пересекают тело, а насыщенные блоки прерывают их движение на открытом коричневом основании.</p><p>Внутри коллекции Altered Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Fragments of Eden</h3>
+        <p class="wmeta">Pastel on board, December 2026</p>
+        <p class="wshort">A female figure dissolves into currents of pastel colour beside a crimson apple. Eden becomes a question of knowledge and feminine autonomy.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The apple invokes the mythology of Eve, but the figure can be read as an agent of knowledge rather than an emblem of guilt. The scattered rectangles suggest a world reconstructed after the loss of innocence.</p><p>Botticelli’s flowing contours and Malevich’s autonomous geometry offer contrasting historical parallels. Turquoise, pink and yellow strokes traverse the body, while saturated blocks interrupt their movement against the exposed brown support.</p><p>Within Altered Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work right" id="work-02">
+      <div class="wtag">[ 02 ] <span>Altered Silences</span></div>
+      <div class="l-ru">
+        <h3>Искажённое сознание</h3>
+        <p class="wmeta">Краска на панели, декабрь 2026</p>
+        <p class="wshort">Усталое лицо возникает из беспокойного зелёного поля. Усталость становится искажением воспринимаемого мира.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Авторская тема — усталость, а не безумие. Лицо сохраняет индивидуальность, хотя его контуры словно распадаются под накопленным грузом переживаний.</p><p>Экспрессивный цвет напоминает фовизм и экспрессионизм, не предполагая прямого влияния. Плотные зелёные мазки окружают красные акценты лица и розовые участки; геометрические формы прерывают органический ритм.</p><p>Внутри коллекции Altered Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Distorted Consciousness</h3>
+        <p class="wmeta">Paint on board, December 2026</p>
+        <p class="wshort">A tired face emerges from a turbulent green field. Exhaustion becomes a distortion of the perceptual world.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The artist’s subject is exhaustion rather than madness. The face retains its identity even as its contours seem to disintegrate under the accumulated weight of experience.</p><p>The expressive colour recalls Fauvism and Expressionism without implying direct influence. Dense green strokes surround red facial accents and pink passages; geometric forms interrupt the organic rhythm.</p><p>Within Altered Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+  <div class="series"><span class="sline"></span><h3 class="sname">Cosmic Silences</h3><span class="scount">[ 007 ]</span></div>
+    <article class="work left" id="work-03">
+      <div class="wtag">[ 03 ] <span>Cosmic Silences</span></div>
+      <div class="l-ru">
+        <h3>За взглядом</h3>
+        <p class="wmeta">Краска на бумаге, март 2026</p>
+        <p class="wshort">Маленькая казахская девочка смотрит сквозь рамку, образованную руками. Её открытый глаз противостоит молчанию вокруг насилия над женщинами.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Художница обращается к бытовому насилию и ущемлению прав женщин в патриархальных социальных структурах Казахстана. Ребёнок становится свидетелем истины, которую взрослые могут отказываться признавать.</p><p>Фронтальный глаз напоминает прямой взгляд портретной традиции, а руки обращают вспять логику сокрытия. Красные поля, охристые оттенки кожи и серебристые украшения усиливают напряжение между культурной принадлежностью и сопротивлением.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Behind the Gaze</h3>
+        <p class="wmeta">Paint on paper, March 2026</p>
+        <p class="wshort">A young Kazakh girl looks through a frame formed by her hands. Her visible eye refuses the silence surrounding violence against women.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The artist addresses domestic violence and the suppression of women’s rights in patriarchal social structures in Kazakhstan. The child becomes a witness to truths that adults may refuse to acknowledge.</p><p>The frontal eye recalls the confrontational gaze of portraiture, while the hands reverse the logic of concealment. Red fields, ochre skin tones and silver-coloured ornaments intensify the tension between cultural belonging and resistance.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work right" id="work-04">
+      <div class="wtag">[ 04 ] <span>Cosmic Silences</span></div>
+      <div class="l-ru">
+        <h3>Вселенная сквозь глаз</h3>
+        <p class="wmeta">Краска на бумаге, март 2026</p>
+        <p class="wshort">Глаз возникает над планетарным горизонтом под полем звёзд и орнаментальных знаков. Космос становится языком восприятия.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Композиция предлагает прочтение зрения как связи индивидуального сознания с космическим масштабом. Повторяющиеся знаки соединяют измеримую Вселенную и символическое воображение.</p><p>Криволинейные мотивы напоминают орнаментальные традиции Центральной Азии, а глаз допускает сопоставление с образностью Магритта. Серебристо-белые знаки выделяются на индиго и фиолетовом фоне, голубая планетарная дуга закрепляет композицию.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Universe Through an Eye</h3>
+        <p class="wmeta">Paint on paper, March 2026</p>
+        <p class="wshort">An eye rises over a planetary horizon beneath a field of stars and ornamental signs. The cosmos becomes a language of perception.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The composition invites a reading of vision as a relationship between individual consciousness and cosmic scale. Repeated signs mediate between the measurable universe and the symbolic imagination.</p><p>The curvilinear motifs recall Central Asian ornamental traditions, while the eye invites comparison with Magritte’s ocular imagery. Silver-white marks stand against indigo and violet, and the blue planetary arc anchors the composition.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work left" id="work-05">
+      <div class="wtag">[ 05 ] <span>Cosmic Silences</span></div>
+      <div class="l-ru">
+        <h3>Анатомия зрения</h3>
+        <p class="wmeta">Графит на бумаге, март 2026</p>
+        <p class="wshort">Центральный глаз окружён множеством глазоподобных форм. Зрение становится сетью, а не единственной точкой власти.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Умножение глаз нарушает единство наблюдающего субъекта. Зрение предстаёт рекурсивным процессом, в котором каждый акт наблюдения порождает новую перспективу.</p><p>Кубистическая множественность перспектив и сюрреалистическое перемещение телесных форм дают основания для сопоставления. Переплетённые эллиптические полосы, переменный нажим графита и диагональные скопления создают движение на открытой бумаге.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Anatomy of Sight</h3>
+        <p class="wmeta">Graphite on paper, March 2026</p>
+        <p class="wshort">A central eye is surrounded by proliferating ocular forms. Vision becomes a network rather than a single point of authority.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The multiplication of eyes destabilizes the unity of the observing subject. Seeing is presented as a recursive process in which each act of observation generates another perspective.</p><p>Cubist simultaneity and Surrealist bodily displacement provide useful comparisons. Interlocking elliptical bands, varying graphite pressure and diagonal clusters create movement against open paper.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work right" id="work-06">
+      <div class="wtag">[ 06 ] <span>Cosmic Silences</span></div>
+      <div class="l-ru">
+        <h3>Змей восприятия</h3>
+        <p class="wmeta">Графит на бумаге, март 2026</p>
+        <p class="wshort">Свернувшийся змей окружает отдельный глаз. Познание предстаёт круговым движением между откровением и неопределённостью.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Змей может обозначать двойственность знания: восприятие открывает доступ к действительности, одновременно устанавливая собственные пределы. Круг делает взгляд защищённым и ограниченным.</p><p>Конфигурация напоминает уроборос, не воспроизводя традиционный образ змея, кусающего хвост. Повторяющиеся чешуйки, треугольные мотивы и концентрические контуры организуют рисунок вокруг оптического центра.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Serpent of Perception</h3>
+        <p class="wmeta">Graphite on paper, March 2026</p>
+        <p class="wshort">A coiled serpent encloses an isolated eye. Knowledge appears as a circular movement between revelation and uncertainty.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The serpent may signify the ambivalence of knowledge: perception offers access to reality while also imposing its own limits. The circular enclosure makes the gaze both protected and constrained.</p><p>The configuration recalls the ouroboros without reproducing its conventional tail-biting form. Repeated scales, triangular motifs and concentric contours organize the graphite drawing around its optical centre.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work left" id="work-07">
+      <div class="wtag">[ 07 ] <span>Cosmic Silences</span></div>
+      <div class="l-ru">
+        <h3>Будущее</h3>
+        <p class="wmeta">Краска на бумаге, март 2026</p>
+        <p class="wshort">Вселенная обретает анатомию глаза: звёзды формируют его контуры, а небесные тела образуют оптический центр.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Задуманная горизонтально работа обращает отношения наблюдателя и наблюдаемого. Будущее становится неизвестным горизонтом сознания, а не предопределённой целью.</p><p>«Ложное зеркало» Магритта даёт параллель: здесь сам космос формирует анатомию глаза. Серебристо-серый диск, сияющие жёлтые кольца и фиолетовые переходы соединяются со звёздным периметром на тёмном фоне.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Future</h3>
+        <p class="wmeta">Paint on paper, March 2026</p>
+        <p class="wshort">The universe assumes the anatomy of an eye: stars delineate its contours, while celestial bodies form its optical centre.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>Conceived horizontally, the work reverses the relationship between observer and observed. The future becomes an unknown horizon of consciousness rather than a predetermined destination.</p><p>Magritte’s The False Mirror offers a parallel: here the cosmos itself generates ocular anatomy. A silver-grey disc, incandescent yellow rings and violet transitions meet a stellar perimeter against darkness.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work right" id="work-08">
+      <div class="wtag">[ 08 ] <span>Cosmic Silences</span></div>
+      <div class="l-ru">
+        <h3>Архитектура сознания</h3>
+        <p class="wmeta">Графит на бумаге, март 2026</p>
+        <p class="wshort">Мозг становится внутренней Вселенной, концептуальный центр которой занимает глаз.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Анатомическая структура становится метафорой сознания, наблюдающего себя. Память, воображение и восприятие прочитываются как взаимосвязанные условия субъектности.</p><p>Анатомические исследования Леонардо и сюрреалистические смещения дают контрастные параллели. Мозговые контуры, тёмные графитовые дуги и незаполненная бумага устанавливают иерархию визуальной интенсивности.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Architecture of Consciousness</h3>
+        <p class="wmeta">Graphite on paper, March 2026</p>
+        <p class="wshort">The brain becomes an interior universe in which an eye occupies the conceptual centre.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The anatomical structure becomes a metaphor for consciousness observing itself. Memory, imagination and perception can be understood as interdependent conditions of subjectivity.</p><p>Leonardo’s anatomical studies and Surrealist displacements offer contrasting precedents. Cerebral contours, dark graphite arcs and unmarked paper establish a hierarchy of visual intensity.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work left" id="work-09">
+      <div class="wtag">[ 09 ] <span>Cosmic Silences</span></div>
+      <div class="l-ru">
+        <h3>До познания</h3>
+        <p class="wmeta">Графит на бумаге, март 2026</p>
+        <p class="wshort">Женщина, яблоко и змей существуют в остановленном мгновении перед познанием.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Рисунок предлагает переосмыслить Еву как субъект, стоящий перед возможностью интеллектуальной трансформации. Его темпоральность — время ещё не принятого решения.</p><p>Ренессансные изображения Евы образуют иконографический контекст. Плотная графитовая масса волос обрамляет легко моделированное лицо, а яблоко и змеевидный контур уравновешивают портрет.</p><p>Внутри коллекции Cosmic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Before Knowledge</h3>
+        <p class="wmeta">Graphite on paper, March 2026</p>
+        <p class="wshort">A woman, an apple and a serpent inhabit the suspended instant before knowledge.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The drawing invites a reconsideration of Eve as a subject confronting the possibility of intellectual transformation. Its temporality is that of a decision not yet made.</p><p>Renaissance representations of Eve provide an iconographic context. Dense graphite hair frames the lightly modelled face, while the apple and serpentine contour balance the portrait.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+  <div class="series"><span class="sline"></span><h3 class="sname">Dissonant Silences</h3><span class="scount">[ 004 ]</span></div>
+    <article class="work right" id="work-10">
+      <div class="wtag">[ 10 ] <span>Dissonant Silences</span></div>
+      <div class="l-ru">
+        <h3>Расстояние между нами</h3>
+        <p class="wmeta">Краска на панели, декабрь 2026</p>
+        <p class="wshort">Красная, голубая и жёлтая планетарные формы существуют в тёмном космическом поле. Расстояние становится видимым условием их сосуществования.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Часть единой составной Вселенной, панель представляет планеты за пределами привычной сферической геометрии. Интервалы между ними столь же значимы, как сами тела.</p><p>Супрематическая пространственная абстракция даёт формальную параллель. Грубые чёрно-коричневые мазки окружают насыщенные формы; голубая обрезана краем, жёлтая закреплена внизу.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Distance Between Us</h3>
+        <p class="wmeta">Paint on board, December 2026</p>
+        <p class="wshort">Red, cyan and yellow planetary forms inhabit a dark cosmic field. Distance becomes the visible condition of their coexistence.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>Part of a larger composite universe, the panel imagines planets beyond conventional spherical geometry. The intervals between them are as significant as the bodies themselves.</p><p>Suprematist spatial abstraction offers a formal parallel. Rough black-brown brushwork surrounds isolated saturated shapes, with cyan cut by the edge and yellow anchored below.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work left" id="work-11">
+      <div class="wtag">[ 11 ] <span>Dissonant Silences</span></div>
+      <div class="l-ru">
+        <h3>Хрупкая связь</h3>
+        <p class="wmeta">Краска на панели, декабрь 2026</p>
+        <p class="wshort">Розовая планетарная форма и зелёный квадрат соединены хрупким красным следом.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Внутри составной Вселенной панель исследует связь сквозь космическое разделение. Неправильная геометрия планет противостоит привычным астрономическим условностям.</p><p>Автономные формы напоминают геометрическую абстракцию, однако видимые мазки противостоят механической точности. Широкая розовая масса сужается к красной нити над зелёным квадратом.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Fragile Connection</h3>
+        <p class="wmeta">Paint on board, December 2026</p>
+        <p class="wshort">A pink planetary form and a green square are linked by a tenuous red trace.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>Within the composite universe, the panel considers connection across cosmic separation. The irregular planetary geometry resists familiar astronomical conventions.</p><p>The autonomous forms recall geometric abstraction, but the visible brushwork resists mechanical precision. A broad pink mass narrows towards a red filament above the green square.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work right" id="work-12">
+      <div class="wtag">[ 12 ] <span>Dissonant Silences</span></div>
+      <div class="l-ru">
+        <h3>Фрагменты присутствия</h3>
+        <p class="wmeta">Краска на панели, декабрь 2026</p>
+        <p class="wshort">Розовый, голубой и светящийся зелёный возникают из тёмного поля как фрагменты необычной планетарной системы.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Панель является частью большой Вселенной, где планетарные тела не обязаны иметь сферическую форму. Присутствие фиксируется через цвет, масштаб и пространственное разделение.</p><p>Работа напоминает напряжение фигуры и фона в модернистской абстракции. Широкая неправильная зелёная масса контрастирует с меньшими розовой и голубой формами и фактурным тёмным основанием.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Fragments of Presence</h3>
+        <p class="wmeta">Paint on board, December 2026</p>
+        <p class="wshort">Pink, cyan and luminous green emerge from a dark field as fragments of an unconventional planetary system.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The panel is a constituent of a larger universe in which planetary bodies need not conform to spherical form. Presence is registered through colour, scale and spatial separation.</p><p>The work recalls the tension between figure and ground in modernist abstraction. A broad irregular green mass contrasts with smaller pink and cyan forms and the textured dark support.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work left" id="work-13">
+      <div class="wtag">[ 13 ] <span>Dissonant Silences</span></div>
+      <div class="l-ru">
+        <h3>Геометрия хаоса</h3>
+        <p class="wmeta">Краска на панели, декабрь 2026</p>
+        <p class="wshort">Земля предстаёт бурным полем цвета и движения внутри большой воображаемой Вселенной.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Художница связывает эту яркую панель со своим видением Земли. Её цветовое изобилие контрастирует с тёмными планетарными панелями, образуя составную космологию, а не отдельный пейзаж.</p><p>Жестовая абстракция даёт параллель энергичным мазкам. Багровый вихрь, голубые потоки, пурпурный прямоугольник и угловатые органические скопления создают конкурирующие ритмы.</p><p>Внутри коллекции Dissonant Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Geometry of Chaos</h3>
+        <p class="wmeta">Paint on board, December 2026</p>
+        <p class="wshort">Earth appears as an exuberant field of colour and motion within a larger imagined universe.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The artist identifies this vivid panel with her own vision of Earth. Its chromatic abundance contrasts with the dark planetary panels, forming a composite cosmology rather than an isolated landscape.</p><p>Gestural abstraction offers a parallel for the energetic marks. A crimson vortex, blue currents, magenta rectangle and jagged organic clusters establish competing rhythms across the exposed ground.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+  <div class="series"><span class="sline"></span><h3 class="sname">Chromatic Silences</h3><span class="scount">[ 005 ]</span></div>
+    <article class="work right" id="work-14">
+      <div class="wtag">[ 14 ] <span>Chromatic Silences</span></div>
+      <div class="l-ru">
+        <h3>Пространство между цветами</h3>
+        <p class="wmeta">Краска на панели, дата не зафиксирована</p>
+        <p class="wshort">Фронтальное лицо существует в промежутках между насыщенными прямоугольниками. Индивидуальность возникает в пространстве, оставленном цветом.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Лицо соединяет автономию цвета и устойчивость человеческой субъектности. Незаполненные промежутки активны, а не пусты.</p><p>Геометрическая абстракция и модернистский портрет дают контрастные параллели. Охристые тона лица, красные щёки и тёмные глаза прерывают окружающие розовые, жёлтые и красные прямоугольники.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Space Between Colours</h3>
+        <p class="wmeta">Paint on board, Date unrecorded</p>
+        <p class="wshort">A frontal face inhabits the intervals between saturated rectangles. Identity emerges from the space that colour leaves open.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The face mediates between the autonomy of colour and the persistence of human subjectivity. The unpainted intervals are active rather than empty.</p><p>Geometric abstraction and modernist portraiture offer contrasting precedents. Ochre facial tones, red cheeks and dark eyes interrupt the surrounding pink, yellow and red rectangles.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work left" id="work-15">
+      <div class="wtag">[ 15 ] <span>Chromatic Silences</span></div>
+      <div class="l-ru">
+        <h3>Шахматы вслепую</h3>
+        <p class="wmeta">Смешанная техника, дата не зафиксирована</p>
+        <p class="wshort">Две фигуры с повязками на глазах обращены друг к другу среди фрагментов шахматного пространства. Стратегия разворачивается без уверенности зрения.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Работа раскрывает парадокс принятия решений при неполном знании. Шахматные фигуры обозначают систему правил, а повязки лишают доступа к её видимому порядку.</p><p>Шахматный мотив допускает сопоставление с интересом Марселя Дюшана к стратегическому мышлению. Зелёные полосы пересекают охристые профили, синие фигуры и цветовые блоки формируют раздробленную сетку.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Blindfold Chess</h3>
+        <p class="wmeta">Mixed media, Date unrecorded</p>
+        <p class="wshort">Two blindfolded figures confront one another across a fragmented chess-like field. Strategy unfolds without the certainty of sight.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The work stages the paradox of decision-making under incomplete knowledge. The chess pieces suggest a system of rules, while the blindfolds withhold access to its visible order.</p><p>The chess motif invites comparison with Marcel Duchamp’s interest in strategic thought. Green bands cross ochre profiles, while blue pieces and coloured blocks create a fractured grid.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work right" id="work-16">
+      <div class="wtag">[ 16 ] <span>Chromatic Silences</span></div>
+      <div class="l-ru">
+        <h3>Три синие слезы</h3>
+        <p class="wmeta">Краска на панели, дата не зафиксирована</p>
+        <p class="wshort">Три синие слезы нарушают тёплую палитру фронтального лица. Эмоция становится небольшим, но решающим цветовым разрывом.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Композиция делает уязвимость видимой, не требуя повествовательного объяснения. Слёзы противостоят кажущемуся порядку окружающего геометрического поля.</p><p>Экспрессионистический портрет даёт параллель ненатуралистическому цвету. Синие знаки контрастируют с охристыми и красными участками лица, а розовые и жёлтые прямоугольники формируют прерывистый фон.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Three Blue Tears</h3>
+        <p class="wmeta">Paint on board, Date unrecorded</p>
+        <p class="wshort">Three blue tears interrupt the warm palette of a frontal face. Emotion becomes a small but decisive chromatic rupture.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The composition makes vulnerability visible without requiring a narrative explanation. The tears resist the apparent order of the surrounding geometric field.</p><p>Expressionist portraiture provides a comparison for the non-naturalistic colour. Blue marks contrast with ochre and red facial areas, while pink and yellow rectangles establish a discontinuous background.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work left" id="work-17">
+      <div class="wtag">[ 17 ] <span>Chromatic Silences</span></div>
+      <div class="l-ru">
+        <h3>Тяжесть их взглядов</h3>
+        <p class="wmeta">Краска на панели, дата не зафиксирована</p>
+        <p class="wshort">Коричневые геометрические фигуры и круги населяют сияющее жёлтое поле. Взгляд становится пространственным давлением.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Упрощённые тела напоминают социальный опыт пребывания под чужим взглядом. Их отношения выражаются масштабом, близостью и распределением внимания, а не индивидуальным сходством.</p><p>Схематические фигуры Пауля Клее дают формальную параллель. Тонкие линии соединяют круги и прямоугольные тела, а интенсивный жёлтый фон придаёт каждому коричневому знаку оптическую выразительность.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>The Weight of Their Gaze</h3>
+        <p class="wmeta">Paint on board, Date unrecorded</p>
+        <p class="wshort">Brown geometric figures and circular forms populate a luminous yellow field. The gaze becomes a spatial pressure.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The simplified bodies suggest the social experience of being observed. Their relationships are conveyed through scale, proximity and the distribution of visual attention rather than individual likeness.</p><p>Paul Klee’s schematic figures offer a formal parallel. Thin stems connect circles and rectangular bodies, while the intense yellow ground makes every brown mark optically assertive.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    <article class="work right" id="work-18">
+      <div class="wtag">[ 18 ] <span>Chromatic Silences</span></div>
+      <div class="l-ru">
+        <h3>Солнечная дуга</h3>
+        <p class="wmeta">Краска, дата не зафиксирована</p>
+        <p class="wshort">Зелёная дуга и красные лучи пересекают сияющее оранжево-жёлтое поле. Солнечная энергия становится геометрией восприятия.</p>
+        <details><summary><span class="pill">подробнее</span></summary><div class="wdesc"><p>Композиция превращает солнечный мотив в систему знаков, а не натуралистический пейзаж. Формы выражают напряжение между лучистой энергией и пространственным порядком.</p><p>Исследования цвета и формы Кандинского дают историческую параллель. Зелёная дуга, красные диагонали, круглые акценты и прямоугольные блоки организуют тёплое цветовое поле.</p><p>Внутри коллекции Chromatic Silences произведение развивает исследование взаимосвязи визуальной формы и субъективного опыта. Его значение заключается в открываемых вопросах, а не в однозначной символической трактовке.</p></div></details>
+      </div>
+      <div class="l-en">
+        <h3>Solar Arc</h3>
+        <p class="wmeta">Paint, Date unrecorded</p>
+        <p class="wshort">A green arc and red rays traverse an incandescent orange-yellow field. Solar energy becomes a geometry of perception.</p>
+        <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The composition transforms the solar motif into a system of signs rather than a naturalistic landscape. Its forms suggest the tension between radiant energy and spatial order.</p><p>Kandinsky’s investigations of colour and form offer a historical parallel. The curved green band, red diagonals, circular accents and rectangular blocks organize a warm chromatic field.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="bigquote">
+    <div class="wrap">
+      <div class="mark">”</div>
+      <p><span class="l-ru">Значение работы заключается в открываемых вопросах, а не в однозначной символической трактовке.</span><span class="l-en">Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</span></p>
+      <small>— Aiganym Aset</small>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="l-ru">галерея</span><span class="l-en">gallery</span></h2><span class="n">[ 015 ]</span></div>
+      <p class="intro" style="margin-bottom:26px"><span class="l-ru">Фотографии картин. Нажмите на билет, чтобы открыть картину.</span><span class="l-en">Photos of the paintings. Click a ticket to open a painting.</span></p>
+      <div class="tickets">
+    <a class="ticket" href="https://pin.it/6r2cvDBsp" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 01</span>
+      <span class="tk-title"><span class="l-ru">Картина 1</span><span class="l-en">Painting 1</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/4Flo4aPTd" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 02</span>
+      <span class="tk-title"><span class="l-ru">Картина 2</span><span class="l-en">Painting 2</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/3oRDRDs3T" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 03</span>
+      <span class="tk-title"><span class="l-ru">Картина 3</span><span class="l-en">Painting 3</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/5yQagPeQv" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 04</span>
+      <span class="tk-title"><span class="l-ru">Картина 4</span><span class="l-en">Painting 4</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/C4ihN9m59" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 05</span>
+      <span class="tk-title"><span class="l-ru">Картина 5</span><span class="l-en">Painting 5</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6QZCZh391" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 06</span>
+      <span class="tk-title"><span class="l-ru">Картина 6</span><span class="l-en">Painting 6</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/5D8blfpRX" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 07</span>
+      <span class="tk-title"><span class="l-ru">Картина 7</span><span class="l-en">Painting 7</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6Av6BR55j" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 08</span>
+      <span class="tk-title"><span class="l-ru">Картина 8</span><span class="l-en">Painting 8</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6noxrUnHV" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 09</span>
+      <span class="tk-title"><span class="l-ru">Картина 9</span><span class="l-en">Painting 9</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/2PNaHZzBz" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 10</span>
+      <span class="tk-title"><span class="l-ru">Картина 10</span><span class="l-en">Painting 10</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/2Q2aC7Dws" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 11</span>
+      <span class="tk-title"><span class="l-ru">Картина 11</span><span class="l-en">Painting 11</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/3BRUp4iW5" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 12</span>
+      <span class="tk-title"><span class="l-ru">Картина 12</span><span class="l-en">Painting 12</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/7GrLE2cVK" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 13</span>
+      <span class="tk-title"><span class="l-ru">Картина 13</span><span class="l-en">Painting 13</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6jYXn8urH" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 14</span>
+      <span class="tk-title"><span class="l-ru">Картина 14</span><span class="l-en">Painting 14</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/5OaK68bxJ" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Painting · 15</span>
+      <span class="tk-title"><span class="l-ru">Картина 15</span><span class="l-en">Painting 15</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="video">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="l-ru">[ show ] · о последней картине</span><span class="l-en">[ show ] · the latest painting</span></h2><span class="n">[ 001 ]</span></div>
+      <p class="intro" style="margin-bottom:22px"><span class="l-ru">Видео, в котором я рассказываю о своей последней работе.</span><span class="l-en">A video about my latest painting.</span></p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/w0A-sOd8kuc" title="Aiganym Aset — latest painting" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <a class="yt cap" href="https://youtu.be/w0A-sOd8kuc" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+    </div>
+  </section>
+
+  <section class="sec" id="certificates">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="l-ru">сертификаты</span><span class="l-en">certificates</span></h2><span class="n">[ 017 ]</span></div>
+      <p class="intro" style="margin-bottom:26px"><span class="l-ru">Нажмите на сертификат, чтобы открыть его.</span><span class="l-en">Click a certificate to open it.</span></p>
+      <div class="tickets">
+    <a class="ticket" href="https://pin.it/1fbHsSz3z" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 01</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 1</span><span class="l-en">Certificate 1</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/3U585a4c5" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 02</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 2</span><span class="l-en">Certificate 2</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6rsYYXbIm" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 03</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 3</span><span class="l-en">Certificate 3</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/66np9AYyC" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 04</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 4</span><span class="l-en">Certificate 4</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/1CPwTcS6o" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 05</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 5</span><span class="l-en">Certificate 5</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6rHSyq1sj" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 06</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 6</span><span class="l-en">Certificate 6</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/5Mw3Eh7Hu" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 07</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 7</span><span class="l-en">Certificate 7</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/7EAAG7hGh" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 08</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 8</span><span class="l-en">Certificate 8</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/2ZVK1HrZg" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 09</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 9</span><span class="l-en">Certificate 9</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/3EU0je8tQ" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 10</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 10</span><span class="l-en">Certificate 10</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/Ggl1ZtOYf" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 11</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 11</span><span class="l-en">Certificate 11</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/325SokrLd" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 12</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 12</span><span class="l-en">Certificate 12</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/3THTeqk1N" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 13</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 13</span><span class="l-en">Certificate 13</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6fCfj5Mss" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 14</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 14</span><span class="l-en">Certificate 14</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/30gEesvpP" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 15</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 15</span><span class="l-en">Certificate 15</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6cd20DFRj" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 16</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 16</span><span class="l-en">Certificate 16</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+    <a class="ticket" href="https://pin.it/6hoW7QQY2" target="_blank" rel="noopener noreferrer">
+      <span class="tk-top">Certificate · 17</span>
+      <span class="tk-title"><span class="l-ru">Сертификат 17</span><span class="l-en">Certificate 17</span></span>
+      <span class="tk-line"></span>
+      <span class="tk-bot">Aiganym Aset · 2026</span>
+      <span class="tk-go"><span class="l-ru">открыть</span><span class="l-en">open</span> ↗</span>
+    </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="cap"><a href="#top"><span class="l-ru">наверх</span><span class="l-en">top</span></a><a href="#works"><span class="l-ru">работы</span><span class="l-en">works</span></a><a href="#certificates"><span class="l-ru">сертификаты</span><span class="l-en">certificates</span></a></nav>
+    <p class="fin cap">© 2026 Aiganym Aset · <span class="l-ru">искусство, которое соединяет время и пространство с присутствием зрителя</span><span class="l-en">art that joins time and space with the presence of the viewer</span> · <a href="about.html">NII AR-I</a></p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll(".langs button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.body.dataset.lang = b.dataset.l;
+    document.documentElement.lang = b.dataset.l;
+    document.querySelectorAll(".langs button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+});
+</script>
+</body>
+</html>
