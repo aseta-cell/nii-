@@ -579,22 +579,8 @@ $view_count++;
 <div class="w-16 h-16 rounded-full overflow-hidden bg-surface-variant">
 </div>
 <div>
-<h4 class="text-title-lg font-title-lg">Aset Aiganym </h4>
-<p class="text-body-sm font-body-sm italic text-on-surface-variant">Editor-in-Chief, NIS </p>
-</div>
-</div>
-<div class="flex items-center gap-4 p-4 border border-transparent hover:border-outline-variant transition-colors">
-<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-variant">
-    <a href="https://photos.google.com/photo/AF1QipM2HDh2JSOoW149vJdh4HpKjxADC1P7hS4QzUcw" target="_blank">
-        <img
-            class="w-full h-full object-cover"
-            src="https://photos.google.com/photo/AF1QipM2HDh2JSOoW149vJdh4HpKjxADC1P7hS4QzUcw"
-            alt="Gulshat Sarsenova">
-    </a>
-</div>
-<div>
-<h4 class="text-title-lg font-title-lg">Dr.Sarsenova Gulshat</h4>
-<p class="text-body-sm font-body-sm italic text-on-surface-variant">Associate Editor, Science Research Univercity SRI </p>
+<h4 class="text-title-lg font-title-lg">Dr. K. Joldassova</h4>
+<p class="text-body-sm font-body-sm italic text-on-surface-variant">Editor-in-Chief</p>
 </div>
 </div>
 <div class="flex items-center gap-4 p-4 border border-transparent hover:border-outline-variant transition-colors">
