@@ -295,6 +295,7 @@ Active Records
 </div>
 <!-- Submission Card 1: Revision Required -->
 <?php if (isset($_GET["submitted"])): ?>
+<script>try { localStorage.removeItem("nii_submit_draft"); } catch (e) {}</script>
 <div class="p-4 mb-4 rounded bg-green-100 text-green-800">
     Your manuscript was submitted. The editorial office will assign a reviewer.
 </div>

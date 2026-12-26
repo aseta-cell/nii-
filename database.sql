@@ -36,8 +36,13 @@ CREATE TABLE submissions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     title VARCHAR(300) NOT NULL,
+    article_type VARCHAR(60) NULL,
+    topic VARCHAR(200) NULL,
+    authors TEXT NULL,                -- JSON: [{name, affiliation, email, orcid, corresponding}]
     abstract TEXT,
     keywords TEXT,
+    novelty TEXT NULL,
+    cover_letter TEXT NULL,
     journal VARCHAR(200),
     filename VARCHAR(255),
     status VARCHAR(50) NOT NULL DEFAULT 'Submitted',

@@ -111,6 +111,29 @@ if ($has_publisher && $has_publisher->num_rows === 0) {
     $conn->query("UPDATE editorial_content SET publisher = 'Impact Media' WHERE type = 'Impact Media'");
 }
 
+// Extra manuscript details: article type, topic, co-authors, novelty, cover letter (added automatically on first run)
+$has_article_type = $conn->query("SHOW COLUMNS FROM submissions LIKE 'article_type'");
+if ($has_article_type && $has_article_type->num_rows === 0) {
+    $conn->query("
+        ALTER TABLE submissions
+            ADD COLUMN article_type VARCHAR(60) NULL AFTER title,
+            ADD COLUMN topic VARCHAR(200) NULL AFTER article_type,
+            ADD COLUMN authors TEXT NULL AFTER topic,
+            ADD COLUMN novelty TEXT NULL AFTER keywords,
+            ADD COLUMN cover_letter TEXT NULL AFTER novelty
+    ");
+}
+
+// Article types offered on the submission form
+const ARTICLE_TYPES = ["Original research article", "Review article", "Concept / perspective paper", "Short communication", "Case study"];
+
+// Authors of a submission, decoded from the JSON column: list of [name, affiliation, email, orcid, corresponding]
+function submission_authors($row)
+{
+    $list = json_decode((string)($row["authors"] ?? ""), true);
+    return is_array($list) ? $list : [];
+}
+
 // Replies and edit marks for journal comments (added automatically on first run)
 $has_parent = $conn->query("SHOW COLUMNS FROM journal_comments LIKE 'parent_id'");
 if ($has_parent && $has_parent->num_rows === 0) {

@@ -82,7 +82,11 @@ $is_pdf = strtolower(pathinfo((string)$article["filename"], PATHINFO_EXTENSION))
 
                 <p class="mb-3">
                     <strong>Authors:</strong><br>
-                    <?= e($article["author"]) ?>
+                    <?php if ($sub_authors = submission_authors($article)): ?>
+                        <?= e(implode(", ", array_column($sub_authors, "name"))) ?>
+                    <?php else: ?>
+                        <?= e($article["author"]) ?>
+                    <?php endif; ?>
                 </p>
 
                 <p class="mb-3">
@@ -128,6 +132,12 @@ class="text-blue-700 hover:underline">
         </div>
 
         <hr class="my-8">
+
+        <?php if (!empty($article["article_type"]) || !empty($article["topic"])): ?>
+        <p class="text-sm font-bold uppercase tracking-wider text-blue-700 mb-4">
+            <?= e(implode(" · ", array_filter([$article["article_type"] ?? "", $article["topic"] ?? ""]))) ?>
+        </p>
+        <?php endif; ?>
 
         <h2 class="text-3xl font-bold mb-4">
             Abstract

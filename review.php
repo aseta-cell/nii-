@@ -112,6 +112,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?= e(visibility_label($article["visibility"])) ?>
         </p>
 
+        <?php if (!empty($article["article_type"])): ?>
+        <p class="mb-2"><strong>Article type:</strong> <?= e($article["article_type"]) ?></p>
+        <?php endif; ?>
+
+        <?php if (!empty($article["topic"])): ?>
+        <p class="mb-2"><strong>Topic:</strong> <?= e($article["topic"]) ?></p>
+        <?php endif; ?>
+
+        <?php if ($sub_authors = submission_authors($article)): ?>
+        <p class="mb-2"><strong>Authors:</strong>
+            <?= e(implode(", ", array_map(fn($a) => $a["name"] . (!empty($a["affiliation"]) ? " (" . $a["affiliation"] . ")" : "") . (!empty($a["corresponding"]) ? " *" : ""), $sub_authors))) ?>
+        </p>
+        <?php endif; ?>
+
         <?php if (!empty($article["keywords"])): ?>
         <p class="mb-2">
             <strong>Keywords:</strong>
@@ -124,6 +138,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <p class="text-gray-700 leading-7">
             <?= nl2br(e($article["abstract"])) ?>
         </p>
+
+        <?php if (!empty($article["novelty"])): ?>
+        <h2 class="text-xl font-bold mt-6 mb-2">Novelty and contribution</h2>
+        <p class="text-gray-700 leading-7"><?= nl2br(e($article["novelty"])) ?></p>
+        <?php endif; ?>
+
+        <?php if (!empty($article["cover_letter"])): ?>
+        <h2 class="text-xl font-bold mt-6 mb-2">Cover letter</h2>
+        <p class="text-gray-700 leading-7"><?= nl2br(e($article["cover_letter"])) ?></p>
+        <?php endif; ?>
 
         <?php if (!empty($article["filename"])): ?>
         <a
