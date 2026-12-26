@@ -562,6 +562,14 @@ $view_count++;
 <p class="text-body-sm font-body-sm italic text-on-surface-variant">Editor-in-Chief</p>
 </div>
 </div>
+<div class="flex items-center gap-4 p-4 border border-transparent hover:border-outline-variant transition-colors">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-variant">
+</div>
+<div>
+<h4 class="text-title-lg font-title-lg">Dr. Gulshat Sarsenova</h4>
+<p class="text-body-sm font-body-sm italic text-on-surface-variant">Reviewer</p>
+</div>
+</div>
 
 </div>
 </div>
