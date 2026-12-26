@@ -19,7 +19,7 @@ if ($title === "" || $journal === "" || $abstract === "") {
     redirect("publish.php?error=fields");
 }
 
-$filename = save_upload("article_file", ["pdf", "doc", "docx"]);
+$filename = save_upload("article_file", ["pdf", "doc", "docx"], 50);
 
 if ($filename === null) {
     redirect("publish.php?error=file");
