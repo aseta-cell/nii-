@@ -306,15 +306,15 @@ $view_count++;
 <span class="material-symbols-outlined text-[20px]" translate="no" data-icon="library_books">library_books</span>
 <span class="text-label-caps font-label-caps">Issues</span>
 </a>
-<a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#instructions">
+<a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="policies.php#authors">
 <span class="material-symbols-outlined text-[20px]" translate="no" data-icon="description">description</span>
 <span class="text-label-caps font-label-caps">Instructions</span>
 </a>
-<a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#ethics">
+<a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="policies.php#ethics">
 <span class="material-symbols-outlined text-[20px]" translate="no" data-icon="gavel">gavel</span>
 <span class="text-label-caps font-label-caps">Ethics</span>
 </a>
-<a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#contacts">
+<a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="policies.php#contacts">
 <span class="material-symbols-outlined text-[20px]" translate="no" data-icon="mail">mail</span>
 <span class="text-label-caps font-label-caps">Contacts</span>
 </a>
@@ -617,15 +617,15 @@ $view_count++;
 <div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <div class="flex flex-col gap-4">
 <div class="text-label-caps font-label-caps text-primary dark:text-inverse-primary">NII AR-I</div>
-<p class="text-body-sm font-body-sm text-on-surface-variant">Elevating global research standards through rigorous peer review and high-impact publishing since 1924.</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Elevating global research standards through rigorous peer review and open-access publishing.</p>
 <p class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant mt-2">© 2026 NII AR-I. All rights reserved.</p>
 </div>
 <div class="flex flex-col gap-2">
 <h4 class="text-label-caps font-label-caps text-primary mb-2">Navigation</h4>
 <div class="grid grid-cols-2 gap-2">
-<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Ethics</a>
-<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
-<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contacts</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="policies.php#ethics">Ethics</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="policies.php#contacts">Privacy</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="policies.php#contacts">Contacts</a>
 <a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Crossref</a>
 <a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">DOI</a>
 <a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">ORCID</a>
