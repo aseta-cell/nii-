@@ -48,6 +48,11 @@ $settings = [
     // Patent applications
     "patent_fee" => 99,          // in "currency"; free for special-access accounts
     "patent_prefix" => "NII-PAT", // application number: NII-PAT-2026-00001
+
+    // ECO-FLOW conveyor sensors (conveyor-api.php). The controller sends readings
+    // with this token. Put a long random value into config.local.php, e.g.
+    // php -r 'echo bin2hex(random_bytes(16));'   Empty = receiving is off.
+    "conveyor_token" => "",
     "patent_types" => [
         "invention"         => ["kz" => "Өнертабыс",             "ru" => "Изобретение",            "en" => "Invention"],
         "utility_model"     => ["kz" => "Пайдалы модель",        "ru" => "Полезная модель",        "en" => "Utility model"],

@@ -114,6 +114,38 @@
   .partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .partners span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 
+  /* live conveyor panel */
+  .live-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+  .live-dot{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:#f1f5f9;color:var(--muted)}
+  .live-dot i{width:10px;height:10px;border-radius:50%;background:#94a3b8}
+  .live-dot.on{background:#dcfce7;color:#166534}.live-dot.on i{background:var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .gauges{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .gauge{background:var(--card);border:1px solid var(--line);border-left:5px solid #cbd5e1;border-radius:14px;padding:14px 16px}
+  .gauge.ok{border-left-color:var(--green)}.gauge.warn{border-left-color:var(--gold)}.gauge.alarm{border-left-color:#dc2626;background:#fef2f2}
+  .gauge .lbl{font-size:13px;color:var(--muted);font-weight:600}
+  .gauge .val{font:800 28px/1.2 Inter,sans-serif;margin:4px 0}
+  .gauge .val small{font-size:14px;font-weight:600;color:var(--muted)}
+  .gauge .rng{font-size:12px;color:var(--muted)}
+  .gauge .note{font-size:13px;font-weight:600;margin-top:4px}
+  .gauge svg{width:100%;height:40px;display:block;margin-top:8px}
+  .analysis{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .analysis h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .ai-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:18px}
+  .ai-grid .analysis{margin-top:0}
+  @media (max-width:860px){.ai-grid{grid-template-columns:1fr}}
+  .dx{border:1px solid var(--line);border-left:5px solid #94a3b8;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px}
+  .dx.critical{border-left-color:#7f1d1d;background:#fef2f2}.dx.high{border-left-color:#dc2626}.dx.medium{border-left-color:var(--gold)}.dx.ok{border-left-color:var(--green);color:#166534}
+  .dx-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .dx .risk{font-size:12px;font-weight:700;color:var(--muted)}
+  .dx-comp{font-size:12px;color:var(--muted);margin:2px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+  .dx-ev{font-weight:600;color:var(--blue);margin-bottom:6px}
+  .dx p{margin:4px 0}
+  .hl{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin-top:10px}
+  .hl .bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.hl .bar i{display:block;height:100%}
+  .hl b{text-align:right}
+  .hl-meta{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .live-empty{background:var(--card);border:1px dashed #94a3b8;border-radius:14px;padding:22px;color:var(--muted)}
   /* custom conveyors */
   .custom{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
   @media (max-width:900px){.custom{grid-template-columns:1fr}}
@@ -155,6 +187,7 @@
     <nav>
       <a href="#how">Как работает</a>
       <a href="#robot">Робот</a>
+      <a href="#live">Онлайн-пульт</a>
       <a href="#benefits">Преимущества</a>
       <a href="#status">Статус</a>
       <a href="#custom">Конвейеры на заказ</a>
@@ -294,6 +327,20 @@
   </div>
 </section>
 
+<!-- LIVE CONVEYOR PANEL -->
+<section class="alt" id="live">
+  <div class="wrap">
+    <div class="kicker">Онлайн-пульт</div>
+    <h2>Данные с датчиков конвейера</h2>
+    <p class="intro">ESP32 конвейера каждые несколько секунд отправляет показания датчиков на сайт. ИИ-диагностика MASHSTROY AI Control сравнивает их с нормой и трендами и для каждой проблемы показывает: что произошло, причину, вероятность, что проверить и насколько срочно.</p>
+    <div class="live-head">
+      <span class="live-dot" id="liveDot"><i></i><span id="liveState">Подключение…</span></span>
+      <span style="font-size:14px;color:var(--muted)" id="liveTime"></span>
+    </div>
+    <div id="liveBody"><div class="live-empty">Загрузка…</div></div>
+  </div>
+</section>
+
 <!-- BENEFITS -->
 <section class="alt" id="benefits">
   <div class="wrap grid2">
@@ -419,6 +466,61 @@
   document.querySelectorAll("img.zoom").forEach(function (img) {
     img.addEventListener("click", function () { big.src = img.src; big.alt = img.alt; lb.hidden = false; });
   });
+
+  // ==== Live conveyor panel (MASHSTROY AI Control) ====
+  var body = document.getElementById("liveBody"), dot = document.getElementById("liveDot"),
+      stateTxt = document.getElementById("liveState"), timeTxt = document.getElementById("liveTime");
+  var RISK = { critical: "Критично", high: "Высокий риск", medium: "Средний риск", low: "Низкий риск" };
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function fmt(v, d) { return Number(v).toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function spark(h, m) {
+    var v = h.filter(function (x) { return x !== null; });
+    if (v.length < 2) return "";
+    var all = v.concat([m.min, m.max].filter(function (x) { return x !== null; }));
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), r = (hi - lo) || 1;
+    var y = function (x) { return (38 - (x - lo) / r * 36).toFixed(1); };
+    var pts = v.map(function (x, i) { return (i / (v.length - 1) * 200).toFixed(1) + "," + y(x); }).join(" ");
+    var band = (m.min !== null && m.max !== null) ? '<rect x="0" width="200" y="' + y(m.max) + '" height="' + Math.max(0, y(m.min) - y(m.max)) + '" fill="#dcfce7"/>' : "";
+    return '<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">' + band +
+      '<polyline points="' + pts + '" fill="none" stroke="#1e3a8a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  function render(d) {
+    dot.className = "live-dot" + (d.online ? " on" : "");
+    stateTxt.textContent = !d.last_at ? "Датчики ещё не подключены" : (d.online ? d.state_title : "Нет связи с линией");
+    timeTxt.textContent = d.last_at ? d.machine + " · последние данные: " + d.last_at : "";
+    if (!d.last_at) {
+      body.innerHTML = '<div class="live-empty">Показаний пока нет. Как только ESP32 конвейера начнёт отправлять данные, здесь появятся датчики, графики и ИИ-диагностика — та же, что в приложении MASHSTROY AI Control.</div>';
+      return;
+    }
+    var g = d.metrics.filter(function (m) { return m.value !== null; }).map(function (m) {
+      var cls = m.state === "out" ? "alarm" : "ok";
+      var rng = (m.min !== null && m.max !== null) ? "норма " + fmt(m.min, m.digits) + "–" + fmt(m.max, m.digits) + " " + esc(m.unit) : (m.max !== null ? "норма до " + fmt(m.max, m.digits) + " " + esc(m.unit) : "&nbsp;");
+      return '<div class="gauge ' + cls + '"><div class="lbl">' + esc(m.title) + '</div>' +
+        '<div class="val">' + fmt(m.value, m.digits) + ' <small>' + esc(m.unit) + '</small></div>' +
+        '<div class="rng">' + rng + '</div>' + spark(m.history, m) + '</div>';
+    }).join("");
+    var dg = d.diagnoses.length ? d.diagnoses.map(function (x) {
+      return '<div class="dx ' + x.risk + '"><div class="dx-top"><b>' + esc(x.title) + '</b><span class="risk">' + RISK[x.risk] + ' · ' + Math.round(x.probability * 100) + '%</span></div>' +
+        '<div class="dx-comp">' + esc(x.component) + '</div>' +
+        (x.evidence.length ? '<div class="dx-ev">' + x.evidence.map(esc).join(" · ") + '</div>' : "") +
+        '<p><b>Причина:</b> ' + esc(x.cause) + '</p>' +
+        '<p><b>Проверить:</b> ' + x.checks.map(esc).join(", ") + '</p>' +
+        '<p><b>Что делать:</b> ' + esc(x.action) + '</p></div>';
+    }).join("") : '<div class="dx ok"><b>Отклонений не найдено.</b> Все узлы работают в норме.</div>';
+    var hl = Object.keys(d.health).map(function (k) {
+      var v = d.health[k], c = v < 60 ? "#dc2626" : (v < 80 ? "#d97706" : "#16a34a");
+      return '<div class="hl"><span>' + esc(k) + '</span><div class="bar"><i style="width:' + v + '%;background:' + c + '"></i></div><b>' + v + '%</b></div>';
+    }).join("");
+    body.innerHTML = '<div class="gauges">' + g + '</div>' +
+      '<div class="ai-grid"><div class="analysis"><h3><span class="ms" translate="no">memory</span>ИИ-диагностика</h3>' + dg + '</div>' +
+      '<div class="analysis"><h3><span class="ms" translate="no">health_and_safety</span>Здоровье узлов · ' + d.overall_health + '%</h3>' + hl +
+      '<p class="hl-meta">Циклов: ' + d.cycles + ' · время работы: ' + Math.floor(d.uptime_s / 3600) + ' ч ' + Math.floor(d.uptime_s % 3600 / 60) + ' мин</p></div></div>';
+  }
+  function load() {
+    fetch("conveyor-api.php", { cache: "no-store" }).then(function (r) { return r.json(); }).then(render)
+      .catch(function () { stateTxt.textContent = "Пульт недоступен"; });
+  }
+  load(); setInterval(load, 5000);
   function close() { lb.hidden = true; big.src = ""; }
   lb.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
