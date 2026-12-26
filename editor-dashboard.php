@@ -698,6 +698,7 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
                 <option value="Video">🎥 Video</option>
                 <option value="Course">🎓 Course</option>
                 <option value="Announcement">📢 Announcement</option>
+                <option value="Impact Media">🗞 Impact Media (article about NII in the media)</option>
             </select>
         </div>
 
@@ -718,6 +719,7 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
 
         <div>
             <label class="block font-semibold mb-2">Video / Course / External URL</label>
+            <p class="text-sm text-slate-500 mb-2">For Impact Media: the link to the article on the outlet's site.</p>
             <input type="url" name="media_url" placeholder="https://..." class="w-full border rounded-lg px-4 py-3">
         </div>
 

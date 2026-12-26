@@ -277,7 +277,7 @@ Excellence in Scientific Publishing</h1>
         <div class="text-center mb-10">
 
             <span class="text-sm font-bold tracking-widest">
-                LATEST FROM ACADEMIA
+                NII NEWS · НОВОСТИ НИИ
             </span>
 
             <h2 class="text-3xl font-bold mt-2">
@@ -296,11 +296,28 @@ Excellence in Scientific Publishing</h1>
         </div>
         <div class="news-spiral__dots" id="news-spiral-dots"></div>
         <div style="text-align:center;margin-top:18px">
-            <a href="news.php" class="news-spiral__all">All news →</a>
+            <a href="news.php?cat=nii" class="news-spiral__all">All NII news →</a>
         </div>
 
     </div>
 
+</section>
+
+<!-- Impact Media: articles about NII in external media -->
+<section id="impact-media" class="impact">
+    <div class="impact__inner">
+        <div class="impact__head">
+            <span class="impact__kicker">IMPACT MEDIA · МЫ В СМИ</span>
+            <h2 class="impact__title">Impact Media</h2>
+            <p class="impact__lead">Articles and stories about NII AR-I, its researchers and projects in the media.</p>
+        </div>
+        <div class="impact__grid" id="impact-media-grid">
+            <p class="impact__empty">Loading...</p>
+        </div>
+        <div style="text-align:center;margin-top:22px">
+            <a href="news.php?cat=media" class="impact__all">All Impact Media →</a>
+        </div>
+    </div>
 </section>
 <!-- About Section -->
 <section class="py-stack-xl px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-xl items-center">
@@ -749,6 +766,24 @@ Contact
         });
     </script>
 <style>
+  .impact{background:#0f172a;color:#f8fafc;padding:64px 16px}
+  .impact__inner{max-width:1152px;margin:0 auto}
+  .impact__head{text-align:center;margin-bottom:34px}
+  .impact__kicker{font:700 12px/1 Inter,sans-serif;letter-spacing:.16em;color:#fbbf24}
+  .impact__title{font:700 clamp(30px,4vw,42px)/1.15 "Playfair Display",Georgia,serif;margin:10px 0 8px}
+  .impact__lead{font-size:16px;color:#cbd5e1;margin:0 auto;max-width:560px}
+  .impact__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .impact__card{display:flex;flex-direction:column;background:#1e293b;border:1px solid #334155;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+  .impact__card:hover{transform:translateY(-3px);border-color:#fbbf24}
+  .impact__pic{height:170px;background:linear-gradient(135deg,#1e3a8a,#b45309);overflow:hidden}
+  .impact__pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .impact__txt{padding:16px 18px 20px}
+  .impact__src{font:700 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fbbf24}
+  .impact__txt h3{font:700 18px/1.35 Inter,sans-serif;margin:10px 0 6px}
+  .impact__txt p{margin:0;font-size:14px;line-height:1.55;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .impact__empty{grid-column:1/-1;text-align:center;color:#94a3b8;padding:30px 0}
+  .impact__all{display:inline-block;color:#0f172a;background:#fbbf24;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none}
+  @media (max-width:860px){.impact__grid{grid-template-columns:1fr}}
   .news-spiral{position:relative;height:500px;perspective:1400px;overflow:hidden;margin:0 -24px;padding:0 24px}
   .news-spiral__stage{position:relative;width:100%;height:100%;transform-style:preserve-3d}
   .news-spiral__card{position:absolute;top:10px;left:50%;width:340px;height:460px;margin-left:-170px;display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;text-decoration:none;color:#0f172a;box-shadow:0 18px 40px rgba(15,42,95,.16);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s,filter .7s;will-change:transform}
@@ -893,9 +928,34 @@ Contact
     play();
   });
 
+  // Impact Media cards (articles in external media); everything else goes to the NII News carousel
+  function renderMedia(items) {
+    var box = document.getElementById("impact-media-grid");
+    if (!box) return;
+    if (!items.length) {
+      box.innerHTML = '<p class="impact__empty">Publications about NII in the media will appear here.</p>';
+      return;
+    }
+    box.innerHTML = items.slice(0, 6).map(function (item) {
+      var host = "";
+      try { host = item.media_url ? new URL(item.media_url).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+      var date = (item.published_at || "").slice(0, 10).split("-").reverse().join(".");
+      return '<a class="impact__card" href="news.php?id=' + encodeURIComponent(item.id) + '">' +
+        '<div class="impact__pic">' + (item.thumbnail_url ? '<img src="' + esc(item.thumbnail_url) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>' +
+        '<div class="impact__txt">' +
+          '<span class="impact__src">' + esc(host || "Impact Media") + (date ? ' · ' + esc(date) : '') + '</span>' +
+          '<h3>' + esc(item.title) + '</h3>' +
+          '<p>' + esc(item.description) + '</p>' +
+        '</div></a>';
+    }).join("");
+  }
+
   fetch("about-content.php")
     .then(function (r) { return r.json(); })
-    .then(render)
+    .then(function (items) {
+      renderMedia(items.filter(function (i) { return i.type === "Impact Media"; }));
+      render(items.filter(function (i) { return i.type !== "Impact Media"; }));
+    })
     .catch(function (error) {
       console.error("Editorial content error:", error);
       stage.innerHTML = '<p class="news-spiral__empty">News are not available right now.</p>';

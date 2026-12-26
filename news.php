@@ -5,6 +5,13 @@ require_once "config.php";
 
 $id = (int)($_GET["id"] ?? 0);
 
+// Two kinds of news: NII's own news and Impact Media (articles about NII in external media)
+const MEDIA_TYPE = "Impact Media";
+$cat = $_GET["cat"] ?? "";
+if (!in_array($cat, ["nii", "media"], true)) {
+    $cat = "";
+}
+
 // YouTube watch / youtu.be / shorts links → embeddable player; other links as they are
 function news_embed_url($url)
 {
@@ -43,18 +50,24 @@ if ($id > 0) {
 
 // Other news: the full list, or "more news" under an article
 $others = $conn->query("
-    SELECT id, type, title, description, thumbnail_url, published_at, created_at
+    SELECT id, type, title, description, media_url, thumbnail_url, published_at, created_at
     FROM editorial_content
     WHERE status = 'Published'
     ORDER BY published_at DESC, id DESC
 ")->fetch_all(MYSQLI_ASSOC);
 
 if ($item) {
-    $others = array_values(array_filter($others, fn($o) => (int)$o["id"] !== (int)$item["id"]));
+    // "More" under an article: same kind of news
+    $is_media = $item["type"] === MEDIA_TYPE;
+    $others = array_values(array_filter($others, fn($o) => (int)$o["id"] !== (int)$item["id"] && (($o["type"] === MEDIA_TYPE) === $is_media)));
     $others = array_slice($others, 0, 3);
+} elseif ($cat !== "") {
+    $others = array_values(array_filter($others, fn($o) => ($o["type"] === MEDIA_TYPE) === ($cat === "media")));
 }
 
-$page_title = $item ? $item["title"] : ($id > 0 ? "News not found" : "News");
+$list_title = ["" => "News, Videos & Courses", "nii" => "NII News", "media" => "Impact Media"][$cat];
+
+$page_title = $item ? $item["title"] : ($id > 0 ? "News not found" : $list_title);
 $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news_embed_url($item["media_url"]) : "";
 ?>
 <!DOCTYPE html>
@@ -107,6 +120,10 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
   .card .txt{padding:16px 18px 20px}
   .card h3{font-size:18px;line-height:1.35;margin:8px 0 6px;color:var(--navy)}
   .card p{margin:0;font-size:15px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+  .tabs a{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+  .tabs a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .src{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
   .empty{padding:60px 0;text-align:center;color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;font-size:13px;color:var(--muted)}
 </style>
@@ -129,7 +146,7 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
 <?php if ($item): ?>
 
 <main class="wrap">
-  <a class="back" href="news.php">← All news</a>
+  <a class="back" href="news.php?cat=<?= $item["type"] === MEDIA_TYPE ? "media" : "nii" ?>">← <?= $item["type"] === MEDIA_TYPE ? "Impact Media" : "NII News" ?></a>
   <div>
     <span class="badge"><?= e($item["type"]) ?></span><span class="date"><?= e(news_date($item)) ?></span>
   </div>
@@ -150,13 +167,13 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
 
   <?php if (!empty($item["media_url"]) && $embed === "" && preg_match('~^https?://~i', $item["media_url"])): ?>
     <a class="btn" href="<?= e($item["media_url"]) ?>" target="_blank" rel="noopener">
-      <?= $item["type"] === "Course" ? "Open course →" : "Read more →" ?>
+      <?= $item["type"] === "Course" ? "Open course →" : ($item["type"] === MEDIA_TYPE ? "Read in " . e(preg_replace('~^www\.~', '', (string)parse_url($item["media_url"], PHP_URL_HOST))) . " →" : "Read more →") ?>
     </a>
   <?php endif; ?>
 
   <?php if ($others): ?>
   <section class="more">
-    <h2>More news</h2>
+    <h2><?= $item["type"] === MEDIA_TYPE ? "More in Impact Media" : "More news" ?></h2>
     <div class="grid">
       <?php foreach ($others as $o): ?>
         <a class="card" href="news.php?id=<?= (int)$o["id"] ?>">
@@ -180,7 +197,12 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
 <?php else: ?>
 
 <main class="wrap wide list">
-  <h1 style="margin:40px 0 24px">News, Videos &amp; Courses</h1>
+  <h1 style="margin:40px 0 18px"><?= e($list_title) ?></h1>
+  <nav class="tabs">
+    <a href="news.php"<?= $cat === "" ? ' class="on"' : "" ?>>All</a>
+    <a href="news.php?cat=nii"<?= $cat === "nii" ? ' class="on"' : "" ?>>NII News</a>
+    <a href="news.php?cat=media"<?= $cat === "media" ? ' class="on"' : "" ?>>Impact Media</a>
+  </nav>
   <?php if (!$others): ?>
     <p class="empty">No news yet.</p>
   <?php endif; ?>
@@ -188,7 +210,7 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
     <?php foreach ($others as $o): ?>
       <a class="card" href="news.php?id=<?= (int)$o["id"] ?>">
         <div class="pic"><?php if (!empty($o["thumbnail_url"])): ?><img src="<?= e($o["thumbnail_url"]) ?>" alt="" loading="lazy" onerror="this.remove()"><?php endif; ?></div>
-        <div class="txt"><span class="badge"><?= e($o["type"]) ?></span> <span class="date" style="margin:0"><?= e(news_date($o)) ?></span><h3><?= e($o["title"]) ?></h3><p><?= e($o["description"]) ?></p></div>
+        <div class="txt"><span class="badge"><?= e($o["type"]) ?></span> <span class="date" style="margin:0"><?= e(news_date($o)) ?></span><h3><?= e($o["title"]) ?></h3><p><?= e($o["description"]) ?></p><?php if ($o["type"] === MEDIA_TYPE && !empty($o["media_url"])): ?><span class="src"><?= e(preg_replace('~^www\.~', '', (string)parse_url($o["media_url"], PHP_URL_HOST))) ?></span><?php endif; ?></div>
       </a>
     <?php endforeach; ?>
   </div>
