@@ -307,13 +307,18 @@ Excellence in Scientific Publishing</h1>
 <section id="impact-media" class="impact">
     <div class="impact__inner">
         <div class="impact__head">
-            <span class="impact__kicker">IMPACT MEDIA · МЫ В СМИ</span>
+            <span class="impact__kicker">IMPACT MEDIA · ПУБЛИКАЦИИ</span>
             <h2 class="impact__title">Impact Media</h2>
-            <p class="impact__lead">Articles and stories about NII AR-I, its researchers and projects in the media.</p>
+            <p class="impact__lead">Articles and stories published by Impact Media.</p>
         </div>
-        <div class="impact__grid" id="impact-media-grid">
-            <p class="impact__empty">Loading...</p>
+        <div id="media-spiral" class="news-spiral" aria-roledescription="carousel" aria-label="Impact Media">
+            <div class="news-spiral__stage" id="media-spiral-stage">
+                <p class="news-spiral__empty">Loading...</p>
+            </div>
+            <button type="button" class="news-spiral__nav news-spiral__prev" aria-label="Previous">&#8249;</button>
+            <button type="button" class="news-spiral__nav news-spiral__next" aria-label="Next">&#8250;</button>
         </div>
+        <div class="news-spiral__dots" id="media-spiral-dots"></div>
         <div style="text-align:center;margin-top:22px">
             <a href="news.php?cat=media" class="impact__all">All Impact Media →</a>
         </div>
@@ -772,18 +777,17 @@ Contact
   .impact__kicker{font:700 12px/1 Inter,sans-serif;letter-spacing:.16em;color:#fbbf24}
   .impact__title{font:700 clamp(30px,4vw,42px)/1.15 "Playfair Display",Georgia,serif;margin:10px 0 8px}
   .impact__lead{font-size:16px;color:#cbd5e1;margin:0 auto;max-width:560px}
-  .impact__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .impact__card{display:flex;flex-direction:column;background:#1e293b;border:1px solid #334155;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
-  .impact__card:hover{transform:translateY(-3px);border-color:#fbbf24}
-  .impact__pic{height:170px;background:linear-gradient(135deg,#1e3a8a,#b45309);overflow:hidden}
-  .impact__pic img{width:100%;height:100%;object-fit:cover;display:block}
-  .impact__txt{padding:16px 18px 20px}
-  .impact__src{font:700 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fbbf24}
-  .impact__txt h3{font:700 18px/1.35 Inter,sans-serif;margin:10px 0 6px}
-  .impact__txt p{margin:0;font-size:14px;line-height:1.55;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .impact__empty{grid-column:1/-1;text-align:center;color:#94a3b8;padding:30px 0}
   .impact__all{display:inline-block;color:#0f172a;background:#fbbf24;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none}
-  @media (max-width:860px){.impact__grid{grid-template-columns:1fr}}
+  .impact .news-spiral__card{background:#1e293b;border-color:#334155;color:#f8fafc;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .impact .news-spiral__pic{background:linear-gradient(135deg,#1e3a8a,#b45309)}
+  .impact .news-spiral__type{color:#fbbf24}
+  .impact .news-spiral__desc{color:#cbd5e1}
+  .impact .news-spiral__more{color:#fbbf24}
+  .impact .news-spiral__nav{background:rgba(251,191,36,.9);color:#0f172a}
+  .impact .news-spiral__dots button{background:#475569}
+  .impact .news-spiral__dots button.is-active{background:#fbbf24}
+  .impact .news-spiral__empty{color:#94a3b8}
+  .impact .news-spiral__nav:hover{background:#f59e0b}
   .news-spiral{position:relative;height:500px;perspective:1400px;overflow:hidden;margin:0 -24px;padding:0 24px}
   .news-spiral__stage{position:relative;width:100%;height:100%;transform-style:preserve-3d}
   .news-spiral__card{position:absolute;top:10px;left:50%;width:340px;height:460px;margin-left:-170px;display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;text-decoration:none;color:#0f172a;box-shadow:0 18px 40px rgba(15,42,95,.16);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s,filter .7s;will-change:transform}
@@ -808,11 +812,6 @@ Contact
 </style>
 <script>
 (function () {
-  var stage = document.getElementById("editorial-content-grid");
-  var root = document.getElementById("news-spiral");
-  var dotsBox = document.getElementById("news-spiral-dots");
-  var cards = [], current = 0, timer = null;
-
   function esc(text) {
     return String(text == null ? "" : text).replace(/[&<>"']/g, function (c) {
       return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -824,141 +823,148 @@ Contact
     return m ? m[1] : "";
   }
 
-  // Cards go round like a spiral: the active one in front, the others turned away on both sides
-  function layout() {
-    var n = cards.length, small = window.innerWidth < 640;
-    cards.forEach(function (card, i) {
-      var d = i - current;
-      if (d > n / 2) d -= n;
-      if (d < -n / 2) d += n;
-      var a = Math.abs(d);
-      var x = d * (small ? 150 : 250);
-      var z = -a * (small ? 140 : 180);
-      var rot = -d * (small ? 28 : 38);
-      var y = a * 10;
-      card.style.transform = "translateX(" + x + "px) translateY(" + y + "px) translateZ(" + z + "px) rotateY(" + rot + "deg)";
-      card.style.opacity = a > 2 ? "0" : String(1 - a * 0.22);
-      card.style.filter = a ? "brightness(.92)" : "none";
-      card.style.zIndex = String(100 - a);
-      card.style.pointerEvents = a > 2 ? "none" : "auto";
-      card.classList.toggle("is-active", a === 0);
-      card.tabIndex = a === 0 ? 0 : -1;
-    });
-    Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
-      dot.classList.toggle("is-active", i === current);
-    });
+  function hostOf(url) {
+    try { return url ? new URL(url).hostname.replace(/^www\./, "") : ""; } catch (e) { return ""; }
   }
 
-  function go(i) {
-    current = (i + cards.length) % cards.length;
-    layout();
-  }
+  // A spiral carousel: the active card in front, the others turned away on both sides.
+  // label(item) gives the small caption above the title.
+  function spiral(root, stage, dotsBox, emptyText, label) {
+    var cards = [], current = 0, timer = null;
 
-  function play() {
-    stop();
-    if (cards.length > 1) timer = setInterval(function () { go(current + 1); }, 4500);
-  }
-
-  function stop() {
-    if (timer) clearInterval(timer);
-    timer = null;
-  }
-
-  function render(items) {
-    stage.innerHTML = "";
-    dotsBox.innerHTML = "";
-
-    if (!items.length) {
-      stage.innerHTML = '<p class="news-spiral__empty">No published content yet.</p>';
-      root.querySelectorAll(".news-spiral__nav").forEach(function (b) { b.hidden = true; });
-      return;
+    function layout() {
+      var n = cards.length, small = window.innerWidth < 640;
+      cards.forEach(function (card, i) {
+        var d = i - current;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        var a = Math.abs(d);
+        var x = d * (small ? 150 : 250);
+        var z = -a * (small ? 140 : 180);
+        var rot = -d * (small ? 28 : 38);
+        var y = a * 10;
+        card.style.transform = "translateX(" + x + "px) translateY(" + y + "px) translateZ(" + z + "px) rotateY(" + rot + "deg)";
+        card.style.opacity = a > 2 ? "0" : String(1 - a * 0.22);
+        card.style.filter = a ? "brightness(.92)" : "none";
+        card.style.zIndex = String(100 - a);
+        card.style.pointerEvents = a > 2 ? "none" : "auto";
+        card.classList.toggle("is-active", a === 0);
+        card.tabIndex = a === 0 ? 0 : -1;
+      });
+      Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
+        dot.classList.toggle("is-active", i === current);
+      });
     }
 
-    items.forEach(function (item, i) {
-      var vid = item.type === "Video" ? youtubeId(item.media_url) : "";
-      var pic = item.thumbnail_url
-        ? '<img src="' + esc(item.thumbnail_url) + '" alt="" loading="lazy" onerror="this.remove()">'
-        : (vid ? '<img src="https://img.youtube.com/vi/' + esc(vid) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : "");
+    function go(i) {
+      current = (i + cards.length) % cards.length;
+      layout();
+    }
 
-      var card = document.createElement("a");
-      card.className = "news-spiral__card";
-      card.href = "news.php?id=" + encodeURIComponent(item.id);
-      card.innerHTML =
-        '<div class="news-spiral__pic">' + pic + '</div>' +
-        '<div class="news-spiral__txt">' +
-          '<span class="news-spiral__type">' + esc(item.type) + '</span>' +
-          '<h3 class="news-spiral__title">' + esc(item.title) + '</h3>' +
-          '<p class="news-spiral__desc">' + esc(item.description) + '</p>' +
-          '<span class="news-spiral__more">Read more →</span>' +
-        '</div>';
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
 
-      // A side card first turns to the front; the front card opens the news page
-      card.addEventListener("click", function (e) {
-        if (i !== current) { e.preventDefault(); go(i); play(); }
+    function play() {
+      stop();
+      if (cards.length > 1) timer = setInterval(function () { go(current + 1); }, 4500);
+    }
+
+    function render(items) {
+      stage.innerHTML = "";
+      dotsBox.innerHTML = "";
+
+      if (!items.length) {
+        stage.innerHTML = '<p class="news-spiral__empty">' + esc(emptyText) + '</p>';
+        root.querySelectorAll(".news-spiral__nav").forEach(function (b) { b.hidden = true; });
+        return;
+      }
+
+      items.forEach(function (item, i) {
+        var vid = item.type === "Video" ? youtubeId(item.media_url) : "";
+        var pic = item.thumbnail_url
+          ? '<img src="' + esc(item.thumbnail_url) + '" alt="" loading="lazy" onerror="this.remove()">'
+          : (vid ? '<img src="https://img.youtube.com/vi/' + esc(vid) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : "");
+
+        var card = document.createElement("a");
+        card.className = "news-spiral__card";
+        card.href = "news.php?id=" + encodeURIComponent(item.id);
+        card.innerHTML =
+          '<div class="news-spiral__pic">' + pic + '</div>' +
+          '<div class="news-spiral__txt">' +
+            '<span class="news-spiral__type">' + esc(label(item)) + '</span>' +
+            '<h3 class="news-spiral__title">' + esc(item.title) + '</h3>' +
+            '<p class="news-spiral__desc">' + esc(item.description) + '</p>' +
+            '<span class="news-spiral__more">Read more →</span>' +
+          '</div>';
+
+        // A side card first turns to the front; the front card opens the news page
+        card.addEventListener("click", function (e) {
+          if (i !== current) { e.preventDefault(); go(i); play(); }
+        });
+
+        stage.appendChild(card);
+        cards.push(card);
+
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", "News " + (i + 1));
+        dot.addEventListener("click", function () { go(i); play(); });
+        dotsBox.appendChild(dot);
       });
 
-      stage.appendChild(card);
-      cards.push(card);
+      layout();
+      play();
+    }
 
-      var dot = document.createElement("button");
-      dot.type = "button";
-      dot.setAttribute("aria-label", "News " + (i + 1));
-      dot.addEventListener("click", function () { go(i); play(); });
-      dotsBox.appendChild(dot);
+    root.querySelector(".news-spiral__prev").addEventListener("click", function () { go(current - 1); play(); });
+    root.querySelector(".news-spiral__next").addEventListener("click", function () { go(current + 1); play(); });
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", play);
+    window.addEventListener("resize", layout);
+
+    // Swipe on phones
+    var startX = null;
+    root.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; stop(); }, {passive: true});
+    root.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+      startX = null;
+      play();
     });
 
-    layout();
-    play();
+    return render;
   }
 
-  root.querySelector(".news-spiral__prev").addEventListener("click", function () { go(current - 1); play(); });
-  root.querySelector(".news-spiral__next").addEventListener("click", function () { go(current + 1); play(); });
-  root.addEventListener("mouseenter", stop);
-  root.addEventListener("mouseleave", play);
-  window.addEventListener("resize", layout);
+  var niiStage = document.getElementById("editorial-content-grid");
+  var renderNii = spiral(document.getElementById("news-spiral"), niiStage,
+    document.getElementById("news-spiral-dots"), "No published content yet.",
+    function (item) { return item.type; });
 
-  // Swipe on phones
-  var startX = null;
-  root.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; stop(); }, {passive: true});
-  root.addEventListener("touchend", function (e) {
-    if (startX === null) return;
-    var dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
-    startX = null;
-    play();
-  });
-
-  // Impact Media cards (articles in external media); everything else goes to the NII News carousel
-  function renderMedia(items) {
-    var box = document.getElementById("impact-media-grid");
-    if (!box) return;
-    if (!items.length) {
-      box.innerHTML = '<p class="impact__empty">Publications about NII in the media will appear here.</p>';
-      return;
-    }
-    box.innerHTML = items.slice(0, 6).map(function (item) {
-      var host = "";
-      try { host = item.media_url ? new URL(item.media_url).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+  var mediaStage = document.getElementById("media-spiral-stage");
+  var renderMedia = spiral(document.getElementById("media-spiral"), mediaStage,
+    document.getElementById("media-spiral-dots"), "Publications in Impact Media will appear here.",
+    function (item) {
       var date = (item.published_at || "").slice(0, 10).split("-").reverse().join(".");
-      return '<a class="impact__card" href="news.php?id=' + encodeURIComponent(item.id) + '">' +
-        '<div class="impact__pic">' + (item.thumbnail_url ? '<img src="' + esc(item.thumbnail_url) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>' +
-        '<div class="impact__txt">' +
-          '<span class="impact__src">' + esc(host || "Impact Media") + (date ? ' · ' + esc(date) : '') + '</span>' +
-          '<h3>' + esc(item.title) + '</h3>' +
-          '<p>' + esc(item.description) + '</p>' +
-        '</div></a>';
-    }).join("");
+      return (hostOf(item.media_url) || "Impact Media") + (date ? " · " + date : "");
+    });
+
+  // Which publisher the editor chose: NII AR-I or Impact Media
+  function isMedia(item) {
+    return item.publisher === "Impact Media" || item.type === "Impact Media";
   }
 
   fetch("about-content.php")
     .then(function (r) { return r.json(); })
     .then(function (items) {
-      renderMedia(items.filter(function (i) { return i.type === "Impact Media"; }));
-      render(items.filter(function (i) { return i.type !== "Impact Media"; }));
+      renderNii(items.filter(function (i) { return !isMedia(i); }));
+      renderMedia(items.filter(isMedia));
     })
     .catch(function (error) {
       console.error("Editorial content error:", error);
-      stage.innerHTML = '<p class="news-spiral__empty">News are not available right now.</p>';
+      niiStage.innerHTML = mediaStage.innerHTML = '<p class="news-spiral__empty">News are not available right now.</p>';
     });
 })();
 </script>
