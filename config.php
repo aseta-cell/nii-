@@ -16,7 +16,7 @@ $settings = [
     "db_pass" => "",
 
     // Site
-    "site_name" => "Academia Institute",
+    "site_name" => "NII AR-I",
     "site_url"  => "http://localhost/NII",
     "debug"     => true,
 

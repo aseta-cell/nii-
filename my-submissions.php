@@ -30,7 +30,7 @@ $result = $stmt->get_result();
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Publish Article - Academia Institute</title>
+<title>Publish Article - NII AR-I</title>
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
 <!-- Material Symbols -->
@@ -156,7 +156,7 @@ $result = $stmt->get_result();
 <!-- TopNavBar -->
 <nav class="bg-surface border-b border-outline-variant h-20 flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto sticky top-0 z-50">
 <div class="flex items-center gap-gutter">
-<span class="text-title-lg font-title-lg font-bold text-primary">Academia Institute</span>
+<span class="text-title-lg font-title-lg font-bold text-primary">NII AR-I</span>
 <div class="hidden md:flex gap-stack-lg">
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="about.html">About</a>
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="journals.html">Journals</a>

@@ -173,7 +173,7 @@ function ensure_discussion_schema()
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
 
-        // Editorial prompt library (Academia Institute questions, not reader comments)
+        // Editorial prompt library (NII AR-I questions, not reader comments)
         $prompts = require __DIR__ . "/discussion-prompts-data.php";
 
         $stmt = $conn->prepare("INSERT INTO discussion_prompts (category, journal, keywords, text) VALUES (?, ?, ?, ?)");

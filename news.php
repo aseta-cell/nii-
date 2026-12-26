@@ -115,7 +115,7 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
 
 <header class="top">
   <div class="wrap">
-    <a href="about.html" class="brand"><b>ARAI</b><small>Academic Research AI</small></a>
+    <a href="about.html" class="brand"><b>NII AR-I</b><small>Inclusive Engineering</small></a>
     <nav>
       <a href="about.html">About</a>
       <a href="news.php">News</a>
@@ -196,7 +196,7 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
 
 <?php endif; ?>
 
-<footer>© <?= date("Y") ?> ARAI — Academic Research AI · <a href="about.html">Home</a></footer>
+<footer>© <?= date("Y") ?> ТОО «Научно-исследовательский институт инклюзивного инжиниринга AR-I» · <a href="about.html">Home</a></footer>
 
 </body>
 </html>

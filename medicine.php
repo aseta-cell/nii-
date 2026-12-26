@@ -134,7 +134,7 @@ $view_count++;
 <html class="scroll-smooth" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>International Journal of Medicine | Academia Institute</title>
+<title>International Journal of Medicine | NII AR-I</title>
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -264,7 +264,7 @@ $view_count++;
 <nav class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0 right-0 z-50 h-20">
 <div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-full">
 <div class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary">
-                Academia Institute
+                NII AR-I
             </div>
 <div class="hidden md:flex gap-gutter items-center">
 <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-body-md text-body-md" href="about.html">About</a>
@@ -292,7 +292,6 @@ $view_count++;
 <aside class="w-full md:w-64 md:fixed md:h-[calc(100vh-80px)] bg-surface-container-low dark:bg-surface-container border-r border-outline-variant dark:border-outline flex flex-col gap-stack-md py-stack-lg z-40 overflow-y-auto">
 <div class="px-6 mb-stack-md">
 <h2 class="text-title-lg font-title-lg text-primary">International Journal of Medicine </h2>
-<p class="text-body-sm font-body-sm text-on-surface-variant opacity-70">Impact Factor: 4.8</p>
 </div>
 <nav class="flex flex-col">
 <a class="text-primary dark:text-inverse-primary font-bold border-l-4 border-primary pl-4 py-3 bg-surface-container hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#aims">
@@ -465,19 +464,11 @@ International Journal of Medicine </h1>
 <div class="grid grid-cols-2 gap-stack-md py-4 border-y border-outline-variant">
 <div>
 <p class="text-label-caps font-label-caps text-on-surface-variant">ISSN (PRINT)</p>
-<p class="text-code-sm font-code-sm">0028-4793</p>
+<p class="text-code-sm font-code-sm">Pending registration</p>
 </div>
 <div>
 <p class="text-label-caps font-label-caps text-on-surface-variant">ISSN (ONLINE)</p>
-<p class="text-code-sm font-code-sm">0028-4793</p>
-</div>
-<div>
-<p class="text-label-caps font-label-caps text-on-surface-variant">IMPACT FACTOR</p>
-<p class="text-title-lg font-title-lg text-secondary">4.756 (2025)</p>
-</div>
-<div>
-<p class="text-label-caps font-label-caps text-on-surface-variant">DOI PREFIX</p>
-<p class="text-code-sm font-code-sm">10.4659/ijai</p>
+<p class="text-code-sm font-code-sm">Pending registration</p>
 </div>
 </div>
 </div>
@@ -497,131 +488,15 @@ International Journal of Medicine </h1>
 <!-- Current Issue Section -->
 <section class="mb-stack-xl" id="issues">
 <div class="flex justify-between items-end mb-stack-md">
-    <div class="flex flex-wrap gap-3 mb-6">
-
-    <a
-        href="archive.php?journal=<?= urlencode($journal) ?>"
-        class="bg-primary text-on-primary px-5 py-3 rounded-lg font-bold hover:opacity-90 transition-all flex items-center gap-2"
-    >
-
-        <span class="material-symbols-outlined">
-            menu_book
-        </span>
-
-        Read Current Issue
-
-    </a>
-
-
-    <a
-        href="archive.php?journal=<?= urlencode($journal) ?>"
-        target="_blank"
-        class="border border-primary text-primary px-5 py-3 rounded-lg font-bold hover:bg-surface-container transition-all flex items-center gap-2"
-    >
-
-        <span class="material-symbols-outlined">
-            download
-        </span>
-
-        Download Full Issue PDF
-
-    </a>
-
+<h2 class="text-headline-md font-headline-md text-primary">Issues</h2>
 </div>
-<h2 class="text-headline-md font-headline-md text-primary">Current Issue</h2>
-<span class="text-label-caps font-label-caps text-on-surface-variant">Volume 14, Issue 2 • June 2024</span>
-</div>
-<!-- Article 1 -->
-<div class="paper-card bg-surface-container-lowest p-6 border border-outline-variant rounded shadow-sm">
-    <span class="text-label-caps font-label-caps text-secondary">RESEARCH ARTICLE</span>
-
-    <h3 class="text-title-lg font-title-lg text-primary mt-2 mb-3">
-        Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes
-    </h3>
-
-    <p class="text-body-sm font-body-sm italic text-on-surface-variant mb-4">
-        A. M. Lincoff, Steven R. Nissen, Jens J. K. Kastelein, and SELECT Trial Investigators
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-6">
+    <span class="text-label-caps font-label-caps text-secondary">FIRST ISSUE IN PREPARATION</span>
+    <p class="text-body-md font-body-md text-on-surface mt-2 mb-4">
+        The first issue of <strong><?= e($journal) ?></strong> is being prepared. Articles will appear here as PDF files after double-blind peer review.
     </p>
-
-    <div class="flex items-center gap-gutter text-code-sm font-code-sm">
-        <a class="text-secondary hover:underline flex items-center gap-1"
-           href="https://doi.org/10.1056/NEJMoa2307563"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[14px]">link</span>
-            10.1056/NEJMoa2307563
-        </a>
-
-        <span class="text-on-surface-variant opacity-50">|</span>
-
-        <span class="text-on-surface-variant">
-            New England Journal of Medicine (2023)
-        </span>
-    </div>
+    <a href="publish.php" class="inline-block bg-primary text-on-primary px-6 py-3 rounded-lg font-label-caps text-label-caps hover:opacity-90 transition">Submit a Manuscript</a>
 </div>
-
-<!-- Article 2 -->
-<div class="paper-card bg-surface-container-lowest p-6 border border-outline-variant rounded shadow-sm">
-    <span class="text-label-caps font-label-caps text-secondary">SYSTEMATIC REVIEW</span>
-
-    <h3 class="text-title-lg font-title-lg text-primary mt-2 mb-3">
-        Global Burden of Bacterial Antimicrobial Resistance, 1990–2021: A Systematic Analysis
-    </h3>
-
-    <p class="text-body-sm font-body-sm italic text-on-surface-variant mb-4">
-        GBD 2021 Antimicrobial Resistance Collaborators
-    </p>
-
-    <div class="flex items-center gap-gutter text-code-sm font-code-sm">
-        <a class="text-secondary hover:underline flex items-center gap-1"
-           href="https://doi.org/10.1016/S0140-6736(24)01867-1"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[14px]">link</span>
-            10.1016/S0140-6736(24)01867-1
-        </a>
-
-        <span class="text-on-surface-variant opacity-50">|</span>
-
-        <span class="text-on-surface-variant">
-            The Lancet (2024)
-        </span>
-    </div>
-</div>
-<!-- Article 3 -->
-<!-- Article 3 -->
-<div class="paper-card bg-surface-container-lowest p-6 border border-outline-variant rounded shadow-sm">
-    <span class="text-label-caps font-label-caps text-secondary">RESEARCH ARTICLE</span>
-
-    <h3 class="text-title-lg font-title-lg text-primary mt-2 mb-3">
-        The Limits of Fair Medical Imaging AI in Real-World Generalization
-    </h3>
-
-    <p class="text-body-sm font-body-sm italic text-on-surface-variant mb-4">
-        Yuzhe Yang, Haoran Zhang, Judy W. Gichoya, Dina Katabi, Marzyeh Ghassemi et al.
-    </p>
-
-    <div class="flex items-center gap-gutter text-code-sm font-code-sm">
-        <a class="text-secondary hover:underline flex items-center gap-1"
-           href="https://doi.org/10.1038/s41591-024-03113-4"
-           target="_blank"
-           rel="noopener noreferrer">
-            <span class="material-symbols-outlined text-[14px]">link</span>
-            10.1038/s41591-024-03113-4
-        </a>
-
-        <span class="text-on-surface-variant opacity-50">|</span>
-
-        <span class="text-on-surface-variant">
-            Nature Medicine, Vol. 30 (2024)
-        </span>
-    </div>
-</div>
-</div>
-<button class="mt-stack-lg flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all">
-                        View All Past Issues
-                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
-</button>
 </section>
 
 </section>
@@ -682,69 +557,6 @@ International Journal of Medicine </h1>
 </div>
 </div>
 </section>
-<!-- Indexing Section -->
-<section class="mb-stack-xl pt-stack-lg border-t border-outline-variant">
-    <h2 class="text-label-caps font-label-caps text-on-surface-variant text-center mb-stack-lg">
-        INDEXED AND ABSTRACTED IN
-    </h2>
-
-    <div class="flex flex-wrap justify-center items-center gap-stack-xl grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
-
-        <a href="https://www.scopus.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Scopus
-            </div>
-        </a>
-
-        <a href="https://www.webofscience.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-32 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Web of Science
-            </div>
-        </a>
-
-        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-20 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                PubMed
-            </div>
-        </a>
-
-        <a href="https://www.crossref.org/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-28 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                CrossRef
-            </div>
-        </a>
-
-        <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Google Scholar
-            </div>
-        </a>
-
-        <a href="https://ui.adsabs.harvard.edu/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-28 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Harvard ADS
-            </div>
-        </a>
-
-        <a href="https://www.frontiersin.org/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                Frontiers
-            </div>
-        </a>
-
-        <a href="https://www.questel.com/" target="_blank" rel="noopener noreferrer">
-            <div class="h-8 w-20 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-                QUEST
-            </div>
-        </a>
-<a href="https://www.proquest.com/" target="_blank" rel="noopener noreferrer">
-    <div class="h-8 w-24 bg-on-surface-variant/20 rounded flex items-center justify-center font-bold text-sm hover:bg-on-surface-variant/30 transition">
-        ProQuest
-    </div>
-</a>
-
-    </div>
-</section>
 </div>
 </main>
 </div>
@@ -752,9 +564,9 @@ International Journal of Medicine </h1>
 <footer class="bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline w-full py-stack-xl">
 <div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <div class="flex flex-col gap-4">
-<div class="text-label-caps font-label-caps text-primary dark:text-inverse-primary">Academia Institute</div>
+<div class="text-label-caps font-label-caps text-primary dark:text-inverse-primary">NII AR-I</div>
 <p class="text-body-sm font-body-sm text-on-surface-variant">Elevating global research standards through rigorous peer review and high-impact publishing since 1924.</p>
-<p class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant mt-2">© 2024 Academia Research Institute. All rights reserved.</p>
+<p class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant mt-2">© 2026 NII AR-I. All rights reserved.</p>
 </div>
 <div class="flex flex-col gap-2">
 <h4 class="text-label-caps font-label-caps text-primary mb-2">Navigation</h4>

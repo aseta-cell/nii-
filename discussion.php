@@ -7,7 +7,7 @@
 //
 // Reader comments are anonymous: no names, dates or author marks are shown, only a stable
 // code such as #2x98039. Editorial questions are always labelled as coming from
-// Academia Institute.
+// NII AR-I.
 
 if (!isset($conn, $discussion_journal)) {
     http_response_code(404);
@@ -104,7 +104,7 @@ $d_render = function (array $c, bool $is_reply) use ($d_viewer, $d_editor, $d_re
 
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <?php if ($is_prompt): ?>
-                <span class="font-semibold text-slate-800">Editorial question · Academia Institute</span>
+                <span class="font-semibold text-slate-800">Editorial question · NII AR-I</span>
             <?php else: ?>
                 <span class="font-mono text-slate-500"><?= e(comment_code($c["id"])) ?></span>
                 <span class="text-slate-500"><?= e(DISCUSSION_TOPICS[$c["topic"]] ?? DISCUSSION_TOPICS["general"]) ?></span>
@@ -230,7 +230,7 @@ $d_render = function (array $c, bool $is_reply) use ($d_viewer, $d_editor, $d_re
 
     <?php if ($d_prompts): ?>
     <div class="border border-slate-200 rounded-lg p-5 bg-white">
-        <p class="text-sm font-semibold text-slate-800 mb-2">Questions for discussion · Academia Institute editorial office</p>
+        <p class="text-sm font-semibold text-slate-800 mb-2">Questions for discussion · NII AR-I editorial office</p>
         <ul class="list-disc pl-5 space-y-1 text-slate-700">
             <?php foreach ($d_prompts as $p): ?>
                 <li><?= e($p["text"]) ?> <span class="text-xs text-slate-500">(<?= e(PROMPT_CATEGORIES[$p["category"]] ?? "") ?>)</span></li>
@@ -275,7 +275,7 @@ $d_render = function (array $c, bool $is_reply) use ($d_viewer, $d_editor, $d_re
                 <?php if ($d_submission_id): ?><input type="hidden" name="submission_id" value="<?= $d_submission_id ?>"><?php endif; ?>
                 <input type="hidden" name="return" value="<?= e($d_return) ?>">
                 <textarea name="comment" required minlength="10" maxlength="2000" rows="3" class="w-full border border-slate-300 bg-white px-3 py-2 rounded-lg"
-                    placeholder="The question is shown as 'Editorial question · Academia Institute'. You can copy one from the prompts above or from the library."></textarea>
+                    placeholder="The question is shown as 'Editorial question · NII AR-I'. You can copy one from the prompts above or from the library."></textarea>
                 <label class="text-sm text-slate-700"><input type="checkbox" name="pin" value="1" checked> Pin at the top</label>
                 <button type="submit" class="block bg-slate-900 text-white px-4 py-2 rounded-lg font-semibold">Publish editorial question</button>
             </form>

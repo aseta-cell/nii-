@@ -465,7 +465,7 @@ Review Article
 </div>
 </div>
 <div class="px-margin-desktop max-w-container-max mx-auto border-t border-on-primary/10 mt-stack-lg pt-stack-md flex flex-col md:flex-row justify-between items-center gap-4">
-<p class="font-body-sm text-body-sm opacity-60">© 2024 Global Research Institute. All rights reserved. Peer-reviewed excellence.</p>
+<p class="font-body-sm text-body-sm opacity-60">© 2026 NII AR-I. All rights reserved. Peer-reviewed excellence.</p>
 <div class="flex gap-4">
 <span class="material-symbols-outlined text-on-primary/40">language</span>
 <span class="material-symbols-outlined text-on-primary/40">shield_with_heart</span>

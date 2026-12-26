@@ -25,7 +25,7 @@ $signed_in = isset($_SESSION["user_id"]);
 
         <h1 class="text-3xl font-bold mb-3">Suggestions for the Journal</h1>
         <p class="text-slate-600 mb-6">
-            Academia Institute is shaped by its readers and authors. Suggest a research topic, a special issue,
+            NII AR-I is shaped by its readers and authors. Suggest a research topic, a special issue,
             an interdisciplinary theme, an academic event or a collaboration — or tell us how to improve publishing with us.
             Suggestions are read by the editorial office and are not published.
         </p>
