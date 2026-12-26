@@ -579,16 +579,8 @@ $view_count++;
 <div class="w-16 h-16 rounded-full overflow-hidden bg-surface-variant">
 </div>
 <div>
-<h4 class="text-title-lg font-title-lg">Dr. K. Joldassova</h4>
+<h4 class="text-title-lg font-title-lg">Dr. Kuralay Joldassova</h4>
 <p class="text-body-sm font-body-sm italic text-on-surface-variant">Editor-in-Chief</p>
-</div>
-</div>
-<div class="flex items-center gap-4 p-4 border border-transparent hover:border-outline-variant transition-colors">
-<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-variant">
-</div>
-<div>
-<h4 class="text-title-lg font-title-lg">Aset Aigerym </h4>
-<p class="text-body-sm font-body-sm italic text-on-surface-variant"> Assistent , NIS </p>
 </div>
 </div>
 
