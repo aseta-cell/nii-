@@ -9,5 +9,13 @@ Disallow: /payment.php
 Disallow: /my-submissions.php
 Disallow: /notifications.php
 Disallow: /kksu-account.php
+Disallow: /config.php
+Disallow: /config.local.php
+Disallow: /signin.php
+Disallow: /logout.php
+Disallow: /process_payment.php
+Disallow: /submit-article.php
+Disallow: /review.php
+Disallow: /assign-reviewer.php
 
 Sitemap: https://nii-arai-publishhouse.kz/sitemap.xml
