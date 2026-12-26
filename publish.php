@@ -10,7 +10,7 @@ $user = $stmt->get_result()->fetch_assoc();
 
 $errors = [
     "fields" => "Please fill in the title, journal and abstract.",
-    "file"   => "Please upload the manuscript as PDF, DOC or DOCX (max 20 MB).",
+    "file"   => "Please upload the manuscript as PDF, DOC or DOCX (max 50 MB).",
 ];
 $error = $errors[$_GET["error"] ?? ""] ?? "";
 $selected_journal = $_GET["journal"] ?? "";
