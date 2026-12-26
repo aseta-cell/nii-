@@ -21,29 +21,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $reviewer_id = (int)($_POST["reviewer_id"] ?? 0);
 
-        $stmt = $conn->prepare("SELECT id, fullname, email FROM users WHERE id = ? AND role = 'reviewer'");
-        $stmt->bind_param("i", $reviewer_id);
+        $stmt = $conn->prepare("
+            UPDATE submissions
+            SET reviewer_id = ?, status = 'Under Review'
+            WHERE id = ?
+        ");
+        $stmt->bind_param("ii", $reviewer_id, $submission_id);
         $stmt->execute();
-        $rev = $stmt->get_result()->fetch_assoc();
-
-        $stmt = $conn->prepare("SELECT user_id, authors FROM submissions WHERE id = ?");
-        $stmt->bind_param("i", $submission_id);
-        $stmt->execute();
-        $sub = $stmt->get_result()->fetch_assoc();
-
-        $why = ($rev && $sub) ? reviewer_conflict($rev, $sub) : "not found";
-        if ($why !== "") {
-            $_SESSION["assign_error"] = "Reviewer not assigned to manuscript #" . $submission_id . ": "
-                . ($rev["fullname"] ?? "reviewer") . " " . $why . ". Choose an independent reviewer.";
-        } else {
-            $stmt = $conn->prepare("
-                UPDATE submissions
-                SET reviewer_id = ?, status = 'Under Review'
-                WHERE id = ?
-            ");
-            $stmt->bind_param("ii", $reviewer_id, $submission_id);
-            $stmt->execute();
-        }
     }
 
     // Change status manually
@@ -230,7 +214,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // =====================================
 
 $reviewers = $conn->query("
-    SELECT id, fullname, email
+    SELECT id, fullname
     FROM users
     WHERE role = 'reviewer'
     ORDER BY fullname
@@ -359,13 +343,6 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
 
 
 <main class="max-w-7xl mx-auto px-8 py-10">
-
-<?php if (!empty($_SESSION["assign_error"])): ?>
-    <div class="mb-8 p-4 rounded-lg border border-red-300 bg-red-50 text-red-800 font-semibold">
-        ⚠ <?= e($_SESSION["assign_error"]) ?>
-    </div>
-    <?php unset($_SESSION["assign_error"]); ?>
-<?php endif; ?>
 
 
 <!-- =====================================
@@ -540,9 +517,8 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
 
                         <?php foreach ($reviewers as $reviewer): ?>
 
-                            <?php $why = reviewer_conflict($reviewer, $row); ?>
-                            <option value="<?= (int)$reviewer["id"] ?>" <?= (int)$row["reviewer_id"] === (int)$reviewer["id"] ? "selected" : "" ?> <?= $why !== "" ? "disabled" : "" ?>>
-                                <?= e($reviewer["fullname"]) ?><?= $why !== "" ? " — conflict: " . e($why) : "" ?>
+                            <option value="<?= (int)$reviewer["id"] ?>" <?= (int)$row["reviewer_id"] === (int)$reviewer["id"] ? "selected" : "" ?>>
+                                <?= e($reviewer["fullname"]) ?>
                             </option>
 
                         <?php endforeach; ?>
