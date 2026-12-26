@@ -136,6 +136,7 @@ $embed = $item && $item["type"] === "Video" && !empty($item["media_url"]) ? news
     <nav>
       <a href="about.html">About</a>
       <a href="news.php">News</a>
+      <a href="news.php?cat=media">Impact Media</a>
       <a href="journals.html">Journals</a>
       <a href="archive.php">Archive</a>
       <a href="mashstroy.html">MashStroy</a>
