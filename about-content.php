@@ -9,6 +9,7 @@ $result = $conn->query("
     SELECT
         id,
         type,
+        publisher,
         title,
         description,
         content,

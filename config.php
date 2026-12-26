@@ -104,6 +104,13 @@ if ($has_visibility && $has_visibility->num_rows === 0) {
     ");
 }
 
+// Publisher of news items: NII AR-I or Impact Media (added automatically on first run)
+$has_publisher = $conn->query("SHOW COLUMNS FROM editorial_content LIKE 'publisher'");
+if ($has_publisher && $has_publisher->num_rows === 0) {
+    $conn->query("ALTER TABLE editorial_content ADD COLUMN publisher VARCHAR(30) NOT NULL DEFAULT 'NII' AFTER type");
+    $conn->query("UPDATE editorial_content SET publisher = 'Impact Media' WHERE type = 'Impact Media'");
+}
+
 // Replies and edit marks for journal comments (added automatically on first run)
 $has_parent = $conn->query("SHOW COLUMNS FROM journal_comments LIKE 'parent_id'");
 if ($has_parent && $has_parent->num_rows === 0) {

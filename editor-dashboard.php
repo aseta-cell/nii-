@@ -131,6 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_POST["create_content"])) {
 
         $type = trim($_POST["type"] ?? "");
+        $publisher = ($_POST["publisher"] ?? "") === "Impact Media" ? "Impact Media" : "NII";
         $title = trim($_POST["title"] ?? "");
         $description = trim($_POST["description"] ?? "");
         $content = trim($_POST["content"] ?? "");
@@ -152,13 +153,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $stmt = $conn->prepare("
             INSERT INTO editorial_content
-            (type, title, description, content, media_url, thumbnail_url, status, author_id, published_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (type, publisher, title, description, content, media_url, thumbnail_url, status, author_id, published_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
         $stmt->bind_param(
-            "sssssssis",
-            $type, $title, $description, $content, $media_url, $thumbnail_url, $status, $user_id, $published_at
+            "ssssssssis",
+            $type, $publisher, $title, $description, $content, $media_url, $thumbnail_url, $status, $user_id, $published_at
         );
+        $stmt->execute();
+    }
+
+    // Move existing website content to the other publisher
+    if (isset($_POST["set_publisher"])) {
+
+        $publisher = ($_POST["publisher"] ?? "") === "Impact Media" ? "Impact Media" : "NII";
+        $stmt = $conn->prepare("UPDATE editorial_content SET publisher = ? WHERE id = ?");
+        $stmt->bind_param("si", $publisher, $content_id);
         $stmt->execute();
     }
 
@@ -691,6 +701,19 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
         <input type="hidden" name="create_content" value="1">
 
         <div>
+            <span class="block font-semibold mb-2">Publisher</span>
+            <div class="flex flex-wrap gap-3">
+                <label class="flex items-center gap-2 border rounded-lg px-4 py-3 cursor-pointer">
+                    <input type="radio" name="publisher" value="NII" checked> 🏛 NII AR-I news
+                </label>
+                <label class="flex items-center gap-2 border rounded-lg px-4 py-3 cursor-pointer">
+                    <input type="radio" name="publisher" value="Impact Media"> 🗞 Impact Media
+                </label>
+            </div>
+            <p class="text-sm text-slate-500 mt-2">Shown in the matching carousel on the home page and tab on the news page.</p>
+        </div>
+
+        <div>
             <label class="block font-semibold mb-2">Content Type</label>
             <select name="type" required class="w-full border rounded-lg px-4 py-3">
                 <option value="">Select content type</option>
@@ -698,7 +721,6 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
                 <option value="Video">🎥 Video</option>
                 <option value="Course">🎓 Course</option>
                 <option value="Announcement">📢 Announcement</option>
-                <option value="Impact Media">🗞 Impact Media (article about NII in the media)</option>
             </select>
         </div>
 
@@ -719,7 +741,7 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
 
         <div>
             <label class="block font-semibold mb-2">Video / Course / External URL</label>
-            <p class="text-sm text-slate-500 mb-2">For Impact Media: the link to the article on the outlet's site.</p>
+            <p class="text-sm text-slate-500 mb-2">For an article published elsewhere: the link to it on that site.</p>
             <input type="url" name="media_url" placeholder="https://..." class="w-full border rounded-lg px-4 py-3">
         </div>
 
@@ -773,7 +795,7 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
                     <div>
 
                         <span class="text-xs font-bold uppercase text-blue-700">
-                            <?= e($content["type"]) ?>
+                            <?= ($content["publisher"] ?? "NII") === "Impact Media" ? "🗞 Impact Media" : "🏛 NII AR-I" ?> · <?= e($content["type"]) ?>
                         </span>
 
                         <h3 class="text-lg font-bold mt-1">
@@ -793,6 +815,15 @@ $statuses = ["Submitted", "Under Review", "Accepted", "Revision", "Rejected", "P
                             <img src="<?= e($content["thumbnail_url"]) ?>" alt="" class="mt-3 h-24 rounded-lg border"
                                  onerror="this.replaceWith(Object.assign(document.createElement('p'), {className: 'mt-3 text-sm text-red-600 font-semibold', textContent: '⚠ Photo is not loading — upload it again below'}))">
                         <?php endif; ?>
+
+                        <form method="POST" class="mt-3 flex flex-wrap items-center gap-2">
+                            <input type="hidden" name="content_id" value="<?= (int)$content["id"] ?>">
+                            <select name="publisher" class="border rounded-lg px-3 py-2 text-sm">
+                                <option value="NII" <?= ($content["publisher"] ?? "NII") !== "Impact Media" ? "selected" : "" ?>>🏛 NII AR-I</option>
+                                <option value="Impact Media" <?= ($content["publisher"] ?? "NII") === "Impact Media" ? "selected" : "" ?>>🗞 Impact Media</option>
+                            </select>
+                            <button type="submit" name="set_publisher" class="border border-slate-400 px-4 py-2 rounded-lg text-sm">Move</button>
+                        </form>
 
                         <form method="POST" enctype="multipart/form-data" class="mt-3 flex flex-wrap items-center gap-2">
                             <input type="hidden" name="content_id" value="<?= (int)$content["id"] ?>">

@@ -102,6 +102,7 @@ CREATE TABLE payments (
 CREATE TABLE editorial_content (
     id INT AUTO_INCREMENT PRIMARY KEY,
     type VARCHAR(50) NOT NULL,
+    publisher VARCHAR(30) NOT NULL DEFAULT 'NII',  -- 'NII' or 'Impact Media'
     title VARCHAR(300) NOT NULL,
     description TEXT,
     content TEXT,
