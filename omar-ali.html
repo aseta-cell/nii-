@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Ali Inclusive Music School · Music for Everyone</title>
+<meta name="description" content="Omar Ali Inclusive Music School, Astana: accessible music education, Kazakh musical heritage and creative development for children with diverse educational needs.">
+<link rel="canonical" href="https://nii-arai-publishhouse.kz/omar-ali.html">
+<meta property="og:title" content="Omar Ali Inclusive Music School — Music for Everyone">
+<meta property="og:description" content="Inclusive music education, cultural heritage and creative development. Astana, Kazakhstan.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1" rel="stylesheet">
+<style>
+  :root{--plum:#4c1d95;--violet:#7c3aed;--gold:#f59e0b;--sun:#fbbf24;--ink:#1e1b4b;--muted:#4b5563;--line:#e5e7eb;--bg:#faf8ff;--card:#fff}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:400 1rem/1.65 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  .ms{font-family:"Material Symbols Outlined";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:"liga";overflow:hidden;display:inline-block}
+  .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;color:var(--plum)}
+  .brand .ms{font-size:1.75rem;width:28px;color:var(--violet)}
+  .top nav{display:flex;gap:18px;font-size:.875rem;font-weight:600}
+  .top nav a{text-decoration:none;color:var(--muted)}
+  .top nav a:hover{color:var(--violet)}
+  .back{text-decoration:none;font-size:.875rem;font-weight:700;color:var(--violet);white-space:nowrap}
+  @media (max-width:900px){.top nav{display:none}}
+  .hero{background:radial-gradient(circle at 85% 20%,rgba(251,191,36,.35),transparent 40%),linear-gradient(125deg,#2e1065 0%,var(--plum) 45%,#0e7490 115%);color:#fff;padding:64px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .badge{display:inline-block;font:700 .6875rem/1 Inter,sans-serif;letter-spacing:.14em;padding:7px 12px;border-radius:999px;background:var(--sun);color:#1f2937;text-transform:uppercase}
+  .hero h1{font:800 clamp(2.1rem,5.5vw,3.6rem)/1.05 Inter,sans-serif;margin:16px 0 6px}
+  .hero h1 span{display:block;font:italic 700 clamp(1.6rem,4vw,2.6rem)/1.15 "Playfair Display",Georgia,serif;color:#fde68a;margin-top:6px}
+  .hero .tag{font-weight:600;opacity:.92;margin:10px 0 6px}
+  .hero .lead{font-size:1.0625rem;opacity:.92;margin:0 0 22px;max-width:620px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .chip{font-size:.8125rem;font-weight:600;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px}
+  .btn.primary{background:var(--sun);color:#111827}
+  .btn.ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
+  .emblem{justify-self:center;width:min(260px,70vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,#fbbf24,#f97316,#a855f7,#0ea5e9,#fbbf24);display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .emblem div{width:82%;height:82%;border-radius:50%;background:#1e1b4b;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+  .emblem .note{font-size:5rem;line-height:1;color:#fde68a}
+  .emblem b{font-size:.8rem;letter-spacing:.18em}
+  .date{margin-top:14px;text-align:center;font-size:.875rem;opacity:.9}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.emblem{order:-1;width:180px}}
+  section.block{padding:56px 0}
+  .kicker{font:700 .75rem/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+  h2{font:800 clamp(1.6rem,4vw,2.3rem)/1.15 Inter,sans-serif;margin:8px 0 14px}
+  .sub{color:var(--muted);max-width:780px;margin:0 0 26px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  @media (max-width:820px){.two{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .panel h3{margin:0 0 8px}
+  .panel ul,.card ul{margin:0;padding-left:18px}
+  .panel li,.card li{margin:4px 0}
+  .quote{border-left:4px solid var(--gold);padding:6px 0 6px 18px;font:italic 700 1.25rem/1.45 "Playfair Display",Georgia,serif;color:var(--plum);margin:22px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:.9375rem}
+  .item .ms{font-size:1.6rem;color:var(--violet);width:26px;flex:0 0 26px}
+  @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card .ic{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;background:#ede9fe;color:var(--violet);font-size:1.5rem}
+  .card h3{margin:12px 0 4px;font-size:1.1875rem}
+  .card p{margin:0 0 10px;color:var(--muted);font-size:.9375rem}
+  .cards.four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:960px){.cards,.cards.four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.cards,.cards.four{grid-template-columns:1fr}}
+  .tint{background:linear-gradient(135deg,#f5f3ff,#ecfeff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+  .stage b{display:block;margin:10px 0 6px}
+  .stage p{margin:0;font-size:.875rem;color:var(--muted)}
+  .stage .no{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;align-items:center;justify-content:center}
+  @media (max-width:1000px){.stages{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.stages{grid-template-columns:1fr}}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.875rem;font-weight:600}
+  .note{margin-top:18px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;font-size:.9375rem}
+  .online{background:linear-gradient(125deg,#1e1b4b,#4c1d95 60%,#0e7490);color:#fff}
+  .online .kicker{color:#fde68a}
+  .online .sub{color:#ddd6fe}
+  .online .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff}
+  .online .card p{color:#ddd6fe}
+  .online .card .ic{background:rgba(253,230,138,.15);color:#fde68a}
+  .online .btns{margin-top:26px}
+  .cta{background:linear-gradient(120deg,var(--plum),#0e7490);color:#fff;border-radius:22px;padding:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  .cta h2{margin:0}
+  .cta p{margin:6px 0 0;opacity:.9}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:.875rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="ms" translate="no">music_note</span>Omar Ali Music School</a>
+    <nav>
+      <a href="#mission">Mission</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#method">Method</a>
+      <a href="#access">Accessibility</a>
+      <a href="#online">Online school</a>
+      <a href="#vision">Vision</a>
+    </nav>
+    <a class="back" href="about.html">← NII AR-I</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">Inclusive music education · Astana</span>
+      <h1>Omar Ali Inclusive Music School<span>Music for Everyone</span></h1>
+      <p class="tag">Inclusive Music Education, Cultural Heritage and Creative Development</p>
+      <p class="lead">An educational initiative dedicated to developing accessible music education, artistic expression, cultural awareness, and creative opportunities for children with diverse educational needs. Music should be accessible to everyone, regardless of physical ability, neurological differences, social circumstances, or previous musical experience.</p>
+      <div class="chips"><span class="chip">Dombra &amp; kobyz</span><span class="chip">Piano, violin, guitar</span><span class="chip">Vocal</span><span class="chip">5-stage method</span><span class="chip">Online school</span></div>
+      <div class="btns">
+        <a class="btn primary" href="kksu/">Open the online school</a>
+        <a class="btn ghost" href="kksu-account.php">Sign in</a>
+        <a class="btn ghost" href="#programmes">Programmes ↓</a>
+      </div>
+    </div>
+    <div>
+      <div class="emblem"><div><span class="note">♫</span><b>OMAR ALI</b></div></div>
+      <p class="date">Announced opening: 16 December 2026 — Independence Day of Kazakhstan</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="mission">
+  <div class="wrap two">
+    <div>
+      <span class="kicker">1 · Mission and educational philosophy</span>
+      <h2>Every child learns, hears and expresses differently</h2>
+      <p>The school aims to create an educational environment in which children can discover their musical abilities, develop creative confidence, and participate in artistic activities according to their individual interests and educational needs.</p>
+      <p>Rather than requiring all students to follow a single standardised learning approach, the school's educational concept prioritises flexibility, differentiated instruction, individual progress, and meaningful participation.</p>
+      <p>The opening date coincides with Kazakhstan's Independence Day, reflecting the importance of national identity, cultural heritage, and the transmission of artistic traditions to future generations.</p>
+    </div>
+    <div class="panel"><h3>Principal objectives</h3><ul><li>Expanding access to musical education.</li><li>Supporting children with special educational needs.</li><li>Developing musical literacy and instrumental performance.</li><li>Preserving Kazakhstan&#x27;s national musical heritage.</li><li>Encouraging individual creativity and artistic expression.</li><li>Supporting communication and collaborative learning.</li><li>Promoting equal opportunities in artistic education.</li><li>Connecting inclusive pedagogy with contemporary educational research.</li></ul></div>
+  </div>
+</section>
+
+<section class="block tint" id="who">
+  <div class="wrap">
+    <span class="kicker">2 · A school for children with diverse abilities</span>
+    <h2>Who the school is for</h2>
+    <p class="sub">Students participate in ways that respect their preferences, abilities, sensory needs, and individual pace of learning.</p>
+    <div class="grid"><div class="item"><span class="ms" translate="no">psychology</span>Children with autism spectrum conditions</div><div class="item"><span class="ms" translate="no">accessible</span>Children with physical disabilities</div><div class="item"><span class="ms" translate="no">hearing</span>Children with hearing or visual impairments</div><div class="item"><span class="ms" translate="no">record_voice_over</span>Children with speech and communication difficulties</div><div class="item"><span class="ms" translate="no">person_raised_hand</span>Children who require individualised educational support</div><div class="item"><span class="ms" translate="no">child_care</span>Typically developing children interested in musical education</div><div class="item"><span class="ms" translate="no">translate</span>Children from multilingual and multicultural backgrounds</div></div>
+    <p class="quote">Inclusion means providing appropriate educational conditions rather than separating children according to their differences.</p>
+  </div>
+</section>
+
+<section class="block" id="programmes">
+  <div class="wrap">
+    <span class="kicker">3 · Musical education and instrumental programmes</span>
+    <h2>Kazakh heritage, classical and contemporary music</h2>
+    <p class="sub">The proposed curriculum combines traditional Kazakh musical culture with classical and contemporary music education.</p>
+    <div class="cards"><article class="card"><span class="ms ic" translate="no">piano</span><h3>Traditional Musical Instruments</h3><p>The school places particular emphasis on Kazakhstan&#x27;s national musical heritage. The dombra occupies a central position: beyond instrumental performance, it connects students with Kazakh history, artistic traditions, and cultural identity.</p><ul><li>Dombra</li><li>Kobyz</li><li>Traditional percussion instruments</li><li>Other Central Asian musical instruments</li></ul></article><article class="card"><span class="ms ic" translate="no">music_note</span><h3>Classical and Contemporary Instruments</h3><p>Instrument selection reflects each student&#x27;s interests, physical abilities, and individual educational goals.</p><ul><li>Piano</li><li>Violin</li><li>Guitar</li><li>Flute</li><li>Keyboard instruments</li><li>Percussion</li><li>Contemporary digital music technologies</li></ul></article><article class="card"><span class="ms ic" translate="no">mic</span><h3>Vocal Education</h3><p>Children are encouraged to discover their own musical voices without unnecessary performance pressure.</p><ul><li>Individual and group singing</li><li>Breathing and vocal exercises</li><li>Musical interpretation</li><li>Development of rhythm and intonation</li><li>Kazakh folk songs and other cultural repertoire</li></ul></article></div>
+  </div>
+</section>
+
+<section class="block tint" id="method">
+  <div class="wrap">
+    <span class="kicker">4 · Scientific and pedagogical foundations</span>
+    <h2>Research-informed teaching</h2>
+    <p class="sub">Research developed within the wider AR-AI educational environment examines national musical instruments — the Kazakh dombra and the Kyrgyz komuz — as tools for structuring learning activities and supporting pedagogical interaction in individualised educational programmes.</p>
+    <div class="tags"><span>Visual demonstration</span><span>Colour-coded musical instruction</span><span>Step-by-step learning</span><span>Rhythmic repetition</span><span>Accessible musical notation</span><span>Visual and tactile learning supports</span><span>Collaborative performance</span><span>Gradual transition towards independent musical activity</span></div>
+    <p class="note"><b>Educational, not clinical.</b> Music is approached as a means of learning and artistic participation, not as a claimed treatment for autism or other conditions.</p>
+    <h2 style="margin-top:44px">5 · The five-stage inclusive learning model</h2>
+    <div class="stages"><div class="stage"><span class="no">1</span><b>Introduction and Orientation</b><p>The teacher presents a clear, accessible musical task, using short explanations, demonstrations, or visual instructions. The student becomes familiar with the instrument, materials, and intended learning activity.</p></div><div class="stage"><span class="no">2</span><b>Exploration</b><p>The student explores sounds, movements, rhythm, instrument positioning, and basic musical patterns. The teacher adapts the presentation according to the student&#x27;s individual needs.</p></div><div class="stage"><span class="no">3</span><b>Collaborative Performance</b><p>The teacher and student perform short musical exercises together. This stage encourages musical interaction, imitation, rhythm, communication, and participation.</p></div><div class="stage"><span class="no">4</span><b>Increasing Independence</b><p>Educational support is gradually adjusted as the student develops confidence and familiarity with the task. Where appropriate, direct assistance is reduced in favour of visual prompts, verbal instructions, or independent practice.</p></div><div class="stage"><span class="no">5</span><b>Creative Achievement</b><p>The student presents an individually achievable musical result, such as a short melody, rhythmic exercise, vocal performance, or ensemble contribution. Progress is recognised according to the student&#x27;s personal learning journey.</p></div></div>
+  </div>
+</section>
+
+<section class="block" id="progress">
+  <div class="wrap two">
+    <div>
+      <span class="kicker">6 · Individual educational development</span>
+      <h2>Progress on each child's own journey</h2>
+      <p>Every child enters musical education with different experiences, abilities, and interests. The model emphasises individual learning plans and flexible teaching strategies.</p>
+      <p>The purpose of assessment is to understand and support educational development, rather than compare children against a single uniform standard.</p>
+    </div>
+    <div class="panel"><h3>Progress may be evaluated through</h3><ul><li>Increasing musical understanding</li><li>Ability to follow a sequence of musical actions</li><li>Recognition and reproduction of rhythmic patterns</li><li>Participation in group activities</li><li>Development of instrumental skills</li><li>Independent initiation and completion of musical tasks</li><li>Creative expression</li><li>Reduced reliance on unnecessary external assistance</li></ul></div>
+  </div>
+</section>
+
+<section class="block tint" id="access">
+  <div class="wrap">
+    <span class="kicker">7 · Accessibility and an inclusive learning environment</span>
+    <h2>Comfortable for every child</h2>
+    <p class="sub">The school aims to develop an environment that respects physical accessibility and sensory diversity.</p>
+    <div class="grid"><div class="item"><span class="ms" translate="no">chair</span>Adapted instrument positioning and accessible seating</div><div class="item"><span class="ms" translate="no">timer</span>Flexible lesson duration and individual breaks</div><div class="item"><span class="ms" translate="no">volume_down</span>Adjustable sound levels</div><div class="item"><span class="ms" translate="no">calendar_view_week</span>Visual classroom schedules</div><div class="item"><span class="ms" translate="no">devices</span>Accessible digital learning materials</div><div class="item"><span class="ms" translate="no">sign_language</span>Alternative methods of communication</div><div class="item"><span class="ms" translate="no">support_agent</span>Individual teaching support where needed</div></div>
+  </div>
+</section>
+
+<section class="block online" id="online">
+  <div class="wrap">
+    <span class="kicker">Online school</span>
+    <h2>The school online — on the KKSU Online platform</h2>
+    <p class="sub">The online part of the school runs on KKSU Online, the inclusive learning platform of the KKSU Comfort School–University and NII AR-I. Students, parents and teachers use the same accounts and all of its features.</p>
+    <div class="cards four"><article class="card"><span class="ms ic" translate="no">groups</span><h3>Roles and personal accounts</h3><p>Student, parent, teacher, psychologist, expert, mentor, partner and administrator — each with their own account.</p><ul><li>Registration, sign-in and password recovery</li><li>Online application for enrolment</li><li>Student profile and individual learning plan</li></ul></article><article class="card"><span class="ms ic" translate="no">school</span><h3>Student learning</h3><p>Lessons, assignments and progress in one place, at each child&#x27;s own pace.</p><ul><li>Lessons and homework</li><li>Progress tracking for parents</li><li>Individual learning trajectory</li></ul></article><article class="card"><span class="ms ic" translate="no">videocam</span><h3>Online lessons and communication</h3><p>Live lessons by link and direct contact with the teacher.</p><ul><li>Online lessons via Jitsi, Zoom, Meet or Teams, added to the schedule</li><li>Student–teacher chat</li><li>Schedule and reminders</li></ul></article><article class="card"><span class="ms ic" translate="no">library_books</span><h3>Libraries</h3><p>Video lessons, sheet music, methodological materials and teaching guides.</p><ul><li>Video lesson library</li><li>Materials: PDF, presentations, instructions</li><li>Tests and self-checks</li></ul></article><article class="card"><span class="ms ic" translate="no">edit_note</span><h3>Course builder for teachers</h3><p>Teachers create their own music courses and lessons.</p><ul><li>Course and lesson builder</li><li>Assignments with teacher review</li><li>Teacher Academy: professional development</li></ul></article><article class="card"><span class="ms ic" translate="no">smart_toy</span><h3>AI assistant</h3><p>Help for students and teachers; any generated task is checked by a teacher.</p><ul><li>AI assistant for students</li><li>AI assistant for teachers</li><li>Individual practice tasks</li></ul></article><article class="card"><span class="ms ic" translate="no">accessibility_new</span><h3>Accessible interface</h3><p>Settings for each child&#x27;s needs.</p><ul><li>Text size and high contrast</li><li>Dyslexia-friendly font, simplified mode</li><li>Large buttons, subtitles, reduced motion</li></ul></article><article class="card"><span class="ms ic" translate="no">payments</span><h3>Payments</h3><p>Free registration and application; paid services shown openly.</p><ul><li>Free registration</li><li>Free application</li><li>Transparent payment for courses</li></ul></article></div>
+    <div class="btns">
+      <a class="btn primary" href="kksu/">Open the online school</a>
+      <a class="btn ghost" href="kksu-account.php">Sign in</a>
+      <a class="btn ghost" href="kksu.html#all">All platform features</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="heritage">
+  <div class="wrap two">
+    <div>
+      <span class="kicker">8 · National identity and cultural heritage</span>
+      <h2>Preserving heritage, open to the new</h2>
+      <p>Through the study of national instruments, melodies, rhythmic patterns, and artistic traditions, students can develop an understanding of their cultural identity.</p>
+      <p>The school also encourages dialogue between musical traditions — Kazakh, Central Asian, European, and other international musical cultures — preserving national heritage while remaining open to contemporary artistic development.</p>
+    </div>
+    <div class="panel">
+      <span class="kicker">9 · Music, technology and inclusive engineering</span>
+      <h3 style="margin-top:8px">Future research and development areas</h3>
+      <ul><li>Adapted musical instruments</li><li>Digital musical interfaces</li><li>Accessible music-learning applications</li><li>Assistive technologies for instrumental performance</li><li>Interactive visual rhythm systems</li><li>Artificial intelligence in personalised learning</li><li>Sensor-based musical interaction</li><li>Accessible digital notation</li><li>Human-centred engineering for creative education</li></ul>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:.9375rem">These directions could support collaboration with the Research Institute of Inclusive Engineering AR-AI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" id="concerts">
+  <div class="wrap two">
+    <div>
+      <span class="kicker">10 · Concerts and artistic participation</span>
+      <h2>Performing together</h2>
+      <p>Public performance should remain accessible, supportive, and voluntary. The educational value of artistic participation includes creativity, cooperation, confidence, and the experience of contributing to a shared artistic achievement.</p>
+      <div class="tags"><span>Student concerts</span><span>Inclusive musical ensembles</span><span>Cultural celebrations</span><span>Creative workshops</span><span>Family musical events</span><span>National music performances</span><span>Collaborative artistic projects</span><span>International cultural exchanges</span></div>
+    </div>
+    <div class="panel">
+      <span class="kicker">11 · Collaboration with KKSU and AR-AI</span>
+      <h3 style="margin-top:8px">An interdisciplinary vision</h3>
+      <p style="margin:0 0 8px">The school is presented within a wider educational vision associated with the <a href="kksu.html">KKSU Comfort School–University named after Kalima Begaly</a> and the Research Institute of Inclusive Engineering AR-AI.</p>
+      <ul><li>Inclusive education</li><li>Musical and artistic development</li><li>Educational psychology</li><li>Scientific research</li><li>Assistive engineering</li><li>Cultural preservation</li><li>Digital technologies</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="international">
+  <div class="wrap">
+    <span class="kicker">12 · International development</span>
+    <h2>Sharing Kazakhstan's musical heritage with the world</h2>
+    <p class="sub">Future development may include cooperation with music schools, universities, cultural institutions, researchers, and inclusive education organisations.</p>
+    <div class="tags"><span>Exchange of inclusive teaching methodologies</span><span>International musical workshops</span><span>Joint cultural projects</span><span>Comparative research in music pedagogy</span><span>Professional development for educators</span><span>Development of accessible musical technologies</span><span>Cross-cultural artistic collaboration</span></div>
+  </div>
+</section>
+
+<section class="block tint" id="vision">
+  <div class="wrap">
+    <span class="kicker">13 · Educational vision</span>
+    <h2>Talent takes many forms</h2>
+    <p class="sub">A child's ability to participate in artistic life should not be determined by disability, diagnosis, social background, or conformity to traditional educational expectations. Music can become a shared language through which individuals explore creativity, cultural belonging, knowledge, and human connection.</p>
+    <p class="quote">A future in which every child has the opportunity to learn, create, perform, and be heard.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Music for Everyone.</h2>
+        <p>Education Without Barriers. Culture Without Exclusion.</p>
+      </div>
+      <div class="btns"><a class="btn primary" href="kksu/">Open the online school</a><a class="btn ghost" style="border-color:rgba(255,255,255,.6);color:#fff" href="about.html">Contact NII AR-I →</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© Omar Ali Inclusive Music School · Astana, Republic of Kazakhstan · Established as an educational initiative in 2026 · <a href="about.html">NII AR-I</a></footer>
+</body>
+</html>
