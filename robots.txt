@@ -1,0 +1,13 @@
+User-agent: *
+Disallow: /investor.php
+Disallow: /dashboard.php
+Disallow: /editor-dashboard.php
+Disallow: /reviewer-dashboard.php
+Disallow: /account-settings.php
+Disallow: /billing.php
+Disallow: /payment.php
+Disallow: /my-submissions.php
+Disallow: /notifications.php
+Disallow: /kksu-account.php
+
+Sitemap: https://nii-arai-publishhouse.kz/sitemap.xml
