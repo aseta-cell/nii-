@@ -272,7 +272,7 @@ $view_count++;
 <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-body-md text-body-md" href="publish.php">Publish</a>
 <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-body-md text-body-md" href="authors.html">Authors</a>
 <div class="flex items-center gap-stack-sm ml-stack-lg"><a href="dashboard.php">
-    <span class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary transition-all">
+    <span class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary transition-all" translate="no">
         account_circle
     </span>
 </a>
@@ -295,27 +295,27 @@ $view_count++;
 </div>
 <nav class="flex flex-col">
 <a class="text-primary dark:text-inverse-primary font-bold border-l-4 border-primary pl-4 py-3 bg-surface-container hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#aims">
-<span class="material-symbols-outlined text-[20px]" data-icon="info">info</span>
+<span class="material-symbols-outlined text-[20px]" translate="no" data-icon="info">info</span>
 <span class="text-label-caps font-label-caps">Aims &amp; Scope</span>
 </a>
 <a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#editorial">
-<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="material-symbols-outlined text-[20px]" translate="no" data-icon="groups">groups</span>
 <span class="text-label-caps font-label-caps">Editorial Board</span>
 </a>
 <a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#issues">
-<span class="material-symbols-outlined text-[20px]" data-icon="library_books">library_books</span>
+<span class="material-symbols-outlined text-[20px]" translate="no" data-icon="library_books">library_books</span>
 <span class="text-label-caps font-label-caps">Issues</span>
 </a>
 <a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#instructions">
-<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span class="material-symbols-outlined text-[20px]" translate="no" data-icon="description">description</span>
 <span class="text-label-caps font-label-caps">Instructions</span>
 </a>
 <a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#ethics">
-<span class="material-symbols-outlined text-[20px]" data-icon="gavel">gavel</span>
+<span class="material-symbols-outlined text-[20px]" translate="no" data-icon="gavel">gavel</span>
 <span class="text-label-caps font-label-caps">Ethics</span>
 </a>
 <a class="text-on-secondary-container dark:text-on-secondary px-4 py-3 hover:bg-surface-variant transition-all duration-150 flex items-center gap-stack-sm" href="#contacts">
-<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+<span class="material-symbols-outlined text-[20px]" translate="no" data-icon="mail">mail</span>
 <span class="text-label-caps font-label-caps">Contacts</span>
 </a>
 </nav>
@@ -483,9 +483,9 @@ $view_count++;
 <button class="bg-primary text-on-primary px-4 py-2 font-label-caps text-label-caps">Join</button>
 </div>
 <div class="flex gap-4 opacity-70">
-<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="rss_feed">rss_feed</span>
-<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="share">share</span>
-<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="info">info</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" translate="no" data-icon="rss_feed">rss_feed</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" translate="no" data-icon="share">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" translate="no" data-icon="info">info</span>
 </div>
 </div>
 </div>

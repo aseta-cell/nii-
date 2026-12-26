@@ -170,7 +170,7 @@ $result = $stmt->get_result();
 <div class="flex items-center gap-4">
  <div class="flex items-center gap-stack-md">
 
-            <a href="archive.php" class="material-symbols-outlined hover:scale-110 transition">
+            <a href="archive.php" class="material-symbols-outlined hover:scale-110 transition" translate="no">
                 search
             </a>
 
@@ -191,7 +191,7 @@ $result = $stmt->get_result();
 <aside class="hidden md:flex flex-col h-full w-64 fixed left-0 top-20 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant py-stack-md px-4 z-40">
 <div class="flex items-center gap-3 mb-8 px-2">
 <div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined text-on-secondary-container">account_circle</span>
+<span class="material-symbols-outlined text-on-secondary-container" translate="no">account_circle</span>
 </div>
 <div>
 <h3 class="font-title-lg text-body-sm font-bold truncate">Dr. Elena Rossi</h3>
@@ -200,23 +200,23 @@ $result = $stmt->get_result();
 </div>
 <nav class="flex-grow space-y-1">
 <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-transform scale-95 active:scale-90 rounded-lg" href="#">
-<span class="material-symbols-outlined">dashboard</span>
+<span class="material-symbols-outlined" translate="no">dashboard</span>
 <span class="font-label-caps text-label-caps">Dashboard</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container font-bold rounded-lg transition-transform scale-95 active:scale-90" href="#">
-<span class="material-symbols-outlined">rate_review</span>
+<span class="material-symbols-outlined" translate="no">rate_review</span>
 <span class="font-label-caps text-label-caps">Pending Reviews</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-transform scale-95 active:scale-90 rounded-lg" href="#">
-<span class="material-symbols-outlined">task_alt</span>
+<span class="material-symbols-outlined" translate="no">task_alt</span>
 <span class="font-label-caps text-label-caps">Completed Reviews</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-transform scale-95 active:scale-90 rounded-lg" href="#">
-<span class="material-symbols-outlined">history</span>
+<span class="material-symbols-outlined" translate="no">history</span>
 <span class="font-label-caps text-label-caps">Invitation History</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-transform scale-95 active:scale-90 rounded-lg" href="#">
-<span class="material-symbols-outlined">person</span>
+<span class="material-symbols-outlined" translate="no">person</span>
 <span class="font-label-caps text-label-caps">Profile &amp; Interests</span>
 </a>
 </nav>
@@ -225,11 +225,11 @@ $result = $stmt->get_result();
                     SUBMIT NEW PAPER
                 </button>
 <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
-<span class="material-symbols-outlined">help</span>
+<span class="material-symbols-outlined" translate="no">help</span>
 <span class="font-label-caps text-label-caps">Support</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
-<span class="material-symbols-outlined">archive</span>
+<span class="material-symbols-outlined" translate="no">archive</span>
 <span class="font-label-caps text-label-caps">Archive</span>
 </a>
 </div>
@@ -246,7 +246,7 @@ $result = $stmt->get_result();
 <div class="flex gap-4">
 <div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center gap-4 min-w-[200px]">
 <div class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center">
-<span class="material-symbols-outlined text-on-tertiary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="material-symbols-outlined text-on-tertiary-fixed text-3xl" translate="no" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
 </div>
 <div>
 <p class="text-label-caps font-label-caps text-on-surface-variant">Level</p>
@@ -255,7 +255,7 @@ $result = $stmt->get_result();
 </div>
 <div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center gap-4 min-w-[200px]">
 <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
-<span class="material-symbols-outlined text-on-secondary-container text-3xl">verified</span>
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" translate="no">verified</span>
 </div>
 <div>
 <p class="text-label-caps font-label-caps text-on-surface-variant">Completed</p>
@@ -273,7 +273,7 @@ $result = $stmt->get_result();
 <h2 class="font-headline-md text-title-lg">Pending Reviews (<?= $result->num_rows ?>)</h2>
 
 <button class="text-secondary font-label-caps flex items-center gap-2 hover:underline">
-                            View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            View All <span class="material-symbols-outlined text-sm" translate="no">arrow_forward</span>
 </button>
 </div>
 <!-- Manuscript Cards -->
@@ -365,38 +365,38 @@ Review Article
 <section class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
 <div class="p-6">
 <div class="flex items-center gap-3 mb-6">
-<span class="material-symbols-outlined text-primary">gavel</span>
+<span class="material-symbols-outlined text-primary" translate="no">gavel</span>
 <h2 class="font-title-lg text-body-md font-bold uppercase tracking-wider">Reviewer Guidelines</h2>
 </div>
 <ul class="space-y-4">
 <li class="flex gap-3">
-<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="material-symbols-outlined text-secondary text-lg" translate="no">check_circle</span>
 <p class="text-body-sm text-on-surface">Maintain absolute confidentiality of all unpublished manuscripts.</p>
 </li>
 <li class="flex gap-3">
-<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="material-symbols-outlined text-secondary text-lg" translate="no">check_circle</span>
 <p class="text-body-sm text-on-surface">Disclose any potential conflicts of interest immediately.</p>
 </li>
 <li class="flex gap-3">
-<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<span class="material-symbols-outlined text-secondary text-lg" translate="no">check_circle</span>
 <p class="text-body-sm text-on-surface">Provide constructive, evidence-based feedback to authors.</p>
 </li>
 </ul>
 <a class="mt-6 inline-flex items-center gap-2 text-primary font-label-caps text-label-caps group" href="#">
                                 READ FULL ETHICAL POLICY 
-                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">open_in_new</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" translate="no">open_in_new</span>
 </a>
 </div>
 <div class="bg-surface-container-high p-4 flex items-center justify-between">
 <span class="text-label-caps text-[10px] text-on-surface-variant">LAST UPDATED: JAN 2024</span>
-<span class="material-symbols-outlined text-on-surface-variant text-lg">download</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" translate="no">download</span>
 </div>
 </section>
 <!-- Profile & Interests Panel -->
 <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
 <div class="flex items-center justify-between mb-6">
 <h2 class="font-title-lg text-body-md font-bold uppercase tracking-wider">Your Interests</h2>
-<button class="material-symbols-outlined text-on-surface-variant">edit</button>
+<button class="material-symbols-outlined text-on-surface-variant" translate="no">edit</button>
 </div>
 <div class="flex flex-wrap gap-2">
 <span class="px-3 py-1 bg-surface-container rounded-full text-label-caps text-on-secondary-container">Machine Learning</span>
@@ -420,7 +420,7 @@ Review Article
 </div>
 <div class="relative pl-8">
 <div class="absolute left-0 top-1 w-6 h-6 bg-surface-container-lowest border-2 border-outline-variant rounded-full flex items-center justify-center z-10">
-<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+<span class="material-symbols-outlined text-secondary text-sm" translate="no" style="font-variation-settings: 'FILL' 1;">check</span>
 </div>
 <p class="text-label-caps text-on-surface-variant text-[10px]">3 DAYS AGO</p>
 <p class="text-body-sm">Completed review for Manuscript #4412-A</p>
@@ -467,8 +467,8 @@ Review Article
 <div class="px-margin-desktop max-w-container-max mx-auto border-t border-on-primary/10 mt-stack-lg pt-stack-md flex flex-col md:flex-row justify-between items-center gap-4">
 <p class="font-body-sm text-body-sm opacity-60">© 2026 NII AR-I. All rights reserved. Peer-reviewed excellence.</p>
 <div class="flex gap-4">
-<span class="material-symbols-outlined text-on-primary/40">language</span>
-<span class="material-symbols-outlined text-on-primary/40">shield_with_heart</span>
+<span class="material-symbols-outlined text-on-primary/40" translate="no">language</span>
+<span class="material-symbols-outlined text-on-primary/40" translate="no">shield_with_heart</span>
 </div>
 </div>
 </footer>

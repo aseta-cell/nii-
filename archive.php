@@ -246,7 +246,7 @@ Sign In
 <nav class="flex items-center gap-2 mb-stack-md text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest">
 <a class="hover:text-primary transition-colors" href="archive.php">Archive</a>
 <?php if ($journal != ""): ?>
-<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="material-symbols-outlined text-[12px]" translate="no">chevron_right</span>
 <span class="text-primary font-bold"><?= e($journal) ?></span>
 <?php endif; ?>
 </nav>
@@ -345,9 +345,9 @@ class="<?= $journal === $journal_name ? "font-bold text-primary" : "text-on-surf
 <div class="border border-outline-variant">
 <button class="w-full flex items-center justify-between p-4 bg-surface-container-low text-primary font-bold transition-all">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined">folder_open</span>
+<span class="material-symbols-outlined" translate="no">folder_open</span>
 </div>
-<span class="material-symbols-outlined">expand_less</span>
+<span class="material-symbols-outlined" translate="no">expand_less</span>
 </button>
 
 <!-- Issue Detail: Preview List -->

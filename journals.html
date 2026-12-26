@@ -142,10 +142,10 @@
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="patents.php">Patents</a>
 </nav>
 <div class="flex items-center gap-stack-md">
-<a href="archive.php" class="material-symbols-outlined text-primary">
+<a href="archive.php" class="material-symbols-outlined text-primary" translate="no">
     search
 </a><a href="dashboard.php" class="flex items-center gap-stack-sm cursor-pointer border-l border-outline-variant pl-stack-md">
-    <span class="material-symbols-outlined text-primary text-3xl">
+    <span class="material-symbols-outlined text-primary text-3xl" translate="no">
         account_circle
     </span>
     <span class="hidden lg:block text-label-caps font-label-caps">
@@ -165,20 +165,20 @@
 </div>
 <nav class="flex flex-col">
 <a href="dashboard.php" class="flex items-center gap-4 py-3 text-primary font-bold border-l-4 border-primary pl-4 scale-95 transition-transform">
-<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="material-symbols-outlined" translate="no" data-icon="dashboard">dashboard</span>
 <span class="text-label-caps font-label-caps">Overview</span>
 </a><a href="my-submissions.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="material-symbols-outlined" translate="no" data-icon="library_books">library_books</span>
 <span class="text-label-caps font-label-caps">My Submissions</span>
 </a>
 <a href="reviewers.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="reviews">reviews</span>
+<span class="material-symbols-outlined" translate="no" data-icon="reviews">reviews</span>
 <span class="text-label-caps font-label-caps">Peer Reviews</span>
 </a><a href="billing.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="material-symbols-outlined" translate="no" data-icon="payments">payments</span>
 <span class="text-label-caps font-label-caps">Billing</span>
 </a><a href="account-settings.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="material-symbols-outlined" translate="no" data-icon="settings">settings</span>
 <span class="text-label-caps font-label-caps">Account Settings</span>
 </nav>
 </aside>
@@ -208,7 +208,7 @@ class="text-label-caps font-label-caps text-primary hover:underline flex items-c
 
 VIEW ALL JOURNALS
 
-<span class="material-symbols-outlined text-sm">
+<span class="material-symbols-outlined text-sm" translate="no">
 arrow_forward
 </span>
 
@@ -555,9 +555,9 @@ International Journal of Energy Research
 <button class="bg-primary text-on-primary px-4 py-2 font-label-caps text-label-caps">Join</button>
 </div>
 <div class="flex gap-4 opacity-70">
-<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="rss_feed">rss_feed</span>
-<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="share">share</span>
-<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="info">info</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" translate="no" data-icon="rss_feed">rss_feed</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" translate="no" data-icon="share">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" translate="no" data-icon="info">info</span>
 </div>
 </div>
 </div>
@@ -613,7 +613,7 @@ fetch("journal-stats.php")
       var line = document.createElement("a");
       line.href = page + "#comments";
       line.style.cssText = "display:flex;align-items:center;gap:6px;font-size:14px;color:#44474e;text-decoration:none;margin:-8px 0 12px";
-      line.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px">chat_bubble</span>' +
+      line.innerHTML = '<span class="material-symbols-outlined" translate="no" style="font-size:18px">chat_bubble</span>' +
         '<span>' + n + (n === 1 ? " comment" : " comments") + '</span>';
       var submit = card.querySelector(".p-stack-md a:last-of-type");
       if (submit) submit.parentNode.insertBefore(line, submit);

@@ -157,10 +157,10 @@ $user = $stmt->get_result()->fetch_assoc();
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="patents.php">Patents</a>
 </nav>
 <div class="flex items-center gap-stack-md">
-<a href="archive.php" class="material-symbols-outlined text-primary">
+<a href="archive.php" class="material-symbols-outlined text-primary" translate="no">
     search
 </a><a href="dashboard.php" class="flex items-center gap-stack-sm cursor-pointer border-l border-outline-variant pl-stack-md">
-    <span class="material-symbols-outlined text-primary text-3xl">
+    <span class="material-symbols-outlined text-primary text-3xl" translate="no">
         account_circle
     </span>
     <span class="hidden lg:block text-label-caps font-label-caps">
@@ -180,25 +180,25 @@ $user = $stmt->get_result()->fetch_assoc();
 </div>
 <nav class="flex flex-col">
 <a href="dashboard.php" class="flex items-center gap-4 py-3 text-primary font-bold border-l-4 border-primary pl-4 scale-95 transition-transform">
-<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="material-symbols-outlined" translate="no" data-icon="dashboard">dashboard</span>
 <span class="text-label-caps font-label-caps">Overview</span>
 </a><a href="my-submissions.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="material-symbols-outlined" translate="no" data-icon="library_books">library_books</span>
 <span class="text-label-caps font-label-caps">My Submissions</span>
 </a>
 <a href="reviewers.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="reviews">reviews</span>
+<span class="material-symbols-outlined" translate="no" data-icon="reviews">reviews</span>
 <span class="text-label-caps font-label-caps">Peer Reviews</span>
 </a><a href="billing.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="material-symbols-outlined" translate="no" data-icon="payments">payments</span>
 <span class="text-label-caps font-label-caps">Billing</span>
 </a><a href="account-settings.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="material-symbols-outlined" translate="no" data-icon="settings">settings</span>
 <span class="text-label-caps font-label-caps">Account Settings</span>
 </a>
 <?php if (!empty($user["free_access"])): ?>
 <a href="study.php" class="flex items-center gap-4 py-3 px-4 mt-2 mx-2 rounded-lg bg-primary text-white hover:opacity-90 transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="material-symbols-outlined" translate="no" data-icon="school">school</span>
 <span class="text-label-caps font-label-caps">Study Hub</span>
 </a>
 <?php endif; ?>

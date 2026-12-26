@@ -193,7 +193,7 @@ switch ($user["role"]) {
     <a href="dashboard.php"
        class="flex items-center gap-2 text-primary hover:opacity-80 transition">
 
-        <span class="material-symbols-outlined text-3xl">
+        <span class="material-symbols-outlined text-3xl" translate="no">
             account_circle
         </span>
 
@@ -229,17 +229,17 @@ switch ($user["role"]) {
 <!-- Institutional Login Section (Primary) -->
 <div class="mb-stack-lg p-6 bg-white border border-outline-variant rounded-lg">
 <h3 class="font-title-lg text-title-lg text-primary mb-4 flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary" data-icon="account_balance">account_balance</span>
+<span class="material-symbols-outlined text-secondary" translate="no" data-icon="account_balance">account_balance</span>
                             Institutional Access
                         </h3>
 <p class="text-body-sm text-on-surface-variant mb-4">Use your university or research center credentials for immediate full-access.</p>
 <div class="relative group mb-4">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" translate="no" data-icon="search">search</span>
 <input class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none font-body-sm" placeholder="Search for your institution..." type="text"/>
 </div>
 <button class="w-full bg-primary-container text-white py-4 font-label-caps text-label-caps rounded-lg hover:bg-primary transition-all flex items-center justify-center gap-2">
                             Sign in via your Institution
-                            <span class="material-symbols-outlined text-[18px]" data-icon="login">login</span>
+                            <span class="material-symbols-outlined text-[18px]" translate="no" data-icon="login">login</span>
 </button>
 <div class="mt-4 text-center">
 <a class="text-secondary font-label-caps text-[10px] hover:underline" href="#">REQUEST INSTITUTIONAL ACCESS</a>
