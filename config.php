@@ -134,6 +134,32 @@ function submission_authors($row)
     return is_array($list) ? $list : [];
 }
 
+// Conflict of interest: a reviewer may not review a manuscript they submitted
+// or in which they are listed as an author (matched by e-mail or by surname).
+// $reviewer: ["id", "fullname", "email"]; $submission: row with user_id and authors.
+// Returns the reason as text, or "" when there is no conflict.
+function reviewer_conflict($reviewer, $submission)
+{
+    if ((int)$reviewer["id"] === (int)($submission["user_id"] ?? 0)) {
+        return "submitted this manuscript";
+    }
+    $words = function ($name) {
+        $parts = preg_split('/[^\p{L}]+/u', mb_strtolower((string)$name), -1, PREG_SPLIT_NO_EMPTY);
+        return array_filter($parts, fn($w) => mb_strlen($w) >= 5);
+    };
+    $mine = $words($reviewer["fullname"] ?? "");
+    $mail = mb_strtolower(trim((string)($reviewer["email"] ?? "")));
+    foreach (submission_authors($submission) as $a) {
+        if ($mail !== "" && $mail === mb_strtolower(trim((string)($a["email"] ?? "")))) {
+            return "is an author (" . ($a["name"] ?? "") . ")";
+        }
+        if (array_intersect($mine, $words($a["name"] ?? ""))) {
+            return "may be an author (" . ($a["name"] ?? "") . ")";
+        }
+    }
+    return "";
+}
+
 // Replies and edit marks for journal comments (added automatically on first run)
 $has_parent = $conn->query("SHOW COLUMNS FROM journal_comments LIKE 'parent_id'");
 if ($has_parent && $has_parent->num_rows === 0) {
