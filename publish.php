@@ -9,11 +9,27 @@ $stmt->execute();
 $user = $stmt->get_result()->fetch_assoc();
 
 $errors = [
-    "fields" => "Please fill in the title, journal and abstract.",
-    "file"   => "Please upload the manuscript as PDF, DOC or DOCX (max 50 MB).",
+    "fields"   => "Please fill in the journal, title, abstract and at least one author.",
+    "confirm"  => "Please confirm that the manuscript is original and that all authors agree to the submission.",
+    "file"     => "Please upload the manuscript as PDF, DOC or DOCX (max 50 MB). Your other details were kept — choose the file again.",
+    "toolarge" => "The file is too large for the server (max 50 MB). Your text was kept in this browser — choose a smaller file.",
 ];
 $error = $errors[$_GET["error"] ?? ""] ?? "";
-$selected_journal = $_GET["journal"] ?? "";
+
+// What was typed before an error (the file has to be chosen again)
+$draft = $_SESSION["submit_draft"] ?? [];
+$d = fn($key) => (string)($draft[$key] ?? "");
+$selected_journal = $d("journal") !== "" ? $d("journal") : ($_GET["journal"] ?? "");
+
+$authors = $draft["authors"] ?? [];
+if (!$authors) {
+    $authors = [[
+        "name" => $user["fullname"] ?? "", "affiliation" => $user["affiliation"] ?? "",
+        "email" => $user["email"] ?? "", "orcid" => "", "corresponding" => true,
+    ]];
+}
+
+$min_fee = min(array_filter(array_column($settings["plans"], "amount"), fn($a) => $a !== null) ?: [0]);
 ?>
 <!DOCTYPE html>
 
@@ -225,12 +241,10 @@ $selected_journal = $_GET["journal"] ?? "";
 <section class="space-y-stack-md bg-surface-container-lowest p-stack-lg border border-outline-variant rounded-lg">
 <h2 class="text-label-caps font-label-caps text-primary uppercase border-b border-outline-variant pb-2">Manuscript Details</h2>
 <div class="space-y-stack-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
 <div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Journal</label>
-<select
-class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary"
-name="journal"
-required>
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-journal">Journal *</label>
+<select class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-journal" name="journal" required>
 <option value="">Select a journal</option>
 <?php foreach ($settings["journals"] as $journal_name): ?>
 <option value="<?= e($journal_name) ?>" <?= $selected_journal === $journal_name ? "selected" : "" ?>><?= e($journal_name) ?></option>
@@ -238,95 +252,79 @@ required>
 </select>
 </div>
 <div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Article Title</label>
-<input
-class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary"
-name="title"
-placeholder="Enter full manuscript title"
-required
-type="text"/> </div>
-<div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Abstract</label>
-<textarea
-class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary resize-none"
-name="abstract"
-placeholder="Provide a concise summary of your research (max 250 words)"
-required
-rows="6"></textarea>
-<div class="flex justify-end">
-<span class="text-code-sm font-code-sm text-on-surface-variant">0 / 250 words</span>
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-type">Article type *</label>
+<select class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-type" name="article_type" required>
+<option value="">Select the type</option>
+<?php foreach (ARTICLE_TYPES as $t): ?>
+<option value="<?= e($t) ?>" <?= $d("article_type") === $t ? "selected" : "" ?>><?= e($t) ?></option>
+<?php endforeach; ?>
+</select>
 </div>
 </div>
 <div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Keywords</label>
-<input
-class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary"
-name="keywords"
-placeholder="Separated by commas (e.g. Molecular Biology, Genetics, CRISPR)"
-type="text"/>
-<p class="text-body-sm font-body-sm text-on-surface-variant italic">Add at least 3-5 keywords to improve indexing.</p>
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-topic">Topic / subject area</label>
+<input class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-topic" name="topic" type="text" maxlength="200" value="<?= e($d("topic")) ?>" placeholder="e.g. Space engineering — lunar infrastructure and logistics"/>
+</div>
 <div class="flex flex-col gap-1">
-
-<label class="text-label-caps font-label-caps text-on-surface-variant">
-Manuscript PDF
-</label>
-
-<input
-type="file"
-name="article_file"
-accept=".pdf,.doc,.docx"
-required
-class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg">
-
-</div> 
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-title">Article title *</label>
+<input class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-title" name="title" type="text" maxlength="300" required value="<?= e($d("title")) ?>" placeholder="Enter the full manuscript title"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-abstract">Abstract *</label>
+<textarea class="w-full resize-y px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-abstract" name="abstract" required rows="8" placeholder="Background, aim, methods, results and conclusions (max 250 words)"><?= e($d("abstract")) ?></textarea>
+<div class="flex justify-end"><span class="text-code-sm font-code-sm text-on-surface-variant" id="abstract-count">0 / 250 words</span></div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-keywords">Keywords</label>
+<input class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-keywords" name="keywords" type="text" value="<?= e($d("keywords")) ?>" placeholder="Separated by commas, e.g. lunar infrastructure, orbital tether, ISRU"/>
+<p class="text-body-sm font-body-sm text-on-surface-variant italic">5–7 keywords are recommended.</p>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-novelty">Novelty and contribution</label>
+<textarea class="w-full resize-y px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-novelty" name="novelty" rows="4" placeholder="What is new in this work compared with previous studies? (research question, novelty, main contribution)"><?= e($d("novelty")) ?></textarea>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-file">Manuscript file (PDF, DOC or DOCX, max 50 MB) *</label>
+<input id="f-file" type="file" name="article_file" accept=".pdf,.doc,.docx" required class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg">
+<p class="text-body-sm font-body-sm text-on-surface-variant italic" id="file-note">If an error occurs, your text is kept, but the file must be chosen again.</p>
 </div>
 </div>
 </section>
-<!-- Section 2: Author Information -->
+<!-- Section 2: Authors -->
 <section class="space-y-stack-md bg-surface-container-lowest p-stack-lg border border-outline-variant rounded-lg">
 <div class="flex justify-between items-end border-b border-outline-variant pb-2">
-<h2 class="text-label-caps font-label-caps text-primary uppercase">Author Details</h2>
-<a href="account-settings.php" class="text-label-caps font-label-caps text-secondary hover:text-primary transition-colors flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]" translate="no">edit</span> EDIT PROFILE
-                        </a>
+<h2 class="text-label-caps font-label-caps text-primary uppercase">Authors *</h2>
+<span class="text-body-sm font-body-sm text-on-surface-variant">in the order they appear in the article</span>
 </div>
-<div class="p-stack-md bg-surface-container-low rounded-lg border border-outline-variant border-dashed">
-<div class="flex items-center gap-stack-sm mb-4">
-<span class="bg-primary text-on-primary text-label-caps font-label-caps px-2 py-0.5 rounded">Primary Author</span>
+<div id="authors" class="space-y-stack-md">
+<?php foreach ($authors as $i => $a): ?>
+<div class="author p-stack-md bg-surface-container-low rounded-lg border border-outline-variant border-dashed">
+<div class="flex items-center justify-between gap-stack-sm mb-4">
+<span class="author-no bg-primary text-on-primary text-label-caps font-label-caps px-2 py-0.5 rounded">Author <?= $i + 1 ?></span>
+<div class="flex items-center gap-4">
+<label class="flex items-center gap-2 text-body-sm"><input type="radio" name="corresponding" value="<?= $i ?>" <?= !empty($a["corresponding"]) ? "checked" : "" ?>> Corresponding author</label>
+<button type="button" class="author-remove text-body-sm text-red-700 hover:underline">Remove</button>
+</div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-1"><label class="text-label-caps font-label-caps text-on-surface-variant">Full name *</label><input class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" type="text" name="author_name[]" value="<?= e($a["name"] ?? "") ?>" placeholder="e.g. Aiganym Aset"/></div>
+<div class="flex flex-col gap-1"><label class="text-label-caps font-label-caps text-on-surface-variant">Affiliation</label><input class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" type="text" name="author_affiliation[]" value="<?= e($a["affiliation"] ?? "") ?>" placeholder="Organisation, city, country"/></div>
+<div class="flex flex-col gap-1"><label class="text-label-caps font-label-caps text-on-surface-variant">Email</label><input class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" type="email" name="author_email[]" value="<?= e($a["email"] ?? "") ?>"/></div>
+<div class="flex flex-col gap-1"><label class="text-label-caps font-label-caps text-on-surface-variant">ORCID iD</label><input class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" type="text" name="author_orcid[]" value="<?= e($a["orcid"] ?? "") ?>" placeholder="0000-0000-0000-0000" pattern="\d{4}-\d{4}-\d{4}-\d{3}[\dX]"/></div>
+</div>
+</div>
+<?php endforeach; ?>
+</div>
+<button type="button" id="author-add" class="px-stack-md py-2 border border-outline text-primary font-label-caps text-label-caps rounded-lg hover:bg-surface-variant">+ Add author</button>
+</section>
+<!-- Section 3: Cover letter and declarations -->
+<section class="space-y-stack-md bg-surface-container-lowest p-stack-lg border border-outline-variant rounded-lg">
+<h2 class="text-label-caps font-label-caps text-primary uppercase border-b border-outline-variant pb-2">Cover letter and declarations</h2>
 <div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Full Name</label>
-<input class="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-primary" type="text" value="<?= e($user["fullname"]) ?>" readonly/>
+<label class="text-label-caps font-label-caps text-on-surface-variant" for="f-cover">Cover letter to the editor (optional)</label>
+<textarea class="w-full resize-y px-4 py-3 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary" id="f-cover" name="cover_letter" rows="4" placeholder="Anything the editor should know: why this journal, suggested or excluded reviewers, conflicts of interest"><?= e($d("cover_letter")) ?></textarea>
 </div>
-<div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Highest Degree</label>
-<select class="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-primary">
-<option>Ph.D.</option>
-<option>M.D.</option>
-<option>M.Sc.</option>
-<option>B.Sc.</option>
-</select>
-</div>
-<div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Institutional Affiliation</label>
-<input class="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-primary" placeholder="e.g. Stanford University" type="text" value="<?= e($user["affiliation"]) ?>" readonly/>
-</div>
-<div class="flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">Email Address</label>
-<input class="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-primary" type="email" value="<?= e($user["email"]) ?>" readonly/>
-</div>
-<div class="md:col-span-2 flex flex-col gap-1">
-<label class="text-label-caps font-label-caps text-on-surface-variant">ORCID iD</label>
-<div class="relative">
-<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-primary" placeholder="0000-0000-0000-0000" type="text"/>
-<div class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6">
-<img class="w-full h-full" data-alt="Official green ORCID icon for identity verification in academic research, minimalist and clear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAx9qgGJUOyx0j_YROYCU_JJMwubTM7-vKMpJU_Kjf9hstsOPD8KxLMrFKFTVo8nBIOQNYMZMM9h_RVWCww0BbjdGPIeL-AVSgzMPkTMKLwA6umj7W1HAleT_cesGOGzeE3ACtMkLOc1qrWKMiypghcXTXlZd6F_KepYhlpa90ENnHZIE2yPkv6hXbll1IhJ5OPHMuLrV5VVHlsG9TUNCFjr77WLn3ywMDs84jy4gj-X_nyMvELJg"/>
-</div>
-</div>
-</div>
-</div>
-</div>
+<label class="flex items-start gap-3 text-body-md"><input type="checkbox" name="confirm_original" value="1" required class="mt-1"> <span>The manuscript is original, is not under review elsewhere, and all authors agree to its submission.</span></label>
 </section>
 <!-- Navigation Controls -->
 <div class="flex justify-between items-center pt-stack-md">
@@ -367,7 +365,7 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
                         </li>
 <li class="flex gap-2">
 <span class="text-secondary font-bold">•</span>
-                            ORCID iDs are required for all corresponding authors to ensure proper attribution.
+                            List every author in the order of the article; an ORCID iD is recommended for each.
                         </li>
 </ul>
 <a class="inline-block text-secondary font-label-caps text-label-caps border-b border-secondary hover:text-primary hover:border-primary transition-all" href="#">DOWNLOAD FULL AUTHOR GUIDE</a>
@@ -375,18 +373,12 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 <!-- Submission Status Card -->
 <div class="bg-surface-container-low p-stack-lg border border-outline-variant rounded-lg space-y-4">
 <h3 class="text-label-caps font-label-caps text-on-surface-variant uppercase">Selected Journal</h3>
-<div class="flex gap-4 items-start">
-<div class="w-16 h-20 bg-white border border-outline-variant flex-shrink-0 overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Cover of the Journal of Science, showing an abstract scientific illustration of a DNA helix in navy blue and silver on a white background, professional academic publishing style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRNp5HZf93wqIkc8U01ds8nu3--7FC4f9b5kYwatTDqvHlZ6QTNsQ0Fatw691oxa58BSjTOhvbop-tCYphHlo1zJx800I29FxAH3JaEdaQf_zHmZA42o-F8u8LSjnNZ-FM6XfAcBDmpuE9qAdB8E3uyErwvoFKUT4VxhPlMp74vGD2baTLpUuW665x6klHiJkMil-kVrokdeN0VoXCv5xNGJE8dNSxegOVo9D12VbLUEM-Lzm2hyM"/>
+<p class="font-title-lg text-title-lg text-primary leading-tight" id="selected-journal"><?= e($selected_journal !== "" ? $selected_journal : "Not selected yet") ?></p>
+<div class="pt-2 border-t border-outline-variant flex justify-between items-center gap-4">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Article processing charge</span>
+<a href="authors.html" class="font-body-md text-primary hover:underline">from <?= e(number_format((float)$min_fee, 0)) ?> <?= e($settings["currency"]) ?> →</a>
 </div>
-<div>
-<p class="font-title-lg text-title-lg text-primary leading-tight mb-1">Journal of Science</p>
-</div>
-</div>
-<div class="pt-2 border-t border-outline-variant flex justify-between items-center">
-<span class="text-body-sm font-body-sm text-on-surface-variant">Submission Fee</span>
-<span class="font-headline-md text-[20px] text-primary">$1,200.00</span>
-</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Payment is requested only after the manuscript is accepted.</p>
 </div>
 <!-- Help Support -->
 <div class="p-stack-lg border border-outline-variant rounded-lg bg-surface-container-lowest flex flex-col items-center text-center space-y-3">
@@ -426,34 +418,96 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 </div>
 </footer>
 <script>
-        // Micro-interaction for form saving notification
-        document.querySelector('button:contains("SAVE DRAFT")')?.addEventListener('click', () => {
-            const btn = event.currentTarget;
-            const originalText = btn.innerHTML;
-            btn.innerHTML = 'SAVING...';
-            btn.disabled = true;
-            setTimeout(() => {
-                btn.innerHTML = 'DRAFT SAVED';
-                btn.classList.add('text-green-600');
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.classList.remove('text-green-600');
-                    btn.disabled = false;
-                }, 2000);
-            }, 1000);
-        });
+(function () {
+  var form = document.querySelector('form[enctype="multipart/form-data"]');
+  var KEY = "nii_submit_draft";
 
-        // Simple helper for word count logic
-        const abstractArea = document.querySelector('textarea');
-        const counter = document.querySelector('.text-code-sm');
-        abstractArea?.addEventListener('input', (e) => {
-            const words = e.target.value.trim().split(/\s+/).filter(w => w.length > 0).length;
-            counter.innerText = `${words} / 250 words`;
-            if (words > 250) {
-                counter.classList.add('text-error');
-            } else {
-                counter.classList.remove('text-error');
-            }
-        });
-    </script>
+  // Abstract word counter
+  var abstractArea = document.getElementById("f-abstract");
+  var counter = document.getElementById("abstract-count");
+  function count() {
+    var words = abstractArea.value.trim().split(/\s+/).filter(function (w) { return w.length > 0; }).length;
+    counter.textContent = words + " / 250 words";
+    counter.classList.toggle("text-error", words > 250);
+  }
+  abstractArea.addEventListener("input", count);
+
+  // Selected journal in the sidebar
+  var journal = document.getElementById("f-journal");
+  journal.addEventListener("change", function () {
+    document.getElementById("selected-journal").textContent = journal.value || "Not selected yet";
+  });
+
+  // Authors: add / remove rows and keep numbering and radio values in order
+  var box = document.getElementById("authors");
+  function renumber() {
+    box.querySelectorAll(".author").forEach(function (row, i) {
+      row.querySelector(".author-no").textContent = "Author " + (i + 1);
+      row.querySelector('input[name="corresponding"]').value = i;
+      row.querySelector(".author-remove").hidden = box.children.length === 1;
+    });
+    if (!box.querySelector('input[name="corresponding"]:checked')) {
+      box.querySelector('input[name="corresponding"]').checked = true;
+    }
+  }
+  document.getElementById("author-add").addEventListener("click", function () {
+    var row = box.querySelector(".author").cloneNode(true);
+    row.querySelectorAll("input").forEach(function (inp) {
+      if (inp.type === "radio") inp.checked = false; else inp.value = "";
+    });
+    box.appendChild(row);
+    renumber();
+    row.querySelector('input[name="author_name[]"]').focus();
+  });
+  box.addEventListener("click", function (e) {
+    if (e.target.classList.contains("author-remove") && box.children.length > 1) {
+      e.target.closest(".author").remove();
+      renumber();
+    }
+  });
+
+  // Autosave typed text in this browser, so nothing is lost if the upload fails
+  function save() {
+    var data = {};
+    form.querySelectorAll("input[name], textarea[name], select[name]").forEach(function (el) {
+      if (el.type === "file" || el.type === "checkbox") return;
+      if (el.type === "radio") { if (el.checked) data.corresponding = el.value; return; }
+      (data[el.name] = data[el.name] || []).push(el.value);
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+  }
+  function restore() {
+    var data;
+    try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (err) { data = null; }
+    if (!data) return;
+    var rows = (data["author_name[]"] || []).length;
+    while (box.children.length < rows) document.getElementById("author-add").click();
+    Object.keys(data).forEach(function (name) {
+      if (name === "corresponding") return;
+      form.querySelectorAll('[name="' + name + '"]').forEach(function (el, i) {
+        if (data[name][i] !== undefined && data[name][i] !== "") el.value = data[name][i];
+      });
+    });
+    var radios = form.querySelectorAll('input[name="corresponding"]');
+    if (data.corresponding && radios[data.corresponding]) radios[data.corresponding].checked = true;
+  }
+  // The server keeps the text after its own errors; the browser copy covers the rest
+  if (/[?&]error=toolarge/.test(location.search) || !document.getElementById("f-title").value) restore();
+  form.addEventListener("input", save);
+  form.addEventListener("change", save);
+
+  // Warn before sending a file the server will refuse
+  form.addEventListener("submit", function (e) {
+    save();
+    var f = document.getElementById("f-file").files[0];
+    if (f && f.size > 50 * 1024 * 1024) {
+      e.preventDefault();
+      alert("The file is " + Math.round(f.size / 1048576) + " MB. The limit is 50 MB — please compress the PDF.");
+    }
+  });
+
+  renumber();
+  count();
+})();
+</script>
 </body></html>
