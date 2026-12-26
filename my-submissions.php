@@ -169,7 +169,7 @@ $result = $stmt->get_result();
 </div>
  <div class="flex items-center gap-stack-md">
 
-            <a href="archive.php" class="material-symbols-outlined hover:scale-110 transition">
+            <a href="archive.php" class="material-symbols-outlined hover:scale-110 transition" translate="no">
                 search
             </a>
 

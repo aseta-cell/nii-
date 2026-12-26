@@ -173,7 +173,7 @@ $total = $submissions->num_rows;
 <div class="flex items-center gap-4 border-l border-outline-variant pl-stack-md">
 <a href="dashboard.php" class="flex items-center gap-stack-sm">
 
-    <span class="material-symbols-outlined text-primary text-3xl">
+    <span class="material-symbols-outlined text-primary text-3xl" translate="no">
         account_circle
     </span>
 
@@ -200,27 +200,27 @@ Welcome back,
 </h1></div>
 <nav class="flex flex-col">
 <a href="dashboard.php" class="flex items-center gap-4 py-3 text-primary font-bold border-l-4 border-primary pl-4 scale-95 transition-transform">
-<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="material-symbols-outlined" translate="no" data-icon="dashboard">dashboard</span>
 <span class="text-label-caps font-label-caps">Overview</span>
 </a>
 <a href="my-submissions.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="material-symbols-outlined" translate="no" data-icon="library_books">library_books</span>
 <span class="text-label-caps font-label-caps">My Submissions</span>
 </a>
 <a href="my-submissions.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="reviews">reviews</span>
+<span class="material-symbols-outlined" translate="no" data-icon="reviews">reviews</span>
 <span class="text-label-caps font-label-caps">Peer Reviews</span>
 </a>
 <a href="billing.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="material-symbols-outlined" translate="no" data-icon="payments">payments</span>
 <span class="text-label-caps font-label-caps">Billing</span>
 </a>
 <a href="patents.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="material-symbols-outlined" translate="no" data-icon="verified">verified</span>
 <span class="text-label-caps font-label-caps">Patents</span>
 </a>
 <a href="account-settings.php" class="flex items-center gap-4 py-3 text-on-secondary-container px-4 hover:bg-surface-variant transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="material-symbols-outlined" translate="no" data-icon="settings">settings</span>
 <span class="text-label-caps font-label-caps">Account Settings</span>
 </a>
 <?php
@@ -231,7 +231,7 @@ $study_stmt->execute();
 $study_access = !empty($study_stmt->get_result()->fetch_assoc()["free_access"]);
 if ($study_access): ?>
 <a href="study.php" class="flex items-center gap-4 py-3 px-4 mt-2 mx-2 rounded-lg bg-primary text-white hover:opacity-90 transition-all duration-150">
-<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="material-symbols-outlined" translate="no" data-icon="school">school</span>
 <span class="text-label-caps font-label-caps">Study Hub</span>
 </a>
 <?php endif; ?>
@@ -430,7 +430,7 @@ Reviewer Comment:
 <div class="absolute top-0 left-0 w-full h-1 bg-[#c5a059]"></div>
 <div class="flex justify-between items-center mb-6">
 <h3 class="text-label-caps font-label-caps text-secondary">MEMBERSHIP STATUS</h3>
-<span class="material-symbols-outlined text-[#c5a059]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="material-symbols-outlined text-[#c5a059]" translate="no" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
 </div>
 <div class="mb-6">
 <p class="text-headline-md font-headline-md text-primary">Professional</p>
@@ -438,15 +438,15 @@ Reviewer Comment:
 </div>
 <div class="space-y-3 mb-6">
 <div class="flex items-center gap-2 text-body-sm">
-<span class="material-symbols-outlined text-success text-sm" data-icon="check_circle">check_circle</span>
+<span class="material-symbols-outlined text-success text-sm" translate="no" data-icon="check_circle">check_circle</span>
 <span>Unlimited Submissions</span>
 </div>
 <div class="flex items-center gap-2 text-body-sm">
-<span class="material-symbols-outlined text-success text-sm" data-icon="check_circle">check_circle</span>
+<span class="material-symbols-outlined text-success text-sm" translate="no" data-icon="check_circle">check_circle</span>
 <span>Priority Peer Review (14-day turnaround)</span>
 </div>
 <div class="flex items-center gap-2 text-body-sm">
-<span class="material-symbols-outlined text-success text-sm" data-icon="check_circle">check_circle</span>
+<span class="material-symbols-outlined text-success text-sm" translate="no" data-icon="check_circle">check_circle</span>
 <span>Open Access Waiver (100% covered)</span>
 </div>
 </div>
@@ -460,7 +460,7 @@ Reviewer Comment:
 <div class="space-y-4">
 <div class="flex items-start gap-4">
 <div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-error text-lg" data-icon="priority_high">priority_high</span>
+<span class="material-symbols-outlined text-error text-lg" translate="no" data-icon="priority_high">priority_high</span>
 </div>
 <div>
 <p class="text-body-sm font-semibold">APC Fee Outstanding</p>
@@ -470,7 +470,7 @@ Reviewer Comment:
 </div>
 <div class="flex items-start gap-4">
 <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-secondary text-lg" data-icon="edit_note">edit_note</span>
+<span class="material-symbols-outlined text-secondary text-lg" translate="no" data-icon="edit_note">edit_note</span>
 </div>
 <div>
 <p class="text-body-sm font-semibold">Sign Copyright Transfer</p>
@@ -518,11 +518,11 @@ Reviewer Comment:
 </footer>
 <!-- Mobile Nav Anchor -->
 <div class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant flex justify-around py-4 z-50">
-<button class="material-symbols-outlined text-primary" data-icon="dashboard">dashboard</button>
-<button class="material-symbols-outlined text-on-surface-variant" data-icon="library_books">library_books</button>
-<button class="material-symbols-outlined text-on-surface-variant" data-icon="add_circle" style="font-size: 32px;">add_circle</button>
-<button class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</button>
-<button class="material-symbols-outlined text-on-surface-variant" data-icon="account_circle">account_circle</button>
+<button class="material-symbols-outlined text-primary" translate="no" data-icon="dashboard">dashboard</button>
+<button class="material-symbols-outlined text-on-surface-variant" translate="no" data-icon="library_books">library_books</button>
+<button class="material-symbols-outlined text-on-surface-variant" translate="no" data-icon="add_circle" style="font-size: 32px;">add_circle</button>
+<button class="material-symbols-outlined text-on-surface-variant" translate="no" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant" translate="no" data-icon="account_circle">account_circle</button>
 </div>
 <script>
         // Simple Interaction logic

@@ -159,7 +159,7 @@ $selected_journal = $_GET["journal"] ?? "";
 </div>
  <div class="flex items-center gap-stack-md">
 
-            <a href="archive.php" class="material-symbols-outlined hover:scale-110 transition">
+            <a href="archive.php" class="material-symbols-outlined hover:scale-110 transition" translate="no">
                 search
             </a>
 
@@ -187,7 +187,7 @@ $selected_journal = $_GET["journal"] ?? "";
 <div class="flex items-center justify-between py-stack-md overflow-x-auto no-scrollbar">
 <div class="flex flex-col items-center gap-2 flex-shrink-0">
 <div class="w-8 h-8 rounded-full border border-primary flex items-center justify-center bg-primary text-on-primary">
-<span class="material-symbols-outlined text-body-sm">check</span>
+<span class="material-symbols-outlined text-body-sm" translate="no">check</span>
 </div>
 <span class="text-label-caps font-label-caps text-primary">Select Journal</span>
 </div>
@@ -287,7 +287,7 @@ class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg"
 <div class="flex justify-between items-end border-b border-outline-variant pb-2">
 <h2 class="text-label-caps font-label-caps text-primary uppercase">Author Details</h2>
 <a href="account-settings.php" class="text-label-caps font-label-caps text-secondary hover:text-primary transition-colors flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">edit</span> EDIT PROFILE
+<span class="material-symbols-outlined text-[16px]" translate="no">edit</span> EDIT PROFILE
                         </a>
 </div>
 <div class="p-stack-md bg-surface-container-low rounded-lg border border-outline-variant border-dashed">
@@ -331,7 +331,7 @@ class="w-full px-4 py-3 bg-transparent border border-outline-variant rounded-lg"
 <!-- Navigation Controls -->
 <div class="flex justify-between items-center pt-stack-md">
 <a href="dashboard.php" class="px-stack-lg py-3 border border-outline text-primary font-label-caps text-label-caps hover:bg-surface-variant transition-all rounded-lg flex items-center gap-2">
-<span class="material-symbols-outlined text-body-md">arrow_back</span> BACK
+<span class="material-symbols-outlined text-body-md" translate="no">arrow_back</span> BACK
                     </a>
 <div class="flex gap-4">
 
@@ -341,7 +341,7 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 
     SUBMIT ARTICLE
 
-    <span class="material-symbols-outlined text-body-md">
+    <span class="material-symbols-outlined text-body-md" translate="no">
         upload
     </span>
 
@@ -354,7 +354,7 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 <!-- Guidelines Card -->
 <div class="bg-surface-container p-stack-lg border border-outline-variant rounded-lg space-y-4">
 <h3 class="text-title-lg font-title-lg text-primary flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary">info</span> Guidelines
+<span class="material-symbols-outlined text-secondary" translate="no">info</span> Guidelines
                     </h3>
 <ul class="space-y-3 text-body-sm font-body-sm text-on-surface">
 <li class="flex gap-2">
@@ -390,7 +390,7 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 </div>
 <!-- Help Support -->
 <div class="p-stack-lg border border-outline-variant rounded-lg bg-surface-container-lowest flex flex-col items-center text-center space-y-3">
-<span class="material-symbols-outlined text-secondary text-[32px]">support_agent</span>
+<span class="material-symbols-outlined text-secondary text-[32px]" translate="no">support_agent</span>
 <p class="text-body-sm font-body-sm text-on-surface">Need help with your submission?</p>
 <a href="about.html" class="block text-center w-full py-2 bg-on-secondary-container text-on-secondary font-label-caps text-label-caps rounded-lg hover:opacity-90">CONTACT EDITORIAL OFFICE</a>
 </div>
@@ -419,8 +419,8 @@ class="px-stack-lg py-3 bg-primary text-on-primary font-label-caps text-label-ca
 <div class="flex flex-col gap-4 items-start md:items-end">
 <p class="text-body-sm font-body-sm text-on-surface-variant md:text-right">© 2026 NII AR-I. All rights reserved.</p>
 <div class="flex gap-4">
-<span class="material-symbols-outlined text-on-surface-variant">language</span>
-<span class="material-symbols-outlined text-on-surface-variant">verified_user</span>
+<span class="material-symbols-outlined text-on-surface-variant" translate="no">language</span>
+<span class="material-symbols-outlined text-on-surface-variant" translate="no">verified_user</span>
 </div>
 </div>
 </div>
