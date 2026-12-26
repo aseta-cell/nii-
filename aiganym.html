@@ -104,6 +104,15 @@
   dialog.lb img{display:block;max-width:94vw;max-height:86vh;width:auto;height:auto}
   dialog.lb p{margin:10px 0 0;text-align:center;color:var(--muted)}
   dialog.lb button{position:fixed;top:14px;right:18px;font:400 30px/1 Inter,sans-serif;background:none;border:0;color:#fff;cursor:pointer}
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+  .ccard{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+  .cimg{display:block;aspect-ratio:3/4;overflow:hidden;background:#111}
+  .cimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,opacity .3s;opacity:.88}
+  .ccard:hover .cimg img{transform:scale(1.04);opacity:1}
+  .cname{font:500 18px/1.1 "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+  .ccount{font:400 12px "Archivo Narrow",sans-serif;color:var(--bronze)}
+  .cdesc{font-size:12px;line-height:1.45;color:var(--muted)}
+  .gseries{margin:34px 0 14px}
   footer{position:relative;z-index:1;padding:60px 0 40px}
   footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
   footer nav{display:flex;flex-direction:column;gap:4px}
@@ -115,6 +124,7 @@
     .work.has-img,.work.has-img.right{grid-template-columns:1fr;gap:22px}
     .work.has-img.right .wimg{order:0}
     .ggrid{columns:2}
+    .cols{grid-template-columns:repeat(2,1fr);gap:14px}
     .work.right{margin-left:0;text-align:left}
     .sec-head{flex-wrap:wrap;gap:10px}
     .intro{max-width:none}
@@ -146,11 +156,23 @@
     </div>
   </section>
 
+  <section class="sec" id="collections" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="l-ru">коллекции</span><span class="l-en">collections</span></h2><span class="n">[ 004 ]</span></div>
+      <div class="cols">
+        <a class="ccard" href="#altered-silences"><span class="cimg"><img src="aiganym/work-01.jpg" alt="Altered Silences" loading="lazy"></span><span class="cname">Altered Silences</span><span class="ccount">[ 002 ]</span></a>
+        <a class="ccard" href="#cosmic-silences"><span class="cimg"><img src="aiganym/work-03.jpg" alt="Cosmic Silences" loading="lazy"></span><span class="cname">Cosmic Silences</span><span class="ccount">[ 007 ]</span></a>
+        <a class="ccard" href="#dissonant-silences"><span class="cimg"><img src="aiganym/work-10.jpg" alt="Dissonant Silences" loading="lazy"></span><span class="cname">Dissonant Silences</span><span class="ccount">[ 004 ]</span></a>
+        <a class="ccard" href="#chromatic-silences"><span class="cimg"><img src="aiganym/work-14.jpg" alt="Chromatic Silences" loading="lazy"></span><span class="cname">Chromatic Silences</span><span class="ccount">[ 006 ]</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="works">
     <div class="wrap">
       <div class="sec-head"><h2><span class="l-ru">работы</span><span class="l-en">works</span></h2><span class="n">[ 019 ]</span></div>
       <p class="intro"><span class="l-ru">Девятнадцать произведений в четырёх сериях — Altered, Cosmic, Dissonant и Chromatic Silences. Каждая работа — вопрос о том, как форма и цвет становятся опытом.</span><span class="l-en">Nineteen works in four series — Altered, Cosmic, Dissonant and Chromatic Silences. Each work asks how form and colour become experience.</span></p>
-  <div class="series"><span class="sline"></span><h3 class="sname">Altered Silences</h3><span class="scount">[ 002 ]</span></div>
+  <div class="series" id="altered-silences"><span class="sline"></span><h3 class="sname">Altered Silences</h3><span class="scount">[ 002 ]</span></div>
     <article class="work left has-img" id="work-01">
       <figure class="wimg"><button type="button" class="zoom" data-src="aiganym/work-01.jpg" data-cap="The Fragments of Eden"><img src="aiganym/work-01.jpg" alt="The Fragments of Eden — Aiganym Aset" loading="lazy"></button><button type="button" class="certlink zoom" data-src="aiganym/cert-01.jpg" data-cap="Certificate AA-2026-001"><span class="l-ru">сертификат</span><span class="l-en">certificate</span> AA-2026-001 ↗</button></figure>
       <div class="wtext">
@@ -187,7 +209,7 @@
       </div>
       </div>
     </article>
-  <div class="series"><span class="sline"></span><h3 class="sname">Cosmic Silences</h3><span class="scount">[ 007 ]</span></div>
+  <div class="series" id="cosmic-silences"><span class="sline"></span><h3 class="sname">Cosmic Silences</h3><span class="scount">[ 007 ]</span></div>
     <article class="work left has-img" id="work-03">
       <figure class="wimg"><button type="button" class="zoom" data-src="aiganym/work-03.jpg" data-cap="Behind the Gaze"><img src="aiganym/work-03.jpg" alt="Behind the Gaze — Aiganym Aset" loading="lazy"></button><button type="button" class="certlink zoom" data-src="aiganym/cert-03.jpg" data-cap="Certificate AA-2026-003"><span class="l-ru">сертификат</span><span class="l-en">certificate</span> AA-2026-003 ↗</button></figure>
       <div class="wtext">
@@ -314,7 +336,7 @@
       </div>
       </div>
     </article>
-  <div class="series"><span class="sline"></span><h3 class="sname">Dissonant Silences</h3><span class="scount">[ 004 ]</span></div>
+  <div class="series" id="dissonant-silences"><span class="sline"></span><h3 class="sname">Dissonant Silences</h3><span class="scount">[ 004 ]</span></div>
     <article class="work right has-img" id="work-10">
       <figure class="wimg"><button type="button" class="zoom" data-src="aiganym/work-10.jpg" data-cap="The Distance Between Us"><img src="aiganym/work-10.jpg" alt="The Distance Between Us — Aiganym Aset" loading="lazy"></button><button type="button" class="certlink zoom" data-src="aiganym/cert-10.jpg" data-cap="Certificate AA-2026-010"><span class="l-ru">сертификат</span><span class="l-en">certificate</span> AA-2026-010 ↗</button></figure>
       <div class="wtext">
@@ -387,7 +409,7 @@
       </div>
       </div>
     </article>
-  <div class="series"><span class="sline"></span><h3 class="sname">Chromatic Silences</h3><span class="scount">[ 006 ]</span></div>
+  <div class="series" id="chromatic-silences"><span class="sline"></span><h3 class="sname">Chromatic Silences</h3><span class="scount">[ 006 ]</span></div>
     <article class="work right has-img" id="work-14">
       <figure class="wimg"><button type="button" class="zoom" data-src="aiganym/work-14.jpg" data-cap="The Space Between Colours"><img src="aiganym/work-14.jpg" alt="The Space Between Colours — Aiganym Aset" loading="lazy"></button><button type="button" class="certlink zoom" data-src="aiganym/cert-14.jpg" data-cap="Certificate AA-2026-014"><span class="l-ru">сертификат</span><span class="l-en">certificate</span> AA-2026-014 ↗</button></figure>
       <div class="wtext">
@@ -506,9 +528,13 @@
   <section class="sec" id="gallery">
     <div class="wrap">
       <div class="sec-head"><h2><span class="l-ru">галерея</span><span class="l-en">gallery</span></h2><span class="n">[ 019 ]</span></div>
+      <div class="series gseries"><span class="sline"></span><h3 class="sname">Altered Silences</h3><span class="scount">[ 002 ]</span></div>
       <div class="ggrid">
         <a class="gitem" href="#work-01"><img src="aiganym/work-01.jpg" alt="The Fragments of Eden" loading="lazy"><span class="cap">[ 01 ] The Fragments of Eden</span></a>
         <a class="gitem" href="#work-02"><img src="aiganym/work-02.jpg" alt="Distorted Consciousness" loading="lazy"><span class="cap">[ 02 ] Distorted Consciousness</span></a>
+      </div>
+      <div class="series gseries"><span class="sline"></span><h3 class="sname">Cosmic Silences</h3><span class="scount">[ 007 ]</span></div>
+      <div class="ggrid">
         <a class="gitem" href="#work-03"><img src="aiganym/work-03.jpg" alt="Behind the Gaze" loading="lazy"><span class="cap">[ 03 ] Behind the Gaze</span></a>
         <a class="gitem" href="#work-04"><img src="aiganym/work-04.jpg" alt="The Universe Through an Eye" loading="lazy"><span class="cap">[ 04 ] The Universe Through an Eye</span></a>
         <a class="gitem" href="#work-05"><img src="aiganym/work-05.jpg" alt="The Anatomy of Sight" loading="lazy"><span class="cap">[ 05 ] The Anatomy of Sight</span></a>
@@ -516,10 +542,16 @@
         <a class="gitem" href="#work-07"><img src="aiganym/work-07.jpg" alt="Future" loading="lazy"><span class="cap">[ 07 ] Future</span></a>
         <a class="gitem" href="#work-08"><img src="aiganym/work-08.jpg" alt="The Architecture of Consciousness" loading="lazy"><span class="cap">[ 08 ] The Architecture of Consciousness</span></a>
         <a class="gitem" href="#work-09"><img src="aiganym/work-09.jpg" alt="Before Knowledge" loading="lazy"><span class="cap">[ 09 ] Before Knowledge</span></a>
+      </div>
+      <div class="series gseries"><span class="sline"></span><h3 class="sname">Dissonant Silences</h3><span class="scount">[ 004 ]</span></div>
+      <div class="ggrid">
         <a class="gitem" href="#work-10"><img src="aiganym/work-10.jpg" alt="The Distance Between Us" loading="lazy"><span class="cap">[ 10 ] The Distance Between Us</span></a>
         <a class="gitem" href="#work-11"><img src="aiganym/work-11.jpg" alt="Fragile Connection" loading="lazy"><span class="cap">[ 11 ] Fragile Connection</span></a>
         <a class="gitem" href="#work-12"><img src="aiganym/work-12.jpg" alt="Fragments of Presence" loading="lazy"><span class="cap">[ 12 ] Fragments of Presence</span></a>
         <a class="gitem" href="#work-13"><img src="aiganym/work-13.jpg" alt="Geometry of Chaos" loading="lazy"><span class="cap">[ 13 ] Geometry of Chaos</span></a>
+      </div>
+      <div class="series gseries"><span class="sline"></span><h3 class="sname">Chromatic Silences</h3><span class="scount">[ 006 ]</span></div>
+      <div class="ggrid">
         <a class="gitem" href="#work-14"><img src="aiganym/work-14.jpg" alt="The Space Between Colours" loading="lazy"><span class="cap">[ 14 ] The Space Between Colours</span></a>
         <a class="gitem" href="#work-15"><img src="aiganym/work-15.jpg" alt="Blindfold Chess" loading="lazy"><span class="cap">[ 15 ] Blindfold Chess</span></a>
         <a class="gitem" href="#work-16"><img src="aiganym/work-16.jpg" alt="Three Blue Tears" loading="lazy"><span class="cap">[ 16 ] Three Blue Tears</span></a>
@@ -570,7 +602,7 @@
 
 <footer>
   <div class="wrap">
-    <nav class="cap"><a href="#top"><span class="l-ru">наверх</span><span class="l-en">top</span></a><a href="#works"><span class="l-ru">работы</span><span class="l-en">works</span></a><a href="#certificates"><span class="l-ru">сертификаты</span><span class="l-en">certificates</span></a></nav>
+    <nav class="cap"><a href="#top"><span class="l-ru">наверх</span><span class="l-en">top</span></a><a href="#collections"><span class="l-ru">коллекции</span><span class="l-en">collections</span></a><a href="#works"><span class="l-ru">работы</span><span class="l-en">works</span></a><a href="#certificates"><span class="l-ru">сертификаты</span><span class="l-en">certificates</span></a></nav>
     <p class="fin cap">© 2026 Aiganym Aset · <span class="l-ru">искусство, которое соединяет время и пространство с присутствием зрителя</span><span class="l-en">art that joins time and space with the presence of the viewer</span> · <a href="about.html">NII AR-I</a></p>
   </div>
 </footer>
