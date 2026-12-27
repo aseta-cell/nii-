@@ -332,7 +332,7 @@
   <div class="wrap">
     <div class="kicker">Онлайн-пульт</div>
     <h2>Данные с датчиков конвейера</h2>
-    <p class="intro">ESP32 конвейера каждые несколько секунд отправляет показания датчиков на сайт. ИИ-диагностика MASHSTROY AI Control сравнивает их с нормой и трендами и для каждой проблемы показывает: что произошло, причину, вероятность, что проверить и насколько срочно.</p>
+    <p class="intro">Контроллер конвейера (ПЛК) каждые несколько секунд отправляет показания датчиков на сайт. ИИ-диагностика MASHSTROY AI Control сравнивает их с нормой и трендами и для каждой проблемы показывает: что произошло, причину, вероятность, что проверить и насколько срочно.</p>
     <div class="live-head">
       <span class="live-dot" id="liveDot"><i></i><span id="liveState">Подключение…</span></span>
       <span style="font-size:14px;color:var(--muted)" id="liveTime"></span>
@@ -489,7 +489,7 @@
     stateTxt.textContent = !d.last_at ? "Датчики ещё не подключены" : (d.online ? d.state_title : "Нет связи с линией");
     timeTxt.textContent = d.last_at ? d.machine + " · последние данные: " + d.last_at : "";
     if (!d.last_at) {
-      body.innerHTML = '<div class="live-empty">Показаний пока нет. Как только ESP32 конвейера начнёт отправлять данные, здесь появятся датчики, графики и ИИ-диагностика — та же, что в приложении MASHSTROY AI Control.</div>';
+      body.innerHTML = '<div class="live-empty">Показаний пока нет. Как только контроллер конвейера начнёт отправлять данные, здесь появятся датчики, графики и ИИ-диагностика — та же, что в приложении MASHSTROY AI Control.</div>';
       return;
     }
     var g = d.metrics.filter(function (m) { return m.value !== null; }).map(function (m) {
@@ -514,7 +514,7 @@
     body.innerHTML = '<div class="gauges">' + g + '</div>' +
       '<div class="ai-grid"><div class="analysis"><h3><span class="ms" translate="no">memory</span>ИИ-диагностика</h3>' + dg + '</div>' +
       '<div class="analysis"><h3><span class="ms" translate="no">health_and_safety</span>Здоровье узлов · ' + d.overall_health + '%</h3>' + hl +
-      '<p class="hl-meta">Циклов: ' + d.cycles + ' · время работы: ' + Math.floor(d.uptime_s / 3600) + ' ч ' + Math.floor(d.uptime_s % 3600 / 60) + ' мин</p></div></div>';
+      (d.provisional ? '<p class="hl-meta">Нормы предварительные: уточняются по паспорту двигателя и пилотным испытаниям.</p>' : '') + '<p class="hl-meta">Циклов: ' + d.cycles + ' · время работы: ' + Math.floor(d.uptime_s / 3600) + ' ч ' + Math.floor(d.uptime_s % 3600 / 60) + ' мин</p></div></div>';
   }
   function load() {
     fetch("conveyor-api.php", { cache: "no-store" }).then(function (r) { return r.json(); }).then(render)
