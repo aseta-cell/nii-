@@ -72,6 +72,15 @@
   .teacher img{width:140px;height:180px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 12px}
   .teacher h3{margin:0 0 6px;font-size:1.0625rem}
   .teacher p{margin:0;color:var(--muted);font-size:0.9375rem}
+  .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .lesson .vid{position:relative;aspect-ratio:16/9;background:#000}
+  .lesson button.vid{display:block;width:100%;border:0;padding:0;cursor:pointer}
+  .lesson .vid img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .2s}
+  .lesson button.vid:hover img{opacity:1}
+  .lesson .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(15,118,110,.92);color:#fff;font-size:2.5rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .lesson iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .lesson h3{margin:0;padding:12px 16px 14px;font-size:1rem}
   .card .ic{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;background:#ccfbf1;color:var(--teal);font-size:1.5rem}
   .card h3{margin:12px 0 4px;font-size:1.1875rem}
   .card p{margin:0 0 10px;color:var(--muted);font-size:0.9375rem}
@@ -124,6 +133,7 @@
       <a href="#features">Возможности</a>
       <a href="#inclusive">Инклюзивность</a>
       <a href="#all">Все 130 функций</a>
+      <a href="#lessons">Уроки</a>
       <a href="#status">Статус</a>
     </nav>
     <a class="back" href="about.html">← НИИ AR-I</a>
@@ -253,6 +263,32 @@
     </div>
   </div>
 </section>
+
+<section class="block" id="lessons" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">Уроки</span>
+    <h2>Онлайн-уроки</h2>
+    <div class="lessons">
+      <article class="lesson"><button class="vid" type="button" data-yt="wSjNgJ2X9lc" aria-label="Смотреть онлайн-урок 1"><img src="https://i.ytimg.com/vi/wSjNgJ2X9lc/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 1</h3></article>
+      <article class="lesson"><button class="vid" type="button" data-yt="pdKQ8C9_tbc" aria-label="Смотреть онлайн-урок 2"><img src="https://i.ytimg.com/vi/pdKQ8C9_tbc/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 2</h3></article>
+      <article class="lesson"><button class="vid" type="button" data-yt="phs5LGOulVw" aria-label="Смотреть онлайн-урок 3"><img src="https://i.ytimg.com/vi/phs5LGOulVw/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 3</h3></article>
+      <article class="lesson"><button class="vid" type="button" data-yt="z9WZrzM2dIg" aria-label="Смотреть онлайн-урок 4"><img src="https://i.ytimg.com/vi/z9WZrzM2dIg/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 4</h3></article>
+      <article class="lesson"><button class="vid" type="button" data-yt="ktZ6ZouxEcg" aria-label="Смотреть онлайн-урок 5"><img src="https://i.ytimg.com/vi/ktZ6ZouxEcg/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 5</h3></article>
+      <article class="lesson"><button class="vid" type="button" data-yt="M7XXAdo5phM" aria-label="Смотреть онлайн-урок 6"><img src="https://i.ytimg.com/vi/M7XXAdo5phM/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 6</h3></article>
+      <article class="lesson"><button class="vid" type="button" data-yt="oK_fyWtIwGQ" aria-label="Смотреть онлайн-урок 7"><img src="https://i.ytimg.com/vi/oK_fyWtIwGQ/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 7</h3></article>
+      <article class="lesson"><button class="vid" type="button" data-yt="Xl9y8BaYhIs" aria-label="Смотреть онлайн-урок 8"><img src="https://i.ytimg.com/vi/Xl9y8BaYhIs/hqdefault.jpg" alt="" loading="lazy"><span class="play ms">play_arrow</span></button><h3>Онлайн-урок 8</h3></article>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.lesson button.vid').forEach(function(b){
+  b.addEventListener('click',function(){
+    var d=document.createElement('div');d.className='vid';
+    d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0" title="Онлайн-урок" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    b.replaceWith(d);
+  });
+});
+</script>
 
 <section class="block" id="status" style="padding-top:0">
   <div class="wrap">
