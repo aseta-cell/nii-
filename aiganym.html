@@ -168,11 +168,14 @@
   .stot span{font-size:12px;color:var(--muted)}
   @media (max-width:760px){.stot{grid-template-columns:repeat(2,1fr)}}
   .give{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;border:1px solid rgba(184,116,58,.45);border-radius:14px;padding:18px;margin:18px 0 20px;background:rgba(184,116,58,.08)}
-  .give img{width:96px;height:96px;border-radius:20px;display:block}
+  .give > a img{width:96px;height:96px;border-radius:20px;display:block}
   .give h4{margin:0 0 6px;font:500 17px "Archivo Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase}
   .give p{margin:0 0 8px}
   .give blockquote{margin:10px 0 0;font-style:italic;color:var(--ink)}
   .give blockquote small{display:block;font-style:normal;color:var(--muted);margin-top:2px}
+  .give-photo{margin:14px auto 0;grid-column:1/-1;max-width:520px;width:100%}
+  .give-photo img{width:100%;height:auto;border-radius:12px;display:block}
+  .give-photo figcaption{font-size:12px;color:var(--muted);margin-top:6px}
   @media (max-width:600px){.give{grid-template-columns:1fr}}
 </style>
 </head>
@@ -233,6 +236,7 @@
             <p><b><span class="l-ru">Купив картину, вы становитесь меценатом KKSU.</span><span class="l-en">By buying a painting, you become a patron of KKSU.</span></b></p>
             <blockquote><span class="l-ru">«Миру нужны все виды умов».</span><span class="l-en">“The world needs all kinds of minds.”</span><small><span class="l-ru">— Темпл Грандин</span><span class="l-en">— Temple Grandin</span></small></blockquote>
           </div>
+          <figure class="give-photo"><img src="img/kksu-team.jpg" alt="KKSU" loading="lazy"><figcaption><span class="l-ru">Команда проекта KKSU · Comfort School-University</span><span class="l-en">The KKSU · Comfort School-University project team</span></figcaption></figure>
         </div>
         <p class="total" id="sale-total"><span class="l-ru">13 уникальных оригиналов</span><span class="l-en">13 unique originals</span> · $19 900 · ≈ 9 950 000 ₸</p>
         <div class="stot" id="sale-cols">
