@@ -152,6 +152,21 @@
     footer .fin{text-align:left}
   }
   @media (prefers-reduced-motion:reduce){.ticket{transition:none}}
+  .buy{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .buy .bp{font:500 22px "Archivo Narrow",sans-serif;letter-spacing:.02em}
+  .buy .bk{font-size:12px;color:var(--muted)}
+  .buy .bbtn{display:inline-block;background:var(--bronze);color:#fff;text-decoration:none;font:600 12px "Archivo Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:9px 20px}
+  .buy .bbtn:hover{background:var(--amber)}
+  .buy .bs{font:500 11px "Archivo Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .buy .bs.sold{border-color:#e06c5a;color:#ffb4a8}.buy .bs.reserved{border-color:var(--amber);color:#ffc98f}
+  .sale{border:1px solid var(--line);border-radius:18px;padding:28px;background:rgba(184,116,58,.06)}
+  .sale h3{font:500 clamp(26px,4vw,40px)/1.1 "Archivo Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 4px}
+  .sale .total{font:500 22px "Archivo Narrow",sans-serif;margin:14px 0 18px}
+  .stot{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .stot div{border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stot b{display:block;font:500 20px "Archivo Narrow",sans-serif}
+  .stot span{font-size:12px;color:var(--muted)}
+  @media (max-width:760px){.stot{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body data-lang="ru">
@@ -160,6 +175,7 @@
     <a href="#top" class="cap">Aiganym Aset</a>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+      <a href="art-account.php" class="cap" style="margin-left:10px;color:var(--bronze)"><span class="l-ru">кабинет</span><span class="l-en">account</span></a>
       <a href="about.html" class="cap" style="margin-left:10px;color:var(--muted)">NII AR-I</a>
     </div>
   </div>
@@ -196,6 +212,24 @@
     </div>
   </section>
 
+  <section class="sec" id="sale" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sale">
+        <p class="cap" style="color:var(--bronze)">Art Museum Sisters Asset</p>
+        <h3>De Maison Art Unique</h3>
+        <p><span class="l-ru">Аукцион оригиналов Айганым Асет. Каждая работа — единственный экземпляр с авторским сертификатом подлинности.</span><span class="l-en">An auction of original works by Aiganym Aset. Each work is unique and comes with the artist's certificate of authenticity.</span></p>
+        <p class="total" id="sale-total"><span class="l-ru">13 уникальных оригиналов</span><span class="l-en">13 unique originals</span> · $19 900 · ≈ 9 950 000 ₸</p>
+        <div class="stot" id="sale-cols">
+          <div><b>$3 800</b><span>Altered Silences · 2</span></div>
+          <div><b>$4 500</b><span>Cosmic Silences · 3</span></div>
+          <div><b>$5 100</b><span>Dissonant Silences · 4</span></div>
+          <div><b>$6 500</b><span>Chromatic Silences · 4</span></div>
+        </div>
+        <a class="bbtn" href="art-account.php" style="display:inline-block;background:var(--bronze);color:#fff;text-decoration:none;font:600 12px 'Archivo Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:11px 22px"><span class="l-ru">Кабинет коллекционера</span><span class="l-en">Collector account</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="collections" style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head"><h2><span class="l-ru">коллекции</span><span class="l-en">collections</span></h2><span class="n">[ 004 ]</span></div>
@@ -229,6 +263,7 @@
         <p class="wshort">A female figure dissolves into currents of pastel colour beside a crimson apple. Eden becomes a question of knowledge and feminine autonomy.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The apple invokes the mythology of Eve, but the figure can be read as an agent of knowledge rather than an emblem of guilt. The scattered rectangles suggest a world reconstructed after the loss of innocence.</p><p>Botticelli’s flowing contours and Malevich’s autonomous geometry offer contrasting historical parallels. Turquoise, pink and yellow strokes traverse the body, while saturated blocks interrupt their movement against the exposed brown support.</p><p>Within Altered Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="01"></div>
       </div>
     </article>
     <article class="work right has-img" id="work-02">
@@ -247,6 +282,7 @@
         <p class="wshort">A tired face emerges from a turbulent green field. Exhaustion becomes a distortion of the perceptual world.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The artist’s subject is exhaustion rather than madness. The face retains its identity even as its contours seem to disintegrate under the accumulated weight of experience.</p><p>The expressive colour recalls Fauvism and Expressionism without implying direct influence. Dense green strokes surround red facial accents and pink passages; geometric forms interrupt the organic rhythm.</p><p>Within Altered Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="02"></div>
       </div>
     </article>
   <div class="series" id="cosmic-silences"><span class="sline"></span><h3 class="sname">Cosmic Silences</h3><span class="scount">[ 007 ]</span></div>
@@ -266,6 +302,7 @@
         <p class="wshort">A young Kazakh girl looks through a frame formed by her hands. Her visible eye refuses the silence surrounding violence against women.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The artist addresses domestic violence and the suppression of women’s rights in patriarchal social structures in Kazakhstan. The child becomes a witness to truths that adults may refuse to acknowledge.</p><p>The frontal eye recalls the confrontational gaze of portraiture, while the hands reverse the logic of concealment. Red fields, ochre skin tones and silver-coloured ornaments intensify the tension between cultural belonging and resistance.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="03"></div>
       </div>
     </article>
     <article class="work right has-img" id="work-04">
@@ -284,6 +321,7 @@
         <p class="wshort">An eye rises over a planetary horizon beneath a field of stars and ornamental signs. The cosmos becomes a language of perception.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The composition invites a reading of vision as a relationship between individual consciousness and cosmic scale. Repeated signs mediate between the measurable universe and the symbolic imagination.</p><p>The curvilinear motifs recall Central Asian ornamental traditions, while the eye invites comparison with Magritte’s ocular imagery. Silver-white marks stand against indigo and violet, and the blue planetary arc anchors the composition.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="04"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-05">
@@ -302,6 +340,7 @@
         <p class="wshort">A central eye is surrounded by proliferating ocular forms. Vision becomes a network rather than a single point of authority.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The multiplication of eyes destabilizes the unity of the observing subject. Seeing is presented as a recursive process in which each act of observation generates another perspective.</p><p>Cubist simultaneity and Surrealist bodily displacement provide useful comparisons. Interlocking elliptical bands, varying graphite pressure and diagonal clusters create movement against open paper.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="05"></div>
       </div>
     </article>
     <article class="work right has-img" id="work-06">
@@ -320,6 +359,7 @@
         <p class="wshort">A coiled serpent encloses an isolated eye. Knowledge appears as a circular movement between revelation and uncertainty.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The serpent may signify the ambivalence of knowledge: perception offers access to reality while also imposing its own limits. The circular enclosure makes the gaze both protected and constrained.</p><p>The configuration recalls the ouroboros without reproducing its conventional tail-biting form. Repeated scales, triangular motifs and concentric contours organize the graphite drawing around its optical centre.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="06"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-07">
@@ -338,6 +378,7 @@
         <p class="wshort">The universe assumes the anatomy of an eye: stars delineate its contours, while celestial bodies form its optical centre.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>Conceived horizontally, the work reverses the relationship between observer and observed. The future becomes an unknown horizon of consciousness rather than a predetermined destination.</p><p>Magritte’s The False Mirror offers a parallel: here the cosmos itself generates ocular anatomy. A silver-grey disc, incandescent yellow rings and violet transitions meet a stellar perimeter against darkness.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="07"></div>
       </div>
     </article>
     <article class="work right has-img" id="work-08">
@@ -356,6 +397,7 @@
         <p class="wshort">The brain becomes an interior universe in which an eye occupies the conceptual centre.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The anatomical structure becomes a metaphor for consciousness observing itself. Memory, imagination and perception can be understood as interdependent conditions of subjectivity.</p><p>Leonardo’s anatomical studies and Surrealist displacements offer contrasting precedents. Cerebral contours, dark graphite arcs and unmarked paper establish a hierarchy of visual intensity.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="08"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-09">
@@ -374,6 +416,7 @@
         <p class="wshort">A woman, an apple and a serpent inhabit the suspended instant before knowledge.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The drawing invites a reconsideration of Eve as a subject confronting the possibility of intellectual transformation. Its temporality is that of a decision not yet made.</p><p>Renaissance representations of Eve provide an iconographic context. Dense graphite hair frames the lightly modelled face, while the apple and serpentine contour balance the portrait.</p><p>Within Cosmic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="09"></div>
       </div>
     </article>
   <div class="series" id="dissonant-silences"><span class="sline"></span><h3 class="sname">Dissonant Silences</h3><span class="scount">[ 004 ]</span></div>
@@ -393,6 +436,7 @@
         <p class="wshort">Red, cyan and yellow planetary forms inhabit a dark cosmic field. Distance becomes the visible condition of their coexistence.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>Part of a larger composite universe, the panel imagines planets beyond conventional spherical geometry. The intervals between them are as significant as the bodies themselves.</p><p>Suprematist spatial abstraction offers a formal parallel. Rough black-brown brushwork surrounds isolated saturated shapes, with cyan cut by the edge and yellow anchored below.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="10"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-11">
@@ -411,6 +455,7 @@
         <p class="wshort">A pink planetary form and a green square are linked by a tenuous red trace.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>Within the composite universe, the panel considers connection across cosmic separation. The irregular planetary geometry resists familiar astronomical conventions.</p><p>The autonomous forms recall geometric abstraction, but the visible brushwork resists mechanical precision. A broad pink mass narrows towards a red filament above the green square.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="11"></div>
       </div>
     </article>
     <article class="work right has-img" id="work-12">
@@ -429,6 +474,7 @@
         <p class="wshort">Pink, cyan and luminous green emerge from a dark field as fragments of an unconventional planetary system.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The panel is a constituent of a larger universe in which planetary bodies need not conform to spherical form. Presence is registered through colour, scale and spatial separation.</p><p>The work recalls the tension between figure and ground in modernist abstraction. A broad irregular green mass contrasts with smaller pink and cyan forms and the textured dark support.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="12"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-13">
@@ -447,6 +493,7 @@
         <p class="wshort">Earth appears as an exuberant field of colour and motion within a larger imagined universe.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The artist identifies this vivid panel with her own vision of Earth. Its chromatic abundance contrasts with the dark planetary panels, forming a composite cosmology rather than an isolated landscape.</p><p>Gestural abstraction offers a parallel for the energetic marks. A crimson vortex, blue currents, magenta rectangle and jagged organic clusters establish competing rhythms across the exposed ground.</p><p>Within Dissonant Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="13"></div>
       </div>
     </article>
   <div class="series" id="chromatic-silences"><span class="sline"></span><h3 class="sname">Chromatic Silences</h3><span class="scount">[ 006 ]</span></div>
@@ -466,6 +513,7 @@
         <p class="wshort">A frontal face inhabits the intervals between saturated rectangles. Identity emerges from the space that colour leaves open.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The face mediates between the autonomy of colour and the persistence of human subjectivity. The unpainted intervals are active rather than empty.</p><p>Geometric abstraction and modernist portraiture offer contrasting precedents. Ochre facial tones, red cheeks and dark eyes interrupt the surrounding pink, yellow and red rectangles.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="14"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-15">
@@ -484,6 +532,7 @@
         <p class="wshort">Two blindfolded figures confront one another across a fragmented chess-like field. Strategy unfolds without the certainty of sight.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The work stages the paradox of decision-making under incomplete knowledge. The chess pieces suggest a system of rules, while the blindfolds withhold access to its visible order.</p><p>The chess motif invites comparison with Marcel Duchamp’s interest in strategic thought. Green bands cross ochre profiles, while blue pieces and coloured blocks create a fractured grid.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="15"></div>
       </div>
     </article>
     <article class="work right has-img" id="work-16">
@@ -502,6 +551,7 @@
         <p class="wshort">Three blue tears interrupt the warm palette of a frontal face. Emotion becomes a small but decisive chromatic rupture.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The composition makes vulnerability visible without requiring a narrative explanation. The tears resist the apparent order of the surrounding geometric field.</p><p>Expressionist portraiture provides a comparison for the non-naturalistic colour. Blue marks contrast with ochre and red facial areas, while pink and yellow rectangles establish a discontinuous background.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="16"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-17">
@@ -520,6 +570,7 @@
         <p class="wshort">Brown geometric figures and circular forms populate a luminous yellow field. The gaze becomes a spatial pressure.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The simplified bodies suggest the social experience of being observed. Their relationships are conveyed through scale, proximity and the distribution of visual attention rather than individual likeness.</p><p>Paul Klee’s schematic figures offer a formal parallel. Thin stems connect circles and rectangular bodies, while the intense yellow ground makes every brown mark optically assertive.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="17"></div>
       </div>
     </article>
     <article class="work right has-img" id="work-18">
@@ -538,6 +589,7 @@
         <p class="wshort">A green arc and red rays traverse an incandescent orange-yellow field. Solar energy becomes a geometry of perception.</p>
         <details><summary><span class="pill">read more</span></summary><div class="wdesc"><p>The composition transforms the solar motif into a system of signs rather than a naturalistic landscape. Its forms suggest the tension between radiant energy and spatial order.</p><p>Kandinsky’s investigations of colour and form offer a historical parallel. The curved green band, red diagonals, circular accents and rectangular blocks organize a warm chromatic field.</p><p>Within Chromatic Silences, the work contributes to an inquiry into the relationship between visual form and subjective experience. Its significance lies in the questions it opens rather than in a fixed symbolic explanation.</p></div></details>
       </div>
+      <div class="buy" data-work="18"></div>
       </div>
     </article>
     <article class="work left has-img" id="work-19">
@@ -552,6 +604,7 @@
         <h3>The Green Hour</h3>
         <p class="wmeta">Paint on board, Date unrecorded</p>
       </div>
+      <div class="buy" data-work="19"></div>
       </div>
     </article>
     </div>
@@ -658,6 +711,33 @@ document.querySelectorAll(".langs button").forEach(function (b) {
     document.querySelectorAll(".langs button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
   });
 });
+</script>
+<script>
+(function(){
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");}
+  function lang(){return document.body.dataset.lang==="en"?"en":"ru";}
+  fetch("art-api.php",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    var cols={},sum=0,count=0;
+    document.querySelectorAll(".buy").forEach(function(box){
+      var w=d.works[box.dataset.work]; if(!w) return;
+      if(w.usd===null){box.innerHTML='<span class="bk"><span class="l-ru">Цена по запросу</span><span class="l-en">Price on request</span></span>';return;}
+      sum+=w.usd;count++;(cols[w.collection]=cols[w.collection]||{u:0,n:0});cols[w.collection].u+=w.usd;cols[w.collection].n++;
+      var h='<span class="bp">$'+fmt(w.usd)+'</span><span class="bk">≈ '+fmt(w.kzt)+' ₸</span>';
+      if(w.status==="sold") h+='<span class="bs sold"><span class="l-ru">Продано</span><span class="l-en">Sold</span></span>';
+      else if(w.status==="reserved") h+='<span class="bs reserved"><span class="l-ru">Забронировано</span><span class="l-en">Reserved</span></span>';
+      else h+='<a class="bbtn" href="art-order.php?work='+box.dataset.work+'&lang='+lang()+'"><span class="l-ru">Купить</span><span class="l-en">Buy</span></a>';
+      box.innerHTML=h;
+    });
+    var t=document.getElementById("sale-total");
+    if(t&&count) t.innerHTML='<span class="l-ru">'+count+' уникальных оригиналов</span><span class="l-en">'+count+' unique originals</span> · $'+fmt(sum)+' · ≈ '+fmt(sum*d.rate)+' ₸';
+    var c=document.getElementById("sale-cols");
+    if(c&&count){c.innerHTML=["Altered Silences","Cosmic Silences","Dissonant Silences","Chromatic Silences"].filter(function(k){return cols[k];}).map(function(k){return '<div><b>$'+fmt(cols[k].u)+'</b><span>'+k+' · '+cols[k].n+'</span></div>';}).join("");}
+  }).catch(function(){});
+  document.addEventListener("click",function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="art-"]'); if(!a) return;
+    a.href=a.href.replace(/([?&])lang=(ru|en)/,"").replace(/[?&]$/,"")+(a.href.indexOf("?")>0?"&":"?")+"lang="+lang();
+  });
+})();
 </script>
 </body>
 </html>

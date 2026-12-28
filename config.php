@@ -65,6 +65,10 @@ $settings = [
     // and put the result into config.local.php as "free_access_hash".
     "free_access_hash" => '$2y$12$J2VcUAsWmBzHJPknmMFAkOc1cZoC5R8ooUMjulpn/fhUu.B5yDjJi',
 
+    // Artwork sales (art-order.php): transfer phone and USD→KZT rate
+    "art_payment_phone" => "+7 771 413 24 50",
+    "art_kzt_rate" => 500,
+
     // Shown to the author on the payment page (bank transfer / Kaspi)
     "payment_instructions" => "Kaspi (Kaspi Gold / перевод по номеру): +7 771 473 18 52\nЛюбой банк Казахстана (Halyk, Freedom, Jusan, Forte и др.) — перевод по номеру телефона: +7 771 473 18 52\nСумма в долларах оплачивается в тенге по курсу на день оплаты.\nВ комментарии к переводу укажите номер платежа / заявки, затем загрузите чек ниже.\n\nKaspi / кез келген банк — телефон нөмірі бойынша аудару: +7 771 473 18 52\nPay by Kaspi or any Kazakhstan bank transfer to phone number +7 771 473 18 52 (in KZT at the current rate), then upload the receipt.",
 ];
