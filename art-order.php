@@ -155,6 +155,7 @@ art_head(art_title($code));
       <p class="price">$<?= art_money($w["usd"]) ?></p>
       <p class="muted">≈ <?= art_money(art_kzt($w["usd"])) ?> ₸</p>
       <p><span class="badge <?= e($status) ?>"><?= e(art_status_label($status)) ?></span></p>
+      <p class="muted" style="font-size:13px"><?= t("Средства от продажи идут на поддержку детей с аутизмом и ОВЗ — школы и университета", "Proceeds support children with autism and special needs — the inclusive school and university") ?> <a href="kksu.html">KKSU</a>. <?= t("Купив картину, вы становитесь меценатом KKSU.", "By buying a painting, you become a patron of KKSU.") ?></p>
       <?php if ($status === "available"): ?>
         <?php if ($client): ?>
           <form method="post">
